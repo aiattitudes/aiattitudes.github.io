@@ -1,5 +1,58 @@
 # AI Attitudes Atlas (AAA) · 全球 AI 态度图谱
 
-[Open the atlas / 打开图谱](https://aiattitudes.github.io/)
+A Chinese–English research dashboard of public attitudes toward AI. The noncommercial research edition contains **498 observations from nine survey projects, covering 86 countries and areas and fifteen indicators**. Each record identifies the survey, its geographic coverage, the question, the respondent base, the survey or reference period, the estimate and the source. Coverage varies by question and wave.
 
-A bilingual dashboard of public attitudes toward AI across countries and surveys.
+## Website and development
+
+[Open AI Attitudes Atlas](https://aiattitudes.github.io/). GitHub Pages serves the static website from the root of the `main` branch. The dashboard loads its CSV, survey metadata, geography, translations, and interface code directly from this repository.
+
+Edit the corresponding source files and commit to `main` to update the website. To preview a checkout, run `python3 -m http.server 8000` and open `http://localhost:8000/`. To refresh the [downloadable single-file edition](https://aiattitudes.github.io/standalone.html), run `node build.mjs` and commit the resulting `standalone.html` alongside the source changes.
+
+## Survey coverage
+
+| Survey | Indicator codes and measures | Period | Rows |
+|---|---|---|---:|
+| [Ipsos Global Advisor / AI Monitor](https://www.ipsos.com/en-nl/global-attitudes-ai-2026-wonder-vs-worry-divide-deepens) | `benefits` — agree that AI products and services offer more benefits than drawbacks | 2021, 2023–26 fieldwork | 153 |
+| [University of Melbourne and KPMG](https://doi.org/10.26188/28822919) | `trustai` — willingness to trust AI systems; `accept` — high or complete acceptance or approval; `benefitrisk` — personal benefits exceed risks | Nov 2024–Jan 2025 | 141 |
+| [European Commission, Special Eurobarometer 554](https://doi.org/10.2767/8591026) | `robots` — positive view of using robots and AI in the workplace | 2024 fieldwork, published 2025 | 27 |
+| [Inter-American Development Bank, figure 3.9](https://doi.org/10.18235/0014610) | `genuse` — used generative AI within the previous three months, ages 18–64 | 2025–26 cross-country fieldwork window | 17 |
+| [CNNIC, 57th Statistical Report](https://www.cnnic.cn/NMediaFile/2026/0304/MAIN1772588317069TUXN3827X8.pdf) | `cnuse` — generative AI users as a share of the total mainland Chinese population | Dec 2025 reference date | 1 |
+| [Pew Research Center, Global Attitudes](https://www.pewresearch.org/global/2026/09/17/globally-more-people-expect-ai-to-cause-job-loss-than-growth/) | `concern` — more concerned than excited about AI in daily life; `jobs` — expect fewer domestic jobs over the next 20 years | 2025–26; U.S. figures from separate American Trends Panel waves | 99 |
+| [Taiwan Network Information Center](https://report.twnic.tw/2025/) | `twuse` — recent generative AI use (all adults); `regulate` — support legal regulation (adult internet users answering the question) | Jul–Sep 2025 | 2 |
+| [Gallup World Poll / Microsoft](https://news.gallup.com/poll/714593/optimism-globally-widespread-despite-uneven.aspx) | `use` — ever used AI (37 countries); `help` — expect AI to help people in the country (10 selected countries); `trustinfo` — high trust in AI-provided information (4 selected countries) | Single release, Sep 22, 2026 | 51 |
+| [OECD Global Economic Survey on AI](https://www.piie.com/sites/default/files/2026-11/2026-11-18-session-5.pdf#page=11) | `oecdexcite` — excited or mostly excited about AI possibilities, among substantive responses | Nov 18, 2026 presentation; preliminary | 7 |
+
+## Reading the CSV
+
+| Column(s) | Interpretation |
+|---|---|
+| `source`, `survey_project` | Stable project identifier and display name. |
+| `indicator`, `indicator_definition` | Stable item code and English description of the measured response. Descriptions paraphrase the survey items. The source contains the original wording and response scale. |
+| `geo`, `place` | Dashboard grouping code and survey-specific geographic label. Preserve the original label when citing a result. |
+| `year`, `year_basis`, `period` | Comparison year, how it was assigned and the available fieldwork window or reference date. Some sources provide only a multi-country fieldwork window. |
+| `value`, `base` | Published percentage on a 0–100 scale and the population in its denominator. Retain source precision. |
+| `method`, `breakBefore`, `note` | Calculation or transcription method, flag for a comparability break before this wave (1 = yes), and source-specific details. Gallup adoption adds three published frequency categories rounded to one decimal place. Other public estimates are transcribed as reported. |
+| `source_type` | Identifies survey publications and figures compiled across surveys. The public file also identifies preliminary author presentations. The master additionally identifies one secondary report. |
+| `url`, `credit`, `reuse`, `terms_url`, `public` | Original evidence, attribution, reuse classification, applicable notice or license, and inclusion in this public edition (1). |
+
+## Comparability and updates
+
+The atlas displays 中国台湾 / Taiwan, China (TWN), following the English short name in the [World Bank WDI glossary](https://databank.worldbank.org/metadataglossary/world-development-indicators/country/TWN). Survey details and the CSV retain the geographic labels used by each source.
+
+Compare countries within the same survey item. The dashboard preserves the published percentages and weights implicit in them. It computes no pooled global average or composite acceptance score. The map opens on the latest Ipsos wave on whether AI products and services offer more benefits than drawbacks. Select “Number of surveys” to see coverage by geography. Blank comparisons indicate unavailable observations, including figures withheld from this edition. A reported zero remains zero.
+
+Ipsos fielded its earliest wave in late 2021 and published it in 2022. Its online samples in some markets represent a more urban and connected population. India changed survey mode in 2026. Great Britain and the United Kingdom share a dashboard profile but retain their survey-specific labels. The mainland China 2025 Ipsos cell is blank in the public edition.
+
+The Melbourne study pools responses across four randomly assigned AI contexts and reports three distinct measures for each of 47 countries. Eurobarometer asks about robots and AI together and includes employed and non-employed respondents. The IDB figure combines 16 AmericasBarometer samples with a separate Barbados survey using the same module. CNNIC uses the total population as its denominator. Its later threshold estimate cannot be plotted as an exact percentage.
+
+To add a wave, preserve one row per project, question, geography and wave. Record the exact source, dates, denominator, precision and any change in method. Check the source notice for the new material. Update Chinese and English labels in `catalog.json` and add translated sample, period and calculation notes to `details.zh.json` for new questions or surveys and `geography.json` for newly covered places. Keep private master files outside the web root. The map uses [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) public-domain geography.
+
+Gallup is a single dated release. Ever-use percentages use all adults; help and trust use adults aware of AI. Only the selected countries reported in the original are available for help and trust.
+
+The [OECD authors’ conference presentation](https://www.piie.com/sites/default/files/2026-11/2026-11-18-session-5.pdf#page=11) gives preliminary G7 results from the Global Economic Survey on AI. Filiz Unsal presented them at [PIIE, November 18, 2026, session 5](https://www.piie.com/events/2026/labor-markets-and-structural-transformation-times-change-ai-and-demographic-shifts). The deck carries a restricted-use marking. The seven labeled percentages are cited as preliminary conference results. The CSV links directly to the chart. An official release will become the primary reference after the estimates are matched. PIAAC is a separate survey.
+
+## Attribution and reuse
+
+This release selects and reformats reported percentages, translates indicator labels and redraws charts. The Melbourne/KPMG adapted material is distributed under CC BY-NC-SA 4.0. The EU and IDB material is distributed under CC BY 4.0. Ipsos, CNNIC, Pew and TWNIC have source-specific notices. Pew Research Center has published the original content in English but has not reviewed or approved this translation. Retain row-level credits, original links and the [source reuse review](Source_Reuse_Review.md) with redistributed material.
+
+Author: Zhuowen Li

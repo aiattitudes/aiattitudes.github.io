@@ -1,0 +1,294 @@
+{
+  "sources": {
+    "ipsos": [
+      "Ipsos",
+      "Ipsos AI Monitor",
+      "#255f98",
+      "circle",
+      "跨国年度调查。第一波于 2021 年末访问，2022 年发布。各年覆盖范围不同；中国大陆等地的在线样本偏向城市、受教育程度或收入较高的人群。印度 2026 年改用纯线上访问。",
+      "https://www.ipsos.com/en-nl/global-attitudes-ai-2026-wonder-vs-worry-divide-deepens"
+    ],
+    "pew": [
+      "Pew",
+      "Pew Research Center · Global Attitudes",
+      "#a2583a",
+      "square",
+      "采用各地成年居民样本。担忧题保留“同样担忧与兴奋”这一回答。就业题询问未来 20 年本国岗位总数。美国使用单独的 American Trends Panel 波次。 Pew Research Center has published the original content in English but has not reviewed or approved this translation.",
+      "https://www.pewresearch.org/global/2026/09/17/globally-more-people-expect-ai-to-cause-job-loss-than-growth/"
+    ],
+    "melbourne": [
+      "墨尔本大学 / KPMG",
+      "University of Melbourne × KPMG",
+      "#765ca0",
+      "triangle",
+      "2024 年 11 月至 2025 年 1 月的在线调查。受访者随机回答一般 AI、生成式 AI、医疗或人力资源场景之一，这里使用合并结果。信任和高度接受各有独立的量表门槛。",
+      "https://www.mbs.edu/faculty-and-research/trust-and-ai"
+    ],
+    "euro": [
+      "Eurobarometer",
+      "European Commission · Special Eurobarometer 554",
+      "#99711a",
+      "square",
+      "2024 年访问，2025 年发布。问题同时提及机器人与 AI，询问在工作场所使用两者的看法。样本包括就业和未就业人群。",
+      "https://data.europa.eu/data/datasets/s3222_101_4_sp554_eng?locale=en"
+    ],
+    "lapop": [
+      "美洲开发银行",
+      "IDB · AmericasBarometer & Barbados Digital Literacy Survey",
+      "#477c9e",
+      "diamond",
+      "来源类型：IDB 报告汇编。16 地来自 Vanderbilt LAPOP 的 AmericasBarometer，巴巴多斯使用独立调查中的同一模块。统计 18–64 岁居民过去三个月使用生成式 AI 的比例。",
+      "https://publications.iadb.org/en/digitalization-artificial-intelligence-turning-promises-productivity"
+    ],
+    "twnic": [
+      "TWNIC",
+      "台湾网络资讯中心 · 台湾网络报告",
+      "#508146",
+      "triangle",
+      "2025 年 7–9 月，市话与手机双底册访问。使用率以 18 岁及以上居民为基数，监管题的基数是上网者。",
+      "https://report.twnic.tw/2025/"
+    ],
+    "cnnic": [
+      "CNNIC",
+      "中国互联网络信息中心 · 统计报告",
+      "#795f51",
+      "square",
+      "收录第 57 次报告的 2025 年末生成式 AI 普及率，以整体人口为分母。2026 年上半年另有平台测算，报告只公布“超过 50%”，原文保留在方法说明中。",
+      "https://cnnic.cn/NMediaFile/2026/0304/MAIN1772588317069TUXN3827X8.pdf"
+    ],
+    "gallup": [
+      "Gallup",
+      "Gallup World Poll × Microsoft",
+      "#217d6d",
+      "diamond",
+      "2026 年 9 月 22 日 Gallup 与 Microsoft 的一次性发布。使用率以全体受访成年人为基数，预期与信任题仅问听说过 AI 的人。首批 37 地均有使用率，受益预期和信任分别录入公开披露的 10 地和 4 地。",
+      "https://news.gallup.com/poll/714593/optimism-globally-widespread-despite-uneven.aspx"
+    ],
+    "oecd": [
+      "OECD（会议初步结果）",
+      "Global Economic Survey on AI",
+      "#95587c",
+      "circle",
+      "OECD 与 Google、Ipsos 合作开展的独立项目。录入 2026 年 11 月演示稿中明确标数的七个 G7 经济体。年份为展示年，访问日期待披露。",
+      "https://www.piie.com/sites/default/files/2026-11/2026-11-18-session-5.pdf#page=11"
+    ]
+  },
+  "indicators": {
+    "benefits": [
+      "总体评价",
+      "AI 产品和服务利大于弊",
+      "同意 AI 产品和服务带来的好处多于弊端。",
+      "Agree that AI-enabled products and services offer more benefits than drawbacks."
+    ],
+    "benefitrisk": [
+      "总体评价",
+      "个人使用 AI 的收益超过风险",
+      "认为指定 AI 应用对自己的收益大于风险，包含“略大于”。",
+      "Perceived personal benefits outweigh risks of the assigned AI application, including slightly outweigh."
+    ],
+    "accept": [
+      "总体评价",
+      "高度接受或认可 AI",
+      "在接受度量表中达到高度或完全接受、认可的门槛。",
+      "High or complete acceptance or approval of the assigned AI application."
+    ],
+    "concern": [
+      "情绪",
+      "对日常使用 AI 更加担忧",
+      "在“更担忧”“同样担忧与兴奋”“更兴奋”等选项中选择更担忧。",
+      "More concerned than excited about the increasing use of AI in daily life."
+    ],
+    "trustai": [
+      "信任",
+      "愿意信任 AI 系统",
+      "七项信任意愿量表，合计一定程度上、大多或完全愿意。",
+      "Somewhat, mostly or completely willing to trust AI systems on a seven-item measure."
+    ],
+    "jobs": [
+      "就业",
+      "预计本国工作岗位将减少",
+      "询问 AI 在未来 20 年对本国工作岗位总量的影响。",
+      "Expect AI to reduce the overall number of domestic jobs over the next 20 years."
+    ],
+    "robots": [
+      "就业",
+      "对职场使用机器人和 AI 持正面看法",
+      "认为在工作场所使用机器人和 AI 非常或比较正面，两者合并提问。",
+      "Very or fairly positive about the use of robots and AI in the workplace."
+    ],
+    "genuse": [
+      "使用",
+      "近三个月使用过生成式 AI",
+      "18–64 岁居民中，过去三个月使用过生成式 AI 的比例。",
+      "Used generative AI in the preceding three months, ages 18–64."
+    ],
+    "twuse": [
+      "使用",
+      "近三个月使用过生成式 AI",
+      "统计 18 岁及以上居民，包含未上网者。",
+      "Used generative AI in the preceding three months, residents aged 18+."
+    ],
+    "cnuse": [
+      "使用",
+      "生成式 AI 用户占整体人口比例",
+      "统计全人口中的用户比例，取年末时点。",
+      "Generative AI users as a share of total population at year-end."
+    ],
+    "regulate": [
+      "治理",
+      "支持用法律规范生成式 AI",
+      "上网者中支持或非常支持用法律规范生成式 AI 产品或服务的比例。",
+      "Support or strongly support legal regulation of generative AI products and services."
+    ],
+    "use": [
+      "使用",
+      "曾因工作或个人事务使用 AI",
+      "全体受访成年人；汇总原表的每日、每周和每月或更低频率三类，分项四舍五入可能影响末位。",
+      "Ever used AI for work or personal purposes; sum of three published frequency categories."
+    ],
+    "help": [
+      "总体评价",
+      "AI 总体上将帮助本国民众",
+      "基数为听说过 AI 的受访者；询问对本国民众的预期。",
+      "Expect AI to mostly help people in the country, among those aware of AI."
+    ],
+    "trustinfo": [
+      "信任",
+      "高度信任 AI 提供准确信息",
+      "听说过 AI 的受访者中，非常或完全信任 AI 提供准确信息的比例。",
+      "Trust AI a lot or completely to provide accurate information, among those aware of AI."
+    ],
+    "oecdexcite": [
+      "情绪",
+      "对 AI 的可能性感到兴奋或以兴奋为主",
+      "仅计表达明确态度的人；排除不确定、拒答及缺失值。 会议初步结果，年份为展示年。",
+      "Excited or mostly excited by the possibilities of AI, among substantive answers."
+    ]
+  },
+  "en": {
+    "indicators": {
+      "benefits": [
+        "Overall views",
+        "AI products offer more benefits than drawbacks",
+        "Agree that AI-enabled products and services offer more benefits than drawbacks."
+      ],
+      "benefitrisk": [
+        "Overall views",
+        "Personal benefits outweigh risks",
+        "Perceived personal benefits outweigh risks of the assigned AI application, including slightly outweigh."
+      ],
+      "accept": [
+        "Overall views",
+        "High acceptance of AI",
+        "High or complete acceptance or approval of the assigned AI application."
+      ],
+      "concern": [
+        "Sentiment",
+        "More concerned than excited about AI",
+        "More concerned than excited about the increasing use of AI in daily life."
+      ],
+      "trustai": [
+        "Trust",
+        "Willing to trust AI systems",
+        "Somewhat, mostly or completely willing to trust AI systems on a seven-item measure."
+      ],
+      "jobs": [
+        "Employment",
+        "Expect AI to reduce jobs",
+        "Expect AI to reduce the overall number of domestic jobs over the next 20 years."
+      ],
+      "robots": [
+        "Employment",
+        "Positive about robots and AI at work",
+        "Very or fairly positive about the use of robots and AI in the workplace."
+      ],
+      "genuse": [
+        "Use",
+        "Recent generative AI use",
+        "Used generative AI in the preceding three months, ages 18–64."
+      ],
+      "twuse": [
+        "Use",
+        "Recent generative AI use",
+        "Used generative AI in the preceding three months, residents aged 18+."
+      ],
+      "cnuse": [
+        "Use",
+        "Generative AI users as a share of the population",
+        "Generative AI users as a share of total population at year-end."
+      ],
+      "regulate": [
+        "Governance",
+        "Support for regulating generative AI",
+        "Support or strongly support legal regulation of generative AI products and services."
+      ],
+      "use": [
+        "Use",
+        "Ever used AI",
+        "Ever used AI for work or personal purposes; sum of three published frequency categories."
+      ],
+      "help": [
+        "Overall views",
+        "Expect AI to help people in the country",
+        "Expect AI to mostly help people in the country, among those aware of AI."
+      ],
+      "trustinfo": [
+        "Trust",
+        "High trust in the accuracy of AI information",
+        "Trust AI a lot or completely to provide accurate information, among those aware of AI."
+      ],
+      "oecdexcite": [
+        "Sentiment",
+        "Excited or mostly excited about AI",
+        "Excited or mostly excited by the possibilities of AI, among substantive answers. Preliminary conference result; year refers to the presentation."
+      ]
+    },
+    "sources": {
+      "ipsos": [
+        "Ipsos",
+        "Ipsos AI Monitor",
+        "The first wave was fielded in 2021 and published in 2022. Country coverage varies by wave. Some online samples skew toward more urban, educated or affluent respondents. India moved to online-only interviews in 2026."
+      ],
+      "pew": [
+        "Pew",
+        "Pew Research Center · Global Attitudes",
+        "The concern question also offers “equally concerned and excited.” The jobs question asks about the next 20 years. U.S. estimates come from separate American Trends Panel waves. Pew Research Center has published the original content in English but has not reviewed or approved this translation."
+      ],
+      "gallup": [
+        "Gallup",
+        "Gallup World Poll × Microsoft",
+        "September 22, 2026 release. AI use covers all surveyed adults in 37 countries. The help and trust questions cover adults aware of AI. The release gives selected results for 10 and four countries, respectively."
+      ],
+      "melbourne": [
+        "Melbourne / KPMG",
+        "University of Melbourne × KPMG",
+        "Online fieldwork ran from November 2024 to January 2025. Results pool four randomly assigned AI contexts: general use, generative AI, healthcare and human resources. Trust and acceptance have separate scales."
+      ],
+      "euro": [
+        "Eurobarometer",
+        "European Commission · Special Eurobarometer 554",
+        "Fielded in 2024 and published in 2025. The question covers robots and AI together in the workplace. The sample includes employed and non-employed respondents."
+      ],
+      "lapop": [
+        "IDB",
+        "IDB · AmericasBarometer and Barbados Digital Literacy Survey",
+        "IDB compiled results from 16 AmericasBarometer samples and a separate survey in Barbados using the same module. The measure covers generative AI use in the past three months among residents aged 18–64."
+      ],
+      "oecd": [
+        "OECD (preliminary)",
+        "OECD · Global Economic Survey on AI",
+        "Seven labeled G7 estimates from the authors’ preliminary PIIE conference presentation, November 18, 2026, session 5. The chart is on slide 10 (PDF p. 11). The year is the presentation year. Field dates were unavailable."
+      ],
+      "twnic": [
+        "TWNIC",
+        "Taiwan Network Information Center · Taiwan Internet Report",
+        "Dual-frame landline and mobile survey, July–September 2025. The use question covers residents aged 18+. The regulation question covers adult internet users."
+      ],
+      "cnnic": [
+        "CNNIC",
+        "China Internet Network Information Center · Statistical Report",
+        "The 57th report gives year-end 2025 generative AI users as a share of the total population. The later platform-based estimate for the first half of 2026 gives only a threshold."
+      ]
+    }
+  }
+}
