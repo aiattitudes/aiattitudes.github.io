@@ -51,6 +51,8 @@ const html = read('index.html').replace(/<noscript>[\s\S]*?<\/noscript>/, '')
   .replace('href="Source_Reuse_Review.md"', () => downloadHref('Source_Reuse_Review.md','text/plain'))
   .replace('href="README.md"', () => downloadHref('README.md','text/plain'))
   .replace('<p id="scope"></p>', () => '<p id="scope">'+elements.get('#scope').textContent+'</p>')
+  .replace('<div class="stamp"></div>', () => '<div class="stamp">'+elements.get('.stamp').textContent+'</div>')
+  .replace('<span>非商业研究版</span>', () => '<span>'+elements.get('.footer span:last-child').textContent+'</span>')
   .replace('aria-label="视图"></nav>', () => 'aria-label="视图">'+elements.get('#tabs').innerHTML+'</nav>')
   .replace('正在载入公开数据…</main>', () => elements.get('#work').innerHTML+'</main>')
   .replace(/<script src="language\.js">[\s\S]*?<\/body>/, () =>

@@ -9,10 +9,10 @@ function updatePageLanguage(){
   document.querySelector('h1').textContent = document.title;
   document.querySelector('.brand').setAttribute('aria-label', tr('AI Attitudes Atlas 首页', 'AI Attitudes Atlas home'));
   document.querySelector('.download').textContent = tr('下载公开数据 CSV', 'Download CSV');
-  document.querySelector('.stamp').textContent = tr('数据更新 · 11/28/2026','Updated Nov 28, 2026');
   document.querySelector('#tabs').setAttribute('aria-label',tr('视图','Views'));
   document.querySelector('#reuse-review').textContent = tr('来源、署名与许可','Sources, credits & terms');
-  document.querySelector('.footer span:last-child').textContent = tr('数据截至 11/28/2026 · 非商业研究版','Nov 28, 2026 · Noncommercial research edition');
+  // app.js adds the data date from catalog.json to the stamp and footer once the data loads.
+  document.querySelector('.footer span:last-child').textContent = tr('非商业研究版','Noncommercial research edition');
 }
 try {
   const saved = localStorage.getItem('tracker-language');

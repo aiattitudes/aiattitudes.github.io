@@ -6,7 +6,16 @@ A Chinese–English research dashboard of public attitudes toward AI. The noncom
 
 [Open AI Attitudes Atlas](https://aiattitudes.github.io/). GitHub Pages serves the static website from the root of the `main` branch. The dashboard loads its CSV, survey metadata, geography, translations, and interface code directly from this repository.
 
-Edit the corresponding source files and commit to `main` to update the website. To preview a checkout, run `python3 -m http.server 8000` and open `http://localhost:8000/`. The [downloadable single-file edition](https://aiattitudes.github.io/standalone.html) is rebuilt automatically: after each push to `main`, a GitHub Actions workflow (`.github/workflows/standalone.yml`) runs `node build.mjs` and commits `standalone.html` when it changes. Pull requests run the same build as a check. To build it locally, run `node build.mjs`.
+To preview a checkout, run `python3 -m http.server 8000` and open `http://localhost:8000/`.
+
+### Updating the data
+
+1. Export the public rows from the private master to `observations.csv`. Keep the master and withheld rows out of this repository.
+2. Update `catalog.json`, `details.zh.json` and `geography.json` for new surveys, questions, notes and places, as described under [Comparability and updates](#comparability-and-updates). Set `updated` in `catalog.json` to the data date of the new edition. The website, the single-file edition and the release name all take the date from there.
+3. Run `node validate.mjs --compare origin/main`. It checks the files against one another, reports any count in this README or `Source_Reuse_Review.md` that no longer matches the CSV, and summarizes added, removed and changed rows.
+4. Commit to a branch and open a pull request. The **Data checks and build** workflow repeats the check, marks problems on the changed files and shows the change summary on its run page. Merge once it passes.
+
+Merging to `main` publishes the website. A push made directly to `main` is published at once, before any check runs, so make data changes through a pull request. After each push to `main`, the same workflow (`.github/workflows/site.yml`) rebuilds the [downloadable single-file edition](https://aiattitudes.github.io/standalone.html) with `node build.mjs` and commits `standalone.html` when it changes. When the data pass the check and their date has no release yet, it also publishes a `data-YYYY-MM-DD` [release](https://github.com/aiattitudes/aiattitudes.github.io/releases). The release attaches the CSV, the single-file edition and both documents, and its notes list the changes since the previous release.
 
 ## Survey coverage
 
