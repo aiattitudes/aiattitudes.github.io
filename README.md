@@ -6,7 +6,7 @@ A Chinese–English research dashboard of public attitudes toward AI. The noncom
 
 [Open AI Attitudes Atlas](https://aiattitudes.github.io/). GitHub Pages serves the static website from the root of the `main` branch. The dashboard loads its CSV, survey metadata, geography, translations, and interface code directly from this repository.
 
-Edit the corresponding source files and commit to `main` to update the website. To preview a checkout, run `python3 -m http.server 8000` and open `http://localhost:8000/`. To refresh the [downloadable single-file edition](https://aiattitudes.github.io/standalone.html), run `node build.mjs` and commit the resulting `standalone.html` alongside the source changes.
+Edit the corresponding source files and commit to `main` to update the website. To preview a checkout, run `python3 -m http.server 8000` and open `http://localhost:8000/`. The [downloadable single-file edition](https://aiattitudes.github.io/standalone.html) is rebuilt automatically: after each push to `main`, a GitHub Actions workflow (`.github/workflows/standalone.yml`) runs `node build.mjs` and commits `standalone.html` when it changes. Pull requests run the same build as a check. To build it locally, run `node build.mjs`.
 
 ## Survey coverage
 

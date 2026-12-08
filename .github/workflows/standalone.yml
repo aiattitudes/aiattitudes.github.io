@@ -1,0 +1,44 @@
+# Rebuilds standalone.html from the source files.
+# On main it commits the result, so the single-file edition never falls behind the website.
+# On pull requests it only runs the build, which also checks that observations.csv parses.
+name: Build standalone edition
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: standalone-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Build standalone.html
+        run: node build.mjs
+
+      - name: Commit standalone.html if it changed
+        if: github.event_name != 'pull_request'
+        run: |
+          if git diff --quiet -- standalone.html; then
+            echo "standalone.html is already up to date."
+            exit 0
+          fi
+          git fetch --depth=1 origin "$GITHUB_REF_NAME"
+          if [ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]; then
+            echo "A newer commit is on $GITHUB_REF_NAME; its own run will rebuild standalone.html."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add standalone.html
+          git commit -m "Rebuild standalone.html from ${GITHUB_SHA::7}"
+          git push origin "HEAD:$GITHUB_REF_NAME"
