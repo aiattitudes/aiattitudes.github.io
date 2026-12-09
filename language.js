@@ -19,7 +19,7 @@ try {
   if (saved === 'en' || saved === 'zh-CN') document.documentElement.lang = saved;
 } catch {}
 updatePageLanguage();
-document.querySelector('#work').innerHTML = `<p class="frame loading">${tr('正在载入公开数据…', 'Loading public data…')}</p>`;
+document.querySelector('#work').innerHTML = `<p class="frame loading">${tr('正在加载数据…', 'Loading the data…')}</p>`;
 for (const button of languageButtons) {
   button.addEventListener('click', () => {
     if (button.dataset.language === language()) return;
