@@ -14,13 +14,13 @@ The check adds rows only for a question the atlas already carries from that surv
 | University of Melbourne × KPMG (`melbourne`) | `trustai`, `accept`, `benefitrisk` | Every two years or so (2023, 2025) | Melbourne Business School and KPMG "Trust, attitudes and use of AI" | Allowed if the new report is again under CC BY-NC-SA 4.0 and uses the same measures |
 | Special Eurobarometer (`euro`) | `robots` | Irregular | europa.eu Eurobarometer search for AI surveys | Allowed for the same item (positive about robots and AI at work), EU content under CC BY 4.0 |
 | IDB · AmericasBarometer (`lapop`) | `genuse` | Irregular | IDB publications, LAPOP reports | Allowed if published by the IDB under CC BY 4.0 with the same past-three-month measure and age range |
-| CNNIC statistical report (`cnnic`) | `cnuse` | Twice a year: March (year end) and about September (mid-year) | cnnic.cn, 中国互联网络发展状况统计报告 | Allowed for an exact share of the total population. A threshold such as "over 50%" is a candidate, not a row |
+| CNNIC statistical report (`cnnic`) | `cnuse` | Twice a year: March (year end) and about September (mid-year) | cnnic.cn, 中国互联网络发展状况统计报告 | Allowed for an exact share of the total population from the statistical report. A threshold such as "over 50%", or a figure from another CNNIC report, is a candidate, not a row |
 | Pew Research Center (`pew`) | `concern`, `jobs` | Global Attitudes reports, usually autumn; U.S. figures from the American Trends Panel | pewresearch.org topic pages on AI and the report toplines | Allowed for the same two questions, citing the report and its topline |
 | TWNIC Taiwan Internet Report (`twnic`) | `twuse`, `regulate` | Annual, late in the year | report.twnic.tw | Allowed for the same two figures with their own denominators |
 | Gallup World Poll × Microsoft (`gallup`) | `use`, `help`, `trustinfo` | Single release so far | news.gallup.com | Candidate only: the reuse review covers one dated release, not later ones |
 | OECD Global Economic Survey on AI (`oecd`) | `oecdexcite` | Official release pending | oecd.org | Candidate only: report the official figures next to the preliminary ones for the maintainer to match |
 
-Also run a few broad searches for new cross-country surveys of public attitudes toward AI published since the data date in `catalog.json` (for example "global survey attitudes artificial intelligence countries" and "人工智能 公众态度 调查 国家"). Report what you find as candidates with the publisher, date, countries covered, questions, link and the reuse terms you could find. Do not add them.
+Also run a few broad searches for new cross-country surveys of public attitudes toward AI published since the data date in `catalog.json` (for example "global survey attitudes artificial intelligence countries" and "人工智能 公众态度 调查 国家"). Report what you find as candidates with the publisher, date, countries covered, questions, link and the reuse terms you could find. Do not add them. A candidate seen only in news coverage or another secondary report is still worth listing: mark it "unverified" and link where you saw it.
 
 ## Transcription rules
 
@@ -38,20 +38,21 @@ After transcribing, have a second, independent reading made: start a subagent wi
 
 ## Steps
 
-1. Check for work in progress. Do nothing new if an open pull request titled "Data update" already exists: the maintainer has not reviewed the last one. Note any open issue titled "Data watch" so you add to it rather than open another.
-2. Read the data date (`updated`) in `catalog.json` and the latest year of each survey and question in `observations.csv`. Search for anything published since.
-3. For allowed new rows, write them to a JSON file and add them with `node add-rows.mjs new-rows.json`. See the comments at the top of that script. Keep the JSON file out of the commit.
-4. Add Chinese translations for every new `period`, `base` and `note` text to `details.zh.json`, in the style of the existing entries.
-5. Set `updated` in `catalog.json` to today's date, and the "as of" date at the end of `Source_Reuse_Review.md` to the same date.
-6. Update `Source_Reuse_Review.md` for each new publication: the row counts, the basis text where the publication changes, and a credit line under "Credits accompanying the public data". Update the counts, survey table and period text in `README.md`.
-7. Run `node validate.mjs --compare origin/main` and fix every error it reports. It checks the counts in both documents. Warnings may stay if you explain them in the pull request.
-8. Commit and push to the branch your session uses, and open a **draft** pull request titled "Data update YYYY-MM-DD: <surveys>". Its description has:
+1. Check that you can reach the sources. The publishers' sites must be allowed by the session's network; if fetching a page is refused, note the host. A survey you could not check is not a survey with nothing new: say so in the report and in the "Data watch" issue, and propose no rows from it.
+2. Check for work in progress. Do nothing new if an open pull request titled "Data update" already exists: the maintainer has not reviewed the last one. Note any open issue titled "Data watch" so you add to it rather than open another.
+3. Read the data date (`updated`) in `catalog.json` and the latest year of each survey and question in `observations.csv`. Search for anything published since.
+4. For allowed new rows, write them to a JSON file and add them with `node add-rows.mjs new-rows.json`. See the comments at the top of that script. Keep the JSON file out of the commit.
+5. Add Chinese translations for every new `period`, `base` and `note` text to `details.zh.json`, in the style of the existing entries.
+6. Set `updated` in `catalog.json` to today's date, and the "as of" date at the end of `Source_Reuse_Review.md` to the same date.
+7. Update `Source_Reuse_Review.md` for each new publication: the row counts, the basis text where the publication changes, and a credit line under "Credits accompanying the public data". Update the counts, survey table and period text in `README.md`.
+8. Run `node validate.mjs --compare origin/main` and fix every error it reports. It checks the counts in both documents. Warnings may stay if you explain them in the pull request.
+9. Commit to a new branch named `claude/data-update-YYYY-MM-DD` (today's date), push it, and open a **draft** pull request into `main` titled "Data update YYYY-MM-DD: <surveys>". Its description has:
    - what was published and where, one line per publication;
    - the table that `add-rows.mjs` printed;
    - the summary from `validate.mjs --compare`;
    - anything the second reading disagreed on;
    - what the reviewer should check, including the reuse terms of each new publication and that the private master file gets the same rows.
-9. For candidates, add one comment to the open "Data watch" issue, or open it if there is none, listing only candidates not already listed there.
-10. If nothing is new, change nothing and open nothing.
+10. For candidates, and for surveys that could not be checked, add one comment to the open "Data watch" issue, or open it if there is none, listing only candidates not already listed there.
+11. If every survey was checked and nothing is new, change nothing and open nothing.
 
 End with a short report: what you checked, what you proposed (with links to the pull request and issue) and what you could not reach.
