@@ -4,14 +4,14 @@ A Chinese–English research dashboard of public attitudes toward AI. The noncom
 
 ## Website and development
 
-[Open AI Attitudes Atlas](https://aiattitudes.github.io/). GitHub Pages serves the static website from the root of the `main` branch. The dashboard loads its CSV, survey metadata, geography, translations, and interface code directly from this repository.
+[Open AI Attitudes Atlas](https://aiattitudes.github.io/). GitHub Pages serves the static website from the root of the `main` branch. The website loads its CSV, survey metadata, geography, translations, and interface code directly from this repository. It has an overview, a map and ranking for each question, a profile for each country or area, a side-by-side comparison of up to four places, and a methods page. Each page has its own address, such as `#/topic/benefits/2025`, `#/place/JPN` or `#/compare/CHN,USA,DEU`, so any view can be linked.
 
 To preview a checkout, run `python3 -m http.server 8000` and open `http://localhost:8000/`.
 
 ### Updating the data
 
 1. Export the public rows from the private master to `observations.csv`. Keep the master and withheld rows out of this repository.
-2. Update `catalog.json`, `details.zh.json` and `geography.json` for new surveys, questions, notes and places, as described under [Comparability and updates](#comparability-and-updates). Set `updated` in `catalog.json` to the data date of the new edition. The website, the single-file edition and the release name all take the date from there.
+2. Update `catalog.json`, `details.zh.json` and `geography.json` for new surveys, questions, notes and places, as described under [Comparability and updates](#comparability-and-updates). Give each new question a plain-language wording in Chinese and English under `questions` in `catalog.json`; `featured` lists the questions shown on the overview page. Set `updated` in `catalog.json` to the data date of the new edition. The website, the single-file edition and the release name all take the date from there.
 3. Run `node validate.mjs --compare origin/main`. It checks the files against one another, reports any count in this README or `Source_Reuse_Review.md` that no longer matches the CSV, and summarizes added, removed and changed rows.
 4. Commit to a branch and open a pull request. The **Data checks and build** workflow repeats the check, marks problems on the changed files and shows the change summary on its run page. Merge once it passes.
 

@@ -1,5 +1,12 @@
 {
   "updated": "2026-11-28",
+  "featured": [
+    "benefits",
+    "concern",
+    "trustai",
+    "use",
+    "jobs"
+  ],
   "sources": {
     "ipsos": [
       "Ipsos",
@@ -81,6 +88,12 @@
       "同意 AI 产品和服务带来的好处多于弊端。",
       "Agree that AI-enabled products and services offer more benefits than drawbacks."
     ],
+    "help": [
+      "总体评价",
+      "AI 总体上将帮助本国民众",
+      "基数为听说过 AI 的受访者；询问对本国民众的预期。",
+      "Expect AI to mostly help people in the country, among those aware of AI."
+    ],
     "benefitrisk": [
       "总体评价",
       "个人使用 AI 的收益超过风险",
@@ -94,10 +107,16 @@
       "High or complete acceptance or approval of the assigned AI application."
     ],
     "concern": [
-      "情绪",
+      "期待与担忧",
       "对日常使用 AI 更加担忧",
       "在“更担忧”“同样担忧与兴奋”“更兴奋”等选项中选择更担忧。",
       "More concerned than excited about the increasing use of AI in daily life."
+    ],
+    "oecdexcite": [
+      "期待与担忧",
+      "对 AI 的可能性感到兴奋或以兴奋为主",
+      "仅计表达明确态度的人；排除不确定、拒答及缺失值。 会议初步结果，年份为展示年。",
+      "Excited or mostly excited by the possibilities of AI, among substantive answers."
     ],
     "trustai": [
       "信任",
@@ -105,17 +124,17 @@
       "七项信任意愿量表，合计一定程度上、大多或完全愿意。",
       "Somewhat, mostly or completely willing to trust AI systems on a seven-item measure."
     ],
-    "jobs": [
-      "就业",
-      "预计本国工作岗位将减少",
-      "询问 AI 在未来 20 年对本国工作岗位总量的影响。",
-      "Expect AI to reduce the overall number of domestic jobs over the next 20 years."
+    "trustinfo": [
+      "信任",
+      "高度信任 AI 提供准确信息",
+      "听说过 AI 的受访者中，非常或完全信任 AI 提供准确信息的比例。",
+      "Trust AI a lot or completely to provide accurate information, among those aware of AI."
     ],
-    "robots": [
-      "就业",
-      "对职场使用机器人和 AI 持正面看法",
-      "认为在工作场所使用机器人和 AI 非常或比较正面，两者合并提问。",
-      "Very or fairly positive about the use of robots and AI in the workplace."
+    "use": [
+      "使用",
+      "曾因工作或个人事务使用 AI",
+      "全体受访成年人；汇总原表的每日、每周和每月或更低频率三类，分项四舍五入可能影响末位。",
+      "Ever used AI for work or personal purposes; sum of three published frequency categories."
     ],
     "genuse": [
       "使用",
@@ -135,36 +154,86 @@
       "统计全人口中的用户比例，取年末时点。",
       "Generative AI users as a share of total population at year-end."
     ],
+    "jobs": [
+      "工作与就业",
+      "预计本国工作岗位将减少",
+      "询问 AI 在未来 20 年对本国工作岗位总量的影响。",
+      "Expect AI to reduce the overall number of domestic jobs over the next 20 years."
+    ],
+    "robots": [
+      "工作与就业",
+      "对职场使用机器人和 AI 持正面看法",
+      "认为在工作场所使用机器人和 AI 非常或比较正面，两者合并提问。",
+      "Very or fairly positive about the use of robots and AI in the workplace."
+    ],
     "regulate": [
-      "治理",
+      "监管",
       "支持用法律规范生成式 AI",
       "上网者中支持或非常支持用法律规范生成式 AI 产品或服务的比例。",
       "Support or strongly support legal regulation of generative AI products and services."
-    ],
-    "use": [
-      "使用",
-      "曾因工作或个人事务使用 AI",
-      "全体受访成年人；汇总原表的每日、每周和每月或更低频率三类，分项四舍五入可能影响末位。",
-      "Ever used AI for work or personal purposes; sum of three published frequency categories."
-    ],
-    "help": [
-      "总体评价",
-      "AI 总体上将帮助本国民众",
-      "基数为听说过 AI 的受访者；询问对本国民众的预期。",
-      "Expect AI to mostly help people in the country, among those aware of AI."
-    ],
-    "trustinfo": [
-      "信任",
-      "高度信任 AI 提供准确信息",
-      "听说过 AI 的受访者中，非常或完全信任 AI 提供准确信息的比例。",
-      "Trust AI a lot or completely to provide accurate information, among those aware of AI."
-    ],
-    "oecdexcite": [
-      "情绪",
-      "对 AI 的可能性感到兴奋或以兴奋为主",
-      "仅计表达明确态度的人；排除不确定、拒答及缺失值。 会议初步结果，年份为展示年。",
-      "Excited or mostly excited by the possibilities of AI, among substantive answers."
     ]
+  },
+  "questions": {
+    "benefits": {
+      "zh": "AI 产品和服务利大于弊吗？",
+      "en": "Do AI products and services offer more benefits than drawbacks?"
+    },
+    "help": {
+      "zh": "AI 会帮助本国民众吗？",
+      "en": "Will AI help people in their country?"
+    },
+    "benefitrisk": {
+      "zh": "对自己来说，AI 的收益大于风险吗？",
+      "en": "Do the personal benefits of AI outweigh the risks?"
+    },
+    "accept": {
+      "zh": "有多少人高度接受 AI？",
+      "en": "How many people strongly accept AI?"
+    },
+    "concern": {
+      "zh": "对 AI 担忧多于兴奋吗？",
+      "en": "More concerned than excited about AI?"
+    },
+    "oecdexcite": {
+      "zh": "对 AI 的前景感到兴奋吗？",
+      "en": "Excited about what AI can do?"
+    },
+    "trustai": {
+      "zh": "愿意信任 AI 系统吗？",
+      "en": "Willing to trust AI systems?"
+    },
+    "trustinfo": {
+      "zh": "相信 AI 提供的信息准确吗？",
+      "en": "Trust AI to give accurate information?"
+    },
+    "use": {
+      "zh": "用过 AI 吗？",
+      "en": "Have people used AI?"
+    },
+    "genuse": {
+      "zh": "近三个月用过生成式 AI 吗？",
+      "en": "Used generative AI in the past three months?"
+    },
+    "twuse": {
+      "zh": "近三个月用过生成式 AI 吗？",
+      "en": "Used generative AI in the past three months?"
+    },
+    "cnuse": {
+      "zh": "生成式 AI 用户占人口多少？",
+      "en": "What share of the population uses generative AI?"
+    },
+    "jobs": {
+      "zh": "AI 会让本国工作岗位变少吗？",
+      "en": "Will AI mean fewer jobs in their country?"
+    },
+    "robots": {
+      "zh": "看好在工作中使用机器人和 AI 吗？",
+      "en": "Positive about robots and AI at work?"
+    },
+    "regulate": {
+      "zh": "支持用法律监管生成式 AI 吗？",
+      "en": "Support legal regulation of generative AI?"
+    }
   },
   "en": {
     "indicators": {
@@ -172,6 +241,11 @@
         "Overall views",
         "AI products offer more benefits than drawbacks",
         "Agree that AI-enabled products and services offer more benefits than drawbacks."
+      ],
+      "help": [
+        "Overall views",
+        "Expect AI to help people in the country",
+        "Expect AI to mostly help people in the country, among those aware of AI."
       ],
       "benefitrisk": [
         "Overall views",
@@ -184,24 +258,29 @@
         "High or complete acceptance or approval of the assigned AI application."
       ],
       "concern": [
-        "Sentiment",
+        "Excitement and concern",
         "More concerned than excited about AI",
         "More concerned than excited about the increasing use of AI in daily life."
+      ],
+      "oecdexcite": [
+        "Excitement and concern",
+        "Excited or mostly excited about AI",
+        "Excited or mostly excited by the possibilities of AI, among substantive answers. Preliminary conference result; year refers to the presentation."
       ],
       "trustai": [
         "Trust",
         "Willing to trust AI systems",
         "Somewhat, mostly or completely willing to trust AI systems on a seven-item measure."
       ],
-      "jobs": [
-        "Employment",
-        "Expect AI to reduce jobs",
-        "Expect AI to reduce the overall number of domestic jobs over the next 20 years."
+      "trustinfo": [
+        "Trust",
+        "High trust in the accuracy of AI information",
+        "Trust AI a lot or completely to provide accurate information, among those aware of AI."
       ],
-      "robots": [
-        "Employment",
-        "Positive about robots and AI at work",
-        "Very or fairly positive about the use of robots and AI in the workplace."
+      "use": [
+        "Use",
+        "Ever used AI",
+        "Ever used AI for work or personal purposes; sum of three published frequency categories."
       ],
       "genuse": [
         "Use",
@@ -218,30 +297,20 @@
         "Generative AI users as a share of the population",
         "Generative AI users as a share of total population at year-end."
       ],
+      "jobs": [
+        "Work and jobs",
+        "Expect AI to reduce jobs",
+        "Expect AI to reduce the overall number of domestic jobs over the next 20 years."
+      ],
+      "robots": [
+        "Work and jobs",
+        "Positive about robots and AI at work",
+        "Very or fairly positive about the use of robots and AI in the workplace."
+      ],
       "regulate": [
-        "Governance",
+        "Regulation",
         "Support for regulating generative AI",
         "Support or strongly support legal regulation of generative AI products and services."
-      ],
-      "use": [
-        "Use",
-        "Ever used AI",
-        "Ever used AI for work or personal purposes; sum of three published frequency categories."
-      ],
-      "help": [
-        "Overall views",
-        "Expect AI to help people in the country",
-        "Expect AI to mostly help people in the country, among those aware of AI."
-      ],
-      "trustinfo": [
-        "Trust",
-        "High trust in the accuracy of AI information",
-        "Trust AI a lot or completely to provide accurate information, among those aware of AI."
-      ],
-      "oecdexcite": [
-        "Sentiment",
-        "Excited or mostly excited about AI",
-        "Excited or mostly excited by the possibilities of AI, among substantive answers. Preliminary conference result; year refers to the presentation."
       ]
     },
     "sources": {

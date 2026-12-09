@@ -185,6 +185,24 @@ if (catalog) {
     warn(`catalog.json lists survey ${s}, which has no rows. The atlas still counts it among its surveys.`, 'catalog.json');
   for (const i of Object.keys(catalog.indicators ?? {})) if (structureOK && !used('indicator').has(i))
     warn(`catalog.json lists indicator ${i}, which has no rows.`, 'catalog.json');
+  // The plain-language question shown for each indicator, and the ones on the overview page.
+  const questions = catalog.questions ?? {};
+  for (const [k, q] of Object.entries(questions)) {
+    if (!catalog.indicators?.[k]) error(`catalog.json has a question for ${k}, which is not an indicator in catalog.json.`, 'catalog.json');
+    else if (typeof q?.zh !== 'string' || !q.zh.trim() || typeof q?.en !== 'string' || !q.en.trim())
+      error(`catalog.json needs a Chinese and an English question for ${k}, as {"zh": "…", "en": "…"}.`, 'catalog.json');
+  }
+  for (const k of Object.keys(catalog.indicators ?? {})) if (structureOK && used('indicator').has(k) && !questions[k])
+    warn(`catalog.json has no question for indicator ${k}. The website shows its short label instead.`, 'catalog.json');
+  if (catalog.featured !== undefined && !Array.isArray(catalog.featured)) {
+    error('catalog.json "featured" must be a list of indicator codes.', 'catalog.json');
+  } else {
+    for (const k of catalog.featured ?? []) {
+      if (!catalog.indicators?.[k]) error(`catalog.json features ${k} on the overview, but it is not an indicator in catalog.json.`, 'catalog.json');
+      else if (structureOK && !used('indicator').has(k)) error(`catalog.json features ${k} on the overview, but it has no rows.`, 'catalog.json');
+    }
+    if (!catalog.featured?.length) warn('catalog.json features no questions, so the overview page shows none.', 'catalog.json');
+  }
 }
 if (geography) {
   const shapes = new Set([...(geography.paths ?? []).map(p => p[0]), ...Object.keys(geography.pins ?? {})]);
