@@ -2,9 +2,10 @@
 #
 # Pull requests: validate.mjs checks the data and summarizes changes against the target branch
 #   (see the run's summary page), then build.mjs must succeed. Nothing is committed.
-# Pushes to main: the same checks against the previous commit. Then standalone.html is rebuilt
-#   and committed if it changed. If the data are valid and the "updated" date in catalog.json
-#   has no release yet, release data-YYYY-MM-DD is published with the public files attached.
+# Pushes to main: the same checks against the previous commit. Then standalone.html and
+#   i18n/strings.json are rebuilt and committed if they changed. If the data are valid and the
+#   "updated" date in catalog.json has no release yet, release data-YYYY-MM-DD is published
+#   with the public files attached.
 name: Data checks and build
 
 on:
@@ -48,7 +49,13 @@ jobs:
       - name: Build standalone.html
         run: node build.mjs
 
-      - name: Commit standalone.html if it changed
+      # i18n/strings.json lists every text for translators (see i18n/README.md).
+      # A text the exporter cannot read is reported here but does not stop the build.
+      - name: Export the texts for translators
+        continue-on-error: true
+        run: node i18n/export.mjs
+
+      - name: Commit standalone.html and i18n/strings.json if they changed
         id: commit
         if: github.event_name != 'pull_request'
         run: |
@@ -58,14 +65,14 @@ jobs:
             echo "superseded=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if git diff --quiet -- standalone.html; then
-            echo "standalone.html is already up to date."
+          if git diff --quiet -- standalone.html i18n/strings.json; then
+            echo "standalone.html and i18n/strings.json are already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add standalone.html
-          git commit -m "Rebuild standalone.html from ${GITHUB_SHA::7}"
+          git add standalone.html i18n/strings.json
+          git commit -m "Rebuild standalone.html and i18n/strings.json from ${GITHUB_SHA::7}"
           git push origin "HEAD:$GITHUB_REF_NAME"
 
       - name: Publish a release for a new data date

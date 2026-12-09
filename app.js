@@ -473,7 +473,7 @@ function viewAbout() {
     [external(REPOSITORY + '/releases', tr('历史版本', 'Past editions') + ' ↗'), tr('每次数据更新都会存档一个版本，便于准确引用。', 'Each data update is archived as a release, so citations can point to an exact edition.')]
   ];
   return `<div class="frame page-head">
-<p class="eyebrow">${tr('数据截至 ', 'Data as of ')}${dateText()}</p>
+<p class="eyebrow">${tr(`数据截至 ${dateText()}`, `Data as of ${dateText()}`)}</p>
 <h1 tabindex="-1">${tr('方法与数据', 'Methods and data')}</h1>
 <p class="lede">${tr('本图谱照录各项调查已公开发布的百分比，不重新加权、不做估算，也不把不同调查合成指数。', 'The atlas transcribes the percentages each survey has published. It does not reweight or estimate them, or combine surveys into an index.')}</p>
 </div>
@@ -503,7 +503,7 @@ function renderNav(view) {
 }
 function renderFooter() {
   $('#footer').innerHTML = `<div class="frame foot-grid">
-<div><p class="foot-brand">${tr('全球 AI 态度图谱', 'AI Attitudes Atlas')}</p><p>${tr('独立的非商业研究项目，汇编已公开发布的调查结果。', 'An independent, noncommercial research project compiling published survey results.')}</p><p class="foot-date">${tr('数据截至 ', 'Data as of ')}${dateText()}</p></div>
+<div><p class="foot-brand">${tr('全球 AI 态度图谱', 'AI Attitudes Atlas')}</p><p>${tr('独立的非商业研究项目，汇编已公开发布的调查结果。', 'An independent, noncommercial research project compiling published survey results.')}</p><p class="foot-date">${tr(`数据截至 ${dateText()}`, `Data as of ${dateText()}`)}</p></div>
 <div><h2>${tr('数据', 'Data')}</h2><ul><li><a class="download" href="${esc(fileHref('observations.csv'))}" download="observations.csv">${tr('下载公开数据 CSV', 'Download the CSV')}</a></li><li><a href="${esc(fileHref('Source_Reuse_Review.md'))}" download="Source_Reuse_Review.md">${tr('来源、署名与许可', 'Sources, credits and terms')}</a></li><li><a href="${esc(fileHref('README.md'))}" download="README.md">README</a></li></ul></div>
 <div><h2>${tr('了解更多', 'More')}</h2><ul><li><a href="${link.about}">${tr('方法与数据', 'Methods and data')}</a></li><li>${external(REPOSITORY, 'GitHub ↗')}</li></ul></div>
 </div>`;

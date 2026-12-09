@@ -15,13 +15,17 @@ To preview a checkout, run `python3 -m http.server 8000` and open `http://localh
 3. Run `node validate.mjs --compare origin/main`. It checks the files against one another, reports any count in this README or `Source_Reuse_Review.md` that no longer matches the CSV, and summarizes added, removed and changed rows.
 4. Commit to a branch and open a pull request. The **Data checks and build** workflow repeats the check, marks problems on the changed files and shows the change summary on its run page. Merge once it passes.
 
-Merging to `main` publishes the website. A push made directly to `main` is published at once, before any check runs, so make data changes through a pull request. After each push to `main`, the same workflow (`.github/workflows/site.yml`) rebuilds the [downloadable single-file edition](https://aiattitudes.github.io/standalone.html) with `node build.mjs` and commits `standalone.html` when it changes. When the data pass the check and their date has no release yet, it also publishes a `data-YYYY-MM-DD` [release](https://github.com/aiattitudes/aiattitudes.github.io/releases). The release attaches the CSV, the single-file edition and both documents, and its notes list the changes since the previous release.
+Merging to `main` publishes the website. A push made directly to `main` is published at once, before any check runs, so make data changes through a pull request. After each push to `main`, the same workflow (`.github/workflows/site.yml`) rebuilds the [downloadable single-file edition](https://aiattitudes.github.io/standalone.html) with `node build.mjs` and commits `standalone.html` when it changes, together with `i18n/strings.json` (see [Wording and translation](#wording-and-translation)). When the data pass the check and their date has no release yet, it also publishes a `data-YYYY-MM-DD` [release](https://github.com/aiattitudes/aiattitudes.github.io/releases). The release attaches the CSV, the single-file edition and both documents, and its notes list the changes since the previous release.
 
 New rows can also be added without the master: `node add-rows.mjs new-rows.json` appends rows given as JSON, copies the stable fields from the survey's earlier rows and refuses duplicates. Add the same rows to the master afterwards.
 
 ### Automatic data watch
 
 A scheduled Claude Code task checks the watched surveys twice a month, following [.github/data-watch.md](.github/data-watch.md). When a survey already in the atlas publishes a new wave, it transcribes the results, has them read a second time, runs the check and opens a **draft pull request** for review. New surveys, new questions and results whose reuse terms need a decision go to an issue titled "Data watch" instead. Nothing is published until a pull request is merged.
+
+### Wording and translation
+
+Every text a reader sees, in Chinese and English, is listed in [`i18n/strings.json`](i18n/strings.json) with a stable id, where it appears and what may not change. [`i18n/README.md`](i18n/README.md) is the brief for an AI agent or a translator: give it that file and the brief, and it returns a JSON file of changed texts. `node i18n/check.mjs output.json` checks that file (placeholders, fixed texts, required statements), and `node i18n/apply.mjs output.json` writes it back to `app.js`, `language.js`, `index.html`, `catalog.json`, `details.zh.json` and `geography.json`. Then run `node validate.mjs && node build.mjs` and review the diff.
 
 ## Survey coverage
 
