@@ -17,6 +17,12 @@ To preview a checkout, run `python3 -m http.server 8000` and open `http://localh
 
 Merging to `main` publishes the website. A push made directly to `main` is published at once, before any check runs, so make data changes through a pull request. After each push to `main`, the same workflow (`.github/workflows/site.yml`) rebuilds the [downloadable single-file edition](https://aiattitudes.github.io/standalone.html) with `node build.mjs` and commits `standalone.html` when it changes. When the data pass the check and their date has no release yet, it also publishes a `data-YYYY-MM-DD` [release](https://github.com/aiattitudes/aiattitudes.github.io/releases). The release attaches the CSV, the single-file edition and both documents, and its notes list the changes since the previous release.
 
+New rows can also be added without the master: `node add-rows.mjs new-rows.json` appends rows given as JSON, copies the stable fields from the survey's earlier rows and refuses duplicates. Add the same rows to the master afterwards.
+
+### Automatic data watch
+
+A scheduled Claude Code task checks the watched surveys twice a month, following [.github/data-watch.md](.github/data-watch.md). When a survey already in the atlas publishes a new wave, it transcribes the results, has them read a second time, runs the check and opens a **draft pull request** for review. New surveys, new questions and results whose reuse terms need a decision go to an issue titled "Data watch" instead. Nothing is published until a pull request is merged.
+
 ## Survey coverage
 
 | Survey | Indicator codes and measures | Period | Rows |
@@ -48,7 +54,7 @@ Merging to `main` publishes the website. A push made directly to `main` is publi
 
 The atlas displays 中国台湾 / Taiwan, China (TWN), following the English short name in the [World Bank WDI glossary](https://databank.worldbank.org/metadataglossary/world-development-indicators/country/TWN). Survey details and the CSV retain the geographic labels used by each source.
 
-Compare countries within the same survey item. The dashboard preserves the published percentages and weights implicit in them. It computes no pooled global average or composite acceptance score. The map opens on the latest Ipsos wave on whether AI products and services offer more benefits than drawbacks. Select “Number of surveys” to see coverage by geography. Blank comparisons indicate unavailable observations, including figures withheld from this edition. A reported zero remains zero.
+Compare countries within the same survey item. The dashboard preserves the published percentages and weights implicit in them. It computes no pooled global average or composite acceptance score. The overview's map shows how many surveys cover each country or area, and each question has its own map for one survey year. Blank comparisons indicate unavailable observations, including figures withheld from this edition. A reported zero remains zero.
 
 Ipsos fielded its earliest wave in late 2021 and published it in 2022. Its online samples in some markets represent a more urban and connected population. India changed survey mode in 2026. Great Britain and the United Kingdom share a dashboard profile but retain their survey-specific labels. The mainland China 2025 Ipsos cell is blank in the public edition.
 
