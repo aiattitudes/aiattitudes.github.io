@@ -1,8 +1,8 @@
 {
  "about": "Every text a reader sees on the AI Attitudes Atlas (https://aiattitudes.github.io/). Read i18n/README.md before changing any of it.",
- "strings_version": "bf012cb3e008",
+ "strings_version": "24b322cf8a91",
  "counts": {
-  "interface": 185,
+  "interface": 183,
   "theme": 6,
   "question": 15,
   "definition": 15,
@@ -1206,6 +1206,19 @@
    "en": "Notes"
   },
   {
+   "id": "U162",
+   "group": "interface",
+   "where": "方法与数据页 · 来源与许可",
+   "shown_to": "页面",
+   "note": "只有一个时英文用 en_one 的单数形式",
+   "zh": "{数} 条结果",
+   "en": "{数} results",
+   "en_one": "1 result",
+   "placeholders": [
+    "{数}"
+   ]
+  },
+  {
    "id": "U159",
    "group": "interface",
    "where": "方法与数据页 · 来源与许可",
@@ -1222,49 +1235,20 @@
    "en": "Terms"
   },
   {
-   "id": "U161",
-   "group": "interface",
-   "where": "方法与数据页 · 来源与许可",
-   "shown_to": "页面",
-   "zh": "公开收录",
-   "en": "In this edition"
-  },
-  {
-   "id": "U162",
-   "group": "interface",
-   "where": "方法与数据页 · 来源与许可",
-   "shown_to": "页面",
-   "note": "只有一个时英文用 en_one 的单数形式",
-   "zh": "{数} 条结果",
-   "en": "{数} results",
-   "en_one": "1 result",
-   "placeholders": [
-    "{数}"
-   ]
-  },
-  {
-   "id": "U163",
-   "group": "interface",
-   "where": "方法与数据页 · 来源与许可",
-   "shown_to": "页面",
-   "zh": "使用条款",
-   "en": "Terms"
-  },
-  {
-   "id": "U164",
-   "group": "interface",
-   "where": "方法与数据页 · 来源与许可",
-   "shown_to": "页面",
-   "zh": "署名",
-   "en": "Credit"
-  },
-  {
    "id": "U165",
    "group": "interface",
    "where": "方法与数据页 · 来源与许可",
    "shown_to": "页面",
    "zh": "各来源的署名与条款",
    "en": "Credits and terms for each source"
+  },
+  {
+   "id": "U191",
+   "group": "interface",
+   "where": "方法与数据页 · 来源与许可",
+   "shown_to": "页面",
+   "zh": "引用或转发数据时，请附上对应来源下列出的署名。",
+   "en": "When you cite or share the data, include the credit listed under its source."
   },
   {
    "id": "U166",
