@@ -22,6 +22,8 @@
   color: var(--ink);
   -webkit-text-size-adjust: 100%;
 }
+/* Avoid leaving one or two characters alone on the last line of running text. */
+p, dd, li { text-wrap: pretty; }
 /* Shades for results (b0–b4: 0–19% … 80–100%) and for survey coverage (n1–n6+). */
 .b0 { --f: #d9efe9; } .b1 { --f: #a6d8cf; } .b2 { --f: #69b9b6; } .b3 { --f: #2f8ea3; } .b4 { --f: #165f80; }
 .n1 { --f: #dfe8f1; } .n2 { --f: #bdd0e4; } .n3 { --f: #94b3d4; } .n4 { --f: #6b93c0; } .n5 { --f: #4673a8; } .n6 { --f: #2a5387; }
@@ -205,6 +207,7 @@ h1[tabindex="-1"]:focus, main:focus { outline: none; }
 .topic-grid { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(260px, 1fr); gap: 20px; align-items: start; }
 .facts { padding: 4px 22px; }
 .facts dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+.facts dd { text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
 .fact { grid-column: 1 / -1; padding: 11px 0; border-bottom: 1px solid var(--rule-soft); }
 .fact.half { grid-column: auto; }
 .fact:last-child { border-bottom: 0; }
