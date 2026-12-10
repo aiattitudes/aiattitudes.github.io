@@ -15,12 +15,9 @@ const parser = read('csv.js');
 const app = read('app.js');
 const start = 'startTracker({...data.geography, rows: parseCSV(data.csv)}, data.catalog, data.notes);';
 
-// Documents linked from the pages travel inside the file. app.js looks links up in atlasFiles.
-const dataLink = (name, mime) => `data:${mime};charset=utf-8;base64,` + Buffer.from(read(name)).toString('base64');
-const atlasFiles = {
-  'README.md': dataLink('README.md', 'text/markdown'),
-  'Source_Reuse_Review.md': dataLink('Source_Reuse_Review.md', 'text/markdown')
-};
+// Files the pages offer for download travel inside the file; app.js looks links up in atlasFiles. Only the
+// CSV is offered, and it is added in the browser from the embedded data.
+const atlasFiles = {};
 
 // Render the overview in English, as a browser would on a first visit.
 const elements = new Map();

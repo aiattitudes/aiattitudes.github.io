@@ -8,7 +8,7 @@
 //   #/compare/<GEO>,<GEO>,…         up to four places side by side
 //   #/about                         methods: how to read the numbers and how the data are compiled
 //   #/about/sources | data          credits and terms for each source | downloads, CSV columns, citation
-//   #/about/readme | review[/<id>]  README.md and Source_Reuse_Review.md, shown as pages
+//   #/about/project                 author and contact (the old readme and review addresses open data)
 //
 // Pages are built as HTML strings, so build.mjs can render the overview without a browser.
 // Results are only set side by side within one question and one survey year, and the atlas
@@ -457,13 +457,12 @@ function sourceCard(s) {
 }
 // ---------------------------------------------------------------- methods and data
 // The section has four tabs. README.md and Source_Reuse_Review.md are not shown in the site: Download and
-// cite links to GitHub, which shows them formatted, and to the files themselves.
+// cite links to GitHub, which shows them formatted and offers the files.
 const ABOUT_PARTS = ['methods', 'sources', 'data', 'project'];
 const aboutLink = part => part === 'methods' ? link.about : `${link.about}/${part}`;
 const aboutLabel = part => ({
   methods: tr('方法', 'Methods'), sources: tr('来源与许可', 'Sources and terms'), data: tr('下载与引用', 'Download and cite'), project: tr('关于本站', 'About')
 })[part];
-const fileLink = name => `<a href="${esc(fileHref(name))}" download="${name}">${tr('下载原文件', 'Download the file')}</a>`;
 const githubDoc = (name, label) => external(`${REPOSITORY}/blob/main/${name}`, `${label} ↗`);
 function viewAbout(route) {
   const ledes = {
@@ -551,8 +550,8 @@ function aboutProject() {
 function aboutData() {
   const downloads = [
     [`<a class="download" href="${esc(fileHref('observations.csv'))}" download="observations.csv">observations.csv</a>`, tr(`全部 ${rows.length} 条公开结果，每行一条，附数据来源、样本及许可信息。可用 Excel 打开。`, `All ${rows.length} public results, one per row, with source, sample and terms. Opens in Excel.`)],
-    [githubDoc('README.md', 'README'), tr('字段说明、数据可比性及更新方法。', 'Column guide, comparability notes and how the data are updated.') + ' ' + fileLink('README.md')],
-    [githubDoc('Source_Reuse_Review.md', tr('来源审核记录', 'Source review')), tr('各来源的署名、许可条款及收录理由。分享数据时请一并附上。', 'Credits, terms and the inclusion decision for each source. Keep it with any copy of the data.') + ' ' + fileLink('Source_Reuse_Review.md')],
+    [githubDoc('README.md', 'README'), tr('字段说明、数据可比性及更新方法。', 'Column guide, comparability notes and how the data are updated.')],
+    [githubDoc('Source_Reuse_Review.md', tr('来源审核记录', 'Source review')), tr('各来源的署名、许可条款及收录理由。分享数据时请一并附上。', 'Credits, terms and the inclusion decision for each source. Keep it with any copy of the data.')],
     [`<a href="standalone.html">standalone.html</a>`, tr('单文件离线版，下载后无需联网即可浏览。', 'A single-file offline edition that works without a connection.')],
     [external(REPOSITORY + '/releases', tr('历史版本', 'Past editions') + ' ↗'), tr('每次数据更新均存档为独立版本，便于准确引用。', 'Each data update is archived as a release, so citations can point to an exact edition.')]
   ];
