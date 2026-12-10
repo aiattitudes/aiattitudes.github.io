@@ -20,6 +20,7 @@ const isEnglish = () => language() === 'en';
 // standalone.html supplies its documents as data links; the website links to the files.
 const fileHref = name => (typeof atlasFiles !== 'undefined' && atlasFiles[name]) || name;
 const REPOSITORY = 'https://github.com/aiattitudes/aiattitudes.github.io';
+const AUTHOR = 'Zhuowen Li';
 const DEFAULT_COMPARE = ['CHN', 'USA', 'DEU'];
 const MAX_COMPARE = 4;
 
@@ -559,7 +560,7 @@ function aboutData() {
 <table class="detail-table field-table"><thead><tr><th>${tr('字段', 'Columns')}</th><th>${tr('含义', 'Meaning')}</th></tr></thead>
 <tbody>${columns.map(([names, text]) => `<tr><td>${names.split(', ').map(c => `<code>${c}</code>`).join(' ')}</td><td>${text}</td></tr>`).join('')}</tbody></table></section>
 <section class="frame block"><h2>${tr('建议引用', 'Suggested citation')}</h2>
-<div class="cite"><p>${tr(`全球 AI 态度图谱（AI Attitudes Atlas），数据截至 ${dateText()}。https://aiattitudes.github.io/`, `AI Attitudes Atlas. Data as of ${dateText()}. https://aiattitudes.github.io/`)}</p></div></section>`;
+<div class="cite"><p>${tr(`${AUTHOR}：全球 AI 态度图谱（AI Attitudes Atlas），数据截至 ${dateText()}。https://aiattitudes.github.io/`, `${AUTHOR}. AI Attitudes Atlas. Data as of ${dateText()}. https://aiattitudes.github.io/`)}</p></div></section>`;
 }
 
 // ---------------------------------------------------------------- documents
@@ -655,7 +656,7 @@ function renderNav(view) {
 }
 function renderFooter() {
   $('#footer').innerHTML = `<div class="frame foot-grid">
-<div><p class="foot-brand">${tr('全球 AI 态度图谱', 'AI Attitudes Atlas')}</p><p>${tr('独立的非商业研究项目，汇编已公开发布的调查结果。', 'An independent, noncommercial research project compiling published survey results.')}</p><p class="foot-date">${tr(`数据截至 ${dateText()}`, `Data as of ${dateText()}`)}</p></div>
+<div><p class="foot-brand">${tr('全球 AI 态度图谱', 'AI Attitudes Atlas')}</p><p>${tr('独立的非商业研究项目，汇编已公开发布的调查结果。', 'An independent, noncommercial research project compiling published survey results.')}</p><p class="foot-date">${tr(`作者：${AUTHOR}`, `By ${AUTHOR}`)}<br>${tr(`数据截至 ${dateText()}`, `Data as of ${dateText()}`)}</p></div>
 <div><h2>${tr('数据', 'Data')}</h2><ul><li><a class="download" href="${esc(fileHref('observations.csv'))}" download="observations.csv">${tr('下载公开数据 CSV', 'Download the CSV')}</a></li><li><a href="${aboutLink('sources')}">${tr('来源、署名与许可', 'Sources, credits and terms')}</a></li><li><a href="${aboutLink('readme')}">README</a></li></ul></div>
 <div><h2>${tr('了解更多', 'More')}</h2><ul><li><a href="${link.about}">${tr('方法与数据', 'Methods and data')}</a></li><li>${external(REPOSITORY, 'GitHub ↗')}</li></ul></div>
 </div>`;

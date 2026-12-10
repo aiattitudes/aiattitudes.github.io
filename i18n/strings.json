@@ -1,8 +1,8 @@
 {
  "about": "Every text a reader sees on the AI Attitudes Atlas (https://aiattitudes.github.io/). Read i18n/README.md before changing any of it.",
- "strings_version": "e5e30a329d4a",
+ "strings_version": "150109394b99",
  "counts": {
-  "interface": 178,
+  "interface": 179,
   "theme": 6,
   "question": 15,
   "definition": 15,
@@ -1410,13 +1410,14 @@
    "en": "Suggested citation"
   },
   {
-   "id": "U123",
+   "id": "U181",
    "group": "interface",
    "where": "方法与数据页 · 下载与引用",
    "shown_to": "页面",
-   "zh": "全球 AI 态度图谱（AI Attitudes Atlas），数据截至 {数据日期}。https://aiattitudes.github.io/",
-   "en": "AI Attitudes Atlas. Data as of {数据日期}. https://aiattitudes.github.io/",
+   "zh": "{作者姓名}：全球 AI 态度图谱（AI Attitudes Atlas），数据截至 {数据日期}。https://aiattitudes.github.io/",
+   "en": "{作者姓名}. AI Attitudes Atlas. Data as of {数据日期}. https://aiattitudes.github.io/",
    "placeholders": [
+    "{作者姓名}",
     "{数据日期}"
    ]
   },
@@ -1443,6 +1444,17 @@
    "shown_to": "页面",
    "zh": "独立的非商业研究项目，汇编已公开发布的调查结果。",
    "en": "An independent, noncommercial research project compiling published survey results."
+  },
+  {
+   "id": "U182",
+   "group": "interface",
+   "where": "页脚",
+   "shown_to": "页面",
+   "zh": "作者：{作者姓名}",
+   "en": "By {作者姓名}",
+   "placeholders": [
+    "{作者姓名}"
+   ]
   },
   {
    "id": "U125",

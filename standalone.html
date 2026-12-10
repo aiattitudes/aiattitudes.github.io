@@ -5,6 +5,7 @@
 <meta name="google-site-verification" content="nBjCMBYO70EpAPLzpECk08yLh4fvIyP0SDaxfKU8NlM">
 <link rel="canonical" href="https://aiattitudes.github.io/">
 <meta name="description" content="Explore public attitudes toward AI across countries and surveys. An independent bilingual research project.">
+<meta name="author" content="Zhuowen Li">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>全球 AI 态度图谱 | AI Attitudes Atlas</title>
@@ -488,7 +489,7 @@ details summary { cursor: pointer; font-weight: 600; color: var(--link); }
 <div class="theme-grid"><section class="theme-card"><h3>总体看法</h3><ul class="q-list"><li><a href="#/topic/benefits/2026"><span>AI 产品和服务利大于弊吗？</span><small>益普索 · 2026 · 32 个国家和地区</small></a></li><li><a href="#/topic/help/2026"><span>AI 总体上会帮助本国民众吗？</span><small>盖洛普 · 2026 · 10 个国家和地区</small></a></li><li><a href="#/topic/benefitrisk/2025"><span>对自己来说，AI 的好处大于风险吗？</span><small>墨尔本大学 × 毕马威 · 2025 · 47 个国家和地区</small></a></li><li><a href="#/topic/accept/2025"><span>高度接受 AI 的人有多少？</span><small>墨尔本大学 × 毕马威 · 2025 · 47 个国家和地区</small></a></li></ul></section><section class="theme-card"><h3>期待与担忧</h3><ul class="q-list"><li><a href="#/topic/concern/2026"><span>对 AI 担忧多于兴奋吗？</span><small>皮尤 · 2026 · 37 个国家和地区</small></a></li><li><a href="#/topic/oecdexcite/2026"><span>对 AI 的前景感到兴奋吗？</span><small>OECD（初步结果） · 2026 年会议发布 · 7 个国家和地区</small></a></li></ul></section><section class="theme-card"><h3>信任</h3><ul class="q-list"><li><a href="#/topic/trustai/2025"><span>愿意信任 AI 系统吗？</span><small>墨尔本大学 × 毕马威 · 2025 · 47 个国家和地区</small></a></li><li><a href="#/topic/trustinfo/2026"><span>相信 AI 给出的信息准确吗？</span><small>盖洛普 · 2026 · 4 个国家和地区</small></a></li></ul></section><section class="theme-card"><h3>使用情况</h3><ul class="q-list"><li><a href="#/topic/use/2026"><span>用过 AI 吗？</span><small>盖洛普 · 2026 · 37 个国家和地区</small></a></li><li><a href="#/topic/genuse/2026"><span>近三个月用过生成式 AI 吗？</span><small>美洲开发银行 · 2026 · 17 个国家和地区</small></a></li><li><a href="#/topic/twuse/2025"><span>近三个月用过生成式 AI 吗？</span><small>TWNIC · 2025 · 1 个国家和地区</small></a></li><li><a href="#/topic/cnuse/2025"><span>生成式 AI 用户占总人口多少？</span><small>CNNIC · 2025 · 1 个国家和地区</small></a></li></ul></section><section class="theme-card"><h3>工作与就业</h3><ul class="q-list"><li><a href="#/topic/jobs/2026"><span>AI 会让本国工作岗位变少吗？</span><small>皮尤 · 2026 · 37 个国家和地区</small></a></li><li><a href="#/topic/robots/2024"><span>看好在工作中使用机器人和 AI 吗？</span><small>欧洲晴雨表 · 2024 · 27 个国家和地区</small></a></li></ul></section><section class="theme-card"><h3>监管</h3><ul class="q-list"><li><a href="#/topic/regulate/2025"><span>支持用法律监管生成式 AI 吗？</span><small>TWNIC · 2025 · 1 个国家和地区</small></a></li></ul></section></div>
 </section></main>
 <footer id="footer" class="site-foot"><div class="frame foot-grid">
-<div><p class="foot-brand">全球 AI 态度图谱</p><p>独立的非商业研究项目，汇编已公开发布的调查结果。</p><p class="foot-date">数据截至 2026 年 11 月 28 日</p></div>
+<div><p class="foot-brand">全球 AI 态度图谱</p><p>独立的非商业研究项目，汇编已公开发布的调查结果。</p><p class="foot-date">作者：Zhuowen Li<br>数据截至 2026 年 11 月 28 日</p></div>
 <div><h2>数据</h2><ul><li><a class="download" href="observations.csv" download="observations.csv">下载公开数据 CSV</a></li><li><a href="#/about/sources">来源、署名与许可</a></li><li><a href="#/about/readme">README</a></li></ul></div>
 <div><h2>了解更多</h2><ul><li><a href="#/about">方法与数据</a></li><li><a href="https://github.com/aiattitudes/aiattitudes.github.io" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li></ul></div>
 </div></footer>
@@ -590,6 +591,7 @@ const isEnglish = () => language() === 'en';
 // standalone.html supplies its documents as data links; the website links to the files.
 const fileHref = name => (typeof atlasFiles !== 'undefined' && atlasFiles[name]) || name;
 const REPOSITORY = 'https://github.com/aiattitudes/aiattitudes.github.io';
+const AUTHOR = 'Zhuowen Li';
 const DEFAULT_COMPARE = ['CHN', 'USA', 'DEU'];
 const MAX_COMPARE = 4;
 
@@ -1129,7 +1131,7 @@ function aboutData() {
 <table class="detail-table field-table"><thead><tr><th>${tr('字段', 'Columns')}</th><th>${tr('含义', 'Meaning')}</th></tr></thead>
 <tbody>${columns.map(([names, text]) => `<tr><td>${names.split(', ').map(c => `<code>${c}</code>`).join(' ')}</td><td>${text}</td></tr>`).join('')}</tbody></table></section>
 <section class="frame block"><h2>${tr('建议引用', 'Suggested citation')}</h2>
-<div class="cite"><p>${tr(`全球 AI 态度图谱（AI Attitudes Atlas），数据截至 ${dateText()}。https://aiattitudes.github.io/`, `AI Attitudes Atlas. Data as of ${dateText()}. https://aiattitudes.github.io/`)}</p></div></section>`;
+<div class="cite"><p>${tr(`${AUTHOR}：全球 AI 态度图谱（AI Attitudes Atlas），数据截至 ${dateText()}。https://aiattitudes.github.io/`, `${AUTHOR}. AI Attitudes Atlas. Data as of ${dateText()}. https://aiattitudes.github.io/`)}</p></div></section>`;
 }
 
 // ---------------------------------------------------------------- documents
@@ -1225,7 +1227,7 @@ function renderNav(view) {
 }
 function renderFooter() {
   $('#footer').innerHTML = `<div class="frame foot-grid">
-<div><p class="foot-brand">${tr('全球 AI 态度图谱', 'AI Attitudes Atlas')}</p><p>${tr('独立的非商业研究项目，汇编已公开发布的调查结果。', 'An independent, noncommercial research project compiling published survey results.')}</p><p class="foot-date">${tr(`数据截至 ${dateText()}`, `Data as of ${dateText()}`)}</p></div>
+<div><p class="foot-brand">${tr('全球 AI 态度图谱', 'AI Attitudes Atlas')}</p><p>${tr('独立的非商业研究项目，汇编已公开发布的调查结果。', 'An independent, noncommercial research project compiling published survey results.')}</p><p class="foot-date">${tr(`作者：${AUTHOR}`, `By ${AUTHOR}`)}<br>${tr(`数据截至 ${dateText()}`, `Data as of ${dateText()}`)}</p></div>
 <div><h2>${tr('数据', 'Data')}</h2><ul><li><a class="download" href="${esc(fileHref('observations.csv'))}" download="observations.csv">${tr('下载公开数据 CSV', 'Download the CSV')}</a></li><li><a href="${aboutLink('sources')}">${tr('来源、署名与许可', 'Sources, credits and terms')}</a></li><li><a href="${aboutLink('readme')}">README</a></li></ul></div>
 <div><h2>${tr('了解更多', 'More')}</h2><ul><li><a href="${link.about}">${tr('方法与数据', 'Methods and data')}</a></li><li>${external(REPOSITORY, 'GitHub ↗')}</li></ul></div>
 </div>`;
