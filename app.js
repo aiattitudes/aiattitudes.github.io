@@ -455,8 +455,11 @@ function sourceCard(s) {
 </article>`;
 }
 // ---------------------------------------------------------------- methods and data
-// The section has six parts; README.md and Source_Reuse_Review.md are shown as pages.
-const ABOUT_PARTS = ['methods', 'sources', 'data', 'readme', 'review', 'project'];
+// The section has four tabs. README.md and Source_Reuse_Review.md are shown as pages one level down,
+// under Download and cite and under Sources and terms, which link to them.
+const ABOUT_PARTS = ['methods', 'sources', 'data', 'project', 'readme', 'review'];
+const ABOUT_TABS = ['methods', 'sources', 'data', 'project'];
+const DOC_PARENT = {readme: 'data', review: 'sources'};
 const DOCS = {readme: 'README.md', review: 'Source_Reuse_Review.md'};
 const aboutLink = part => part === 'methods' ? link.about : `${link.about}/${part}`;
 const aboutLabel = part => ({
@@ -478,7 +481,7 @@ function viewAbout(route) {
 <p class="eyebrow">${tr(`数据截至 ${dateText()}`, `Data as of ${dateText()}`)}</p>
 <h1 tabindex="-1">${tr('方法与数据', 'Methods and data')}</h1>
 <p class="lede">${ledes[route.part]}</p>
-<nav class="subnav" aria-label="${tr('方法与数据', 'Methods and data')}">${ABOUT_PARTS.map(p => `<a href="${aboutLink(p)}"${p === route.part ? ' aria-current="page"' : ''}>${aboutLabel(p)}</a>`).join('')}</nav>
+<nav class="subnav" aria-label="${tr('方法与数据', 'Methods and data')}">${ABOUT_TABS.map(p => `<a href="${aboutLink(p)}"${p === route.part ? ' aria-current="page"' : p === DOC_PARENT[route.part] ? ' aria-current="true"' : ''}>${aboutLabel(p)}</a>`).join('')}</nav>
 </div>
 ${parts[route.part](route)}`;
 }
@@ -595,7 +598,8 @@ function loadDoc(name) {
 function aboutDoc(route) {
   const name = DOCS[route.part];
   if (!docs.has(name)) loadDoc(name);
-  const text = docs.get(name), head = `<p class="doc-meta">${name} · ${fileLink(name)}</p>`;
+  const parent = DOC_PARENT[route.part];
+  const text = docs.get(name), head = `<p class="doc-meta"><a href="${aboutLink(parent)}">← ${aboutLabel(parent)}</a> · ${name} · ${fileLink(name)}</p>`;
   if (text === undefined) return `<section class="frame block">${head}<p class="loading">${tr('正在加载…', 'Loading…')}</p></section>`;
   if (text === null) return `<section class="frame block">${head}<p class="warn">${tr('文档加载失败，请刷新页面或下载原文件。', 'The document could not be loaded. Refresh the page or download the file.')}</p></section>`;
   return `<section class="frame block">${head}<article class="doc" lang="en">${markdown(text, route.part)}</article></section>`;

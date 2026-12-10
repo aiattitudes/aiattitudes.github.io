@@ -322,7 +322,7 @@ details summary { cursor: pointer; font-weight: 600; color: var(--link); }
 .subnav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 .subnav a { padding: 7px 15px; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); color: var(--ink-2); text-decoration: none; font-weight: 560; font-size: .92rem; }
 .subnav a:hover { border-color: var(--accent-mid); color: var(--ink); }
-.subnav a[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.subnav a[aria-current] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .method-list { margin: 0; display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); border-top: 1px solid var(--rule); }
 .method-list dt, .method-list dd { margin: 0; padding: 16px 0; border-bottom: 1px solid var(--rule); }
 .method-list dt { font-weight: 700; color: var(--ink); padding-right: 24px; }
