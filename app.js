@@ -21,7 +21,7 @@ const isEnglish = () => language() === 'en';
 const fileHref = name => (typeof atlasFiles !== 'undefined' && atlasFiles[name]) || name;
 const REPOSITORY = 'https://github.com/aiattitudes/aiattitudes.github.io';
 const AUTHOR = 'Zhuowen Li';
-const CONTACT = 'zhuowenliresearch@gmail.com';
+const CONTACT = 'zhuowenli.research@gmail.com';
 const DEFAULT_COMPARE = ['CHN', 'USA', 'DEU'];
 const MAX_COMPARE = 4;
 
