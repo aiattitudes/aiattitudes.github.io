@@ -2,7 +2,7 @@
 
 *A brief for AI agents that revise the site's Chinese and English wording. It is written in Chinese; every rule applies to the English texts too.*
 
-这个目录里是「全球 AI 态度图谱」（AI Attitudes Atlas，<https://aiattitudes.github.io/>）网站上读者能看到的全部文字，以及检查和写回译文的脚本。网站默认显示英文，中文是译文。agent 只需要读 `strings.json` 和本文件，交回一个 JSON 文件；检查和写回由脚本完成，agent 不用碰网站代码。
+这个目录里是「全球 AI 态度图谱」（AI Attitudes Atlas，<https://aiattitudes.github.io/>）网站上读者能看到的全部文字，以及检查和写回译文的脚本。网站默认显示英文（浏览器首选中文时显示中文），中文是译文。agent 只需要读 `strings.json` 和本文件，交回一个 JSON 文件；检查和写回由脚本完成，agent 不用碰网站代码。
 
 | 文件 | 用途 |
 | --- | --- |
