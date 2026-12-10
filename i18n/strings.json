@@ -1,6 +1,6 @@
 {
  "about": "Every text a reader sees on the AI Attitudes Atlas (https://aiattitudes.github.io/). Read i18n/README.md before changing any of it.",
- "strings_version": "74b28d120872",
+ "strings_version": "2b012036fa44",
  "counts": {
   "interface": 182,
   "theme": 6,
@@ -1284,7 +1284,7 @@
    "group": "interface",
    "where": "方法与数据页 · 关于本站",
    "shown_to": "页面",
-   "zh": "欢迎来信指正或洽谈合作。",
+   "zh": "欢迎来信指正。",
    "en": "Corrections and collaboration enquiries are welcome."
   },
   {

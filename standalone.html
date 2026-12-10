@@ -143,7 +143,7 @@ h1[tabindex="-1"]:focus, main:focus { outline: none; }
 /* ---------------------------------------------------------------- overview */
 .hero { background: linear-gradient(180deg, #e7f1ef 0%, rgba(231, 241, 239, 0) 100%); border-bottom: 1px solid var(--rule-soft); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: center; padding: 56px 0 48px; }
-.hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.5rem); line-height: 1.12; margin-bottom: 18px; }
+.hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.5rem); line-height: 1.12; margin-bottom: 18px; word-break: keep-all; overflow-wrap: anywhere; }
 .hero .lede { margin-bottom: 26px; }
 .stats { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 8px 32px; margin: 30px 0 0; }
 .stats div { display: flex; flex-direction: column-reverse; }
@@ -1138,7 +1138,7 @@ function aboutProject() {
 <dt>${tr('联系邮箱', 'Email')}</dt><dd>${contactLink}</dd>
 <dt>${tr('代码与数据', 'Code and data')}</dt><dd>${external(REPOSITORY, 'GitHub ↗')}</dd>
 </dl>
-<p>${tr('欢迎来信指正或洽谈合作。', 'Corrections and collaboration enquiries are welcome.')}</p></div></section>`;
+<p>${tr('欢迎来信指正。', 'Corrections and collaboration enquiries are welcome.')}</p></div></section>`;
 }
 function aboutData() {
   const downloads = [
