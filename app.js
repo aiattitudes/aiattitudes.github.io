@@ -134,8 +134,9 @@ function currentRoute() {
     return {view, geos: unique(geos.filter(g => byPlace.has(g))).slice(0, MAX_COMPARE)};
   }
   if (view === 'about') {
-    const part = ABOUT_PARTS.includes(parts[0]) ? parts[0] : 'methods';
-    return {view, part, anchor: DOCS[part] ? parts[1] || '' : ''};
+    // The README and source review pages were removed; their old addresses open Download and cite.
+    const part = ABOUT_PARTS.includes(parts[0]) ? parts[0] : ['readme', 'review'].includes(parts[0]) ? 'data' : 'methods';
+    return {view, part};
   }
   return {view: 'home'};
 }
@@ -455,33 +456,28 @@ function sourceCard(s) {
 </article>`;
 }
 // ---------------------------------------------------------------- methods and data
-// The section has four tabs. README.md and Source_Reuse_Review.md are shown as pages one level down,
-// under Download and cite, whose list of downloads links to both.
-const ABOUT_PARTS = ['methods', 'sources', 'data', 'project', 'readme', 'review'];
-const ABOUT_TABS = ['methods', 'sources', 'data', 'project'];
-const DOC_PARENT = {readme: 'data', review: 'data'};
-const DOCS = {readme: 'README.md', review: 'Source_Reuse_Review.md'};
+// The section has four tabs. README.md and Source_Reuse_Review.md are not shown in the site: Download and
+// cite links to GitHub, which shows them formatted, and to the files themselves.
+const ABOUT_PARTS = ['methods', 'sources', 'data', 'project'];
 const aboutLink = part => part === 'methods' ? link.about : `${link.about}/${part}`;
 const aboutLabel = part => ({
-  methods: tr('方法', 'Methods'), sources: tr('来源与许可', 'Sources and terms'), data: tr('下载与引用', 'Download and cite'), project: tr('关于本站', 'About'),
-  readme: 'README', review: tr('来源审核记录', 'Source review')
+  methods: tr('方法', 'Methods'), sources: tr('来源与许可', 'Sources and terms'), data: tr('下载与引用', 'Download and cite'), project: tr('关于本站', 'About')
 })[part];
 const fileLink = name => `<a href="${esc(fileHref(name))}" download="${name}">${tr('下载原文件', 'Download the file')}</a>`;
+const githubDoc = (name, label) => external(`${REPOSITORY}/blob/main/${name}`, `${label} ↗`);
 function viewAbout(route) {
   const ledes = {
     methods: tr('图谱直接采用各项调查公开发布的百分比，不重新加权、不做估算，也不将不同调查的结果合成为指数。', 'The atlas transcribes the percentages each survey has published. It does not reweight or estimate them, or combine surveys into an index.'),
     sources: tr('图谱对部分数据重新制表和绘图，并翻译指标名称。其中，改编自墨尔本大学和毕马威（KPMG）研究的内容按 CC BY-NC-SA 4.0 许可发布；欧盟和美洲开发银行的数据按 CC BY 4.0 许可发布；其他来源按各自条款使用。底图采用 Natural Earth 1:110m 公共领域数据。', 'The atlas reformats selected figures, redraws charts and translates indicator labels. Adapted Melbourne/KPMG material is shared under CC BY-NC-SA 4.0; EU and IDB material under CC BY 4.0; other sources keep their own terms. The basemap is Natural Earth 1:110m public-domain data.'),
     data: tr('公开数据可供下载、分享和引用。分享时请保留每条数据的来源和署名，并附上来源审核记录。', 'The public data can be downloaded, shared and cited. Keep each result’s source and credit, and the source review, with any copy.'),
     project: tr('全球 AI 态度图谱是一个独立的非商业研究项目，汇集已公开发布的国际调查结果。', 'AI Attitudes Atlas is an independent, noncommercial research project that brings together published international survey results.'),
-    readme: tr('项目说明（README），涵盖各项调查概况、CSV 字段说明、数据可比性及更新方法。仅提供英文版。', 'The project’s README: survey coverage, a guide to the CSV columns, comparability notes and how the data are updated.'),
-    review: tr('各项数据来源在收录前均经过使用条款审核。本文件记录审核结果，以及分享公开数据时应保留的署名信息。仅提供英文版。', 'The review of each source’s terms before it was included, and the credits that go with the public data.')
   };
-  const parts = {methods: aboutMethods, sources: aboutSources, data: aboutData, project: aboutProject, readme: aboutDoc, review: aboutDoc};
+  const parts = {methods: aboutMethods, sources: aboutSources, data: aboutData, project: aboutProject};
   return `<div class="frame page-head">
 <p class="eyebrow">${tr(`数据截至 ${dateText()}`, `Data as of ${dateText()}`)}</p>
 <h1 tabindex="-1">${tr('方法与数据', 'Methods and data')}</h1>
 <p class="lede">${ledes[route.part]}</p>
-<nav class="subnav" aria-label="${tr('方法与数据', 'Methods and data')}">${ABOUT_TABS.map(p => `<a href="${aboutLink(p)}"${p === route.part ? ' aria-current="page"' : p === DOC_PARENT[route.part] ? ' aria-current="true"' : ''}>${aboutLabel(p)}</a>`).join('')}</nav>
+<nav class="subnav" aria-label="${tr('方法与数据', 'Methods and data')}">${ABOUT_PARTS.map(p => `<a href="${aboutLink(p)}"${p === route.part ? ' aria-current="page"' : ''}>${aboutLabel(p)}</a>`).join('')}</nav>
 </div>
 ${parts[route.part](route)}`;
 }
@@ -536,7 +532,7 @@ function aboutSources() {
 <p class="credit-meta">${facts}</p>
 ${unique(list.map(r => r.credit)).map(c => `<p class="credit">${esc(c)}</p>`).join('')}</li>`;
   });
-  const reviewLink = `<a href="${aboutLink('review')}">${tr('来源审核记录', 'Source review')}</a>`;
+  const reviewLink = githubDoc('Source_Reuse_Review.md', tr('来源审核记录', 'Source review'));
   return `<section class="frame block"><h2>${tr('各来源的署名与条款', 'Credits and terms for each source')}</h2>
 <p class="credit-intro">${tr('引用或分享数据时，请保留相应来源所列的署名信息。', 'When you cite or share the data, include the credit listed under its source.')}</p>
 <ol class="credit-list">${items.join('')}</ol>
@@ -555,8 +551,8 @@ function aboutProject() {
 function aboutData() {
   const downloads = [
     [`<a class="download" href="${esc(fileHref('observations.csv'))}" download="observations.csv">observations.csv</a>`, tr(`全部 ${rows.length} 条公开结果，每行一条，附数据来源、样本及许可信息。可用 Excel 打开。`, `All ${rows.length} public results, one per row, with source, sample and terms. Opens in Excel.`)],
-    [`<a href="${aboutLink('readme')}">README</a>`, tr('字段说明、数据可比性及更新方法。', 'Column guide, comparability notes and how the data are updated.') + ' ' + fileLink('README.md')],
-    [`<a href="${aboutLink('review')}">${tr('来源审核记录', 'Source review')}</a>`, tr('各来源的署名、许可条款及收录理由。分享数据时请一并附上。', 'Credits, terms and the inclusion decision for each source. Keep it with any copy of the data.') + ' ' + fileLink('Source_Reuse_Review.md')],
+    [githubDoc('README.md', 'README'), tr('字段说明、数据可比性及更新方法。', 'Column guide, comparability notes and how the data are updated.') + ' ' + fileLink('README.md')],
+    [githubDoc('Source_Reuse_Review.md', tr('来源审核记录', 'Source review')), tr('各来源的署名、许可条款及收录理由。分享数据时请一并附上。', 'Credits, terms and the inclusion decision for each source. Keep it with any copy of the data.') + ' ' + fileLink('Source_Reuse_Review.md')],
     [`<a href="standalone.html">standalone.html</a>`, tr('单文件离线版，下载后无需联网即可浏览。', 'A single-file offline edition that works without a connection.')],
     [external(REPOSITORY + '/releases', tr('历史版本', 'Past editions') + ' ↗'), tr('每次数据更新均存档为独立版本，便于准确引用。', 'Each data update is archived as a release, so citations can point to an exact edition.')]
   ];
@@ -579,85 +575,6 @@ function aboutData() {
 <div class="cite"><p>${tr(`${AUTHOR}：全球 AI 态度图谱（AI Attitudes Atlas），数据截至 ${dateText()}。https://aiattitudes.github.io/`, `${AUTHOR}. AI Attitudes Atlas. Data as of ${dateText()}. https://aiattitudes.github.io/`)}</p></div></section>`;
 }
 
-// ---------------------------------------------------------------- documents
-// The two Markdown documents are fetched when first shown; standalone.html has them in atlasDocs.
-const docs = new Map(), docsLoading = new Set();
-function loadDoc(name) {
-  if (docs.has(name) || docsLoading.has(name)) return;
-  // standalone.html carries the documents' text, so they open without fetching.
-  if (typeof atlasDocs !== 'undefined' && atlasDocs[name]) { docs.set(name, atlasDocs[name]); return; }
-  docsLoading.add(name);
-  fetch(fileHref(name)).then(response => { if (!response.ok) throw new Error(name); return response.text(); })
-    .then(text => docs.set(name, text), () => docs.set(name, null))
-    .finally(() => {
-      docsLoading.delete(name);
-      const route = currentRoute();
-      if (route.view === 'about' && DOCS[route.part] === name) { render(false); jumpTo(route.anchor); }
-    });
-}
-function aboutDoc(route) {
-  const name = DOCS[route.part];
-  if (!docs.has(name)) loadDoc(name);
-  const text = docs.get(name), head = `<p class="doc-meta">${name} · ${fileLink(name)}</p>`;
-  if (text === undefined) return `<section class="frame block">${head}<p class="loading">${tr('正在加载…', 'Loading…')}</p></section>`;
-  if (text === null) return `<section class="frame block">${head}<p class="warn">${tr('文档加载失败，请刷新页面或下载原文件。', 'The document could not be loaded. Refresh the page or download the file.')}</p></section>`;
-  return `<section class="frame block">${head}<article class="doc" lang="en">${markdown(text, route.part)}</article></section>`;
-}
-function jumpTo(anchor) {
-  const target = anchor && document.getElementById?.('doc-' + anchor);
-  if (target) target.scrollIntoView();
-}
-// Just enough Markdown for the two documents: headings, paragraphs, lists, tables, links, emphasis and code.
-const slug = text => text.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s/g, '-');
-function docLink(href, html, part) {
-  if (/^https?:/.test(href)) return external(href, html);
-  if (href.startsWith('#')) return `<a href="${aboutLink(part)}/${esc(href.slice(1))}">${html}</a>`;
-  if (href.startsWith('mailto:')) return `<a href="${esc(href)}">${html}</a>`;
-  const [file, anchor] = href.split('#'), doc = Object.keys(DOCS).find(p => DOCS[p] === file);
-  if (doc) return `<a href="${aboutLink(doc)}${anchor ? '/' + esc(anchor) : ''}">${html}</a>`;
-  return external(`${REPOSITORY}/blob/main/${file}${anchor ? '#' + anchor : ''}`, html);
-}
-function mdInline(text, part) {
-  const emphasis = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/(^|[^\w*])\*([^*\s][^*]*?)\*(?![\w*])/g, '$1<em>$2</em>');
-  let out = '', last = 0;
-  for (const m of text.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) {
-    out += emphasis(text.slice(last, m.index)) + docLink(m[2], emphasis(m[1]), part);
-    last = m.index + m[0].length;
-  }
-  return out + emphasis(text.slice(last));
-}
-function markdown(text, part) {
-  const lines = text.replace(/\r/g, '').split('\n'), out = [];
-  const isItem = line => /^\s*(?:[-*]|\d+\.)\s+/.test(line), isRow = line => /^\s*\|/.test(line);
-  const cells = line => line.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
-  let i = 0;
-  while (i < lines.length) {
-    const line = lines[i];
-    if (!line.trim()) { i++; continue; }
-    const heading = line.match(/^(#{1,5})\s+(.*)$/);
-    if (heading) {
-      const level = heading[1].length + 1;
-      out.push(`<h${level} id="doc-${esc(slug(heading[2]))}">${mdInline(heading[2], part)}</h${level}>`);
-      i++;
-    } else if (isRow(line) && /^\s*\|[\s:|-]+\|\s*$/.test(lines[i + 1] || '')) {
-      const head = cells(line), align = cells(lines[i + 1]).map(c => c.endsWith(':') ? ' class="num"' : '');
-      const body = [];
-      for (i += 2; i < lines.length && isRow(lines[i]); i++) body.push(cells(lines[i]));
-      const cell = (tag, c, j) => `<${tag}${align[j] || ''}>${mdInline(c, part)}</${tag}>`;
-      out.push(`<div class="doc-table"><table><thead><tr>${head.map((c, j) => cell('th', c, j)).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map((c, j) => cell('td', c, j)).join('')}</tr>`).join('')}</tbody></table></div>`);
-    } else if (isItem(line)) {
-      const tag = /^\s*\d+\./.test(line) ? 'ol' : 'ul', items = [];
-      while (i < lines.length && isItem(lines[i])) items.push(lines[i++].replace(/^\s*(?:[-*]|\d+\.)\s+/, ''));
-      out.push(`<${tag}>${items.map(item => `<li>${mdInline(item, part)}</li>`).join('')}</${tag}>`);
-    } else {
-      const para = [lines[i++].trim()];
-      while (i < lines.length && lines[i].trim() && !/^#{1,5}\s/.test(lines[i]) && !isItem(lines[i]) && !isRow(lines[i])) para.push(lines[i++].trim());
-      out.push(`<p>${mdInline(para.join(' '), part)}</p>`);
-    }
-  }
-  return out.join('\n');
-}
 
 // ---------------------------------------------------------------- page frame
 function renderNav(view) {
@@ -674,7 +591,7 @@ function renderNav(view) {
 function renderFooter() {
   $('#footer').innerHTML = `<div class="frame foot-grid">
 <div><p class="foot-brand">${tr('全球 AI 态度图谱', 'AI Attitudes Atlas')}</p><p>${tr('以调查数据呈现全球民众对 AI 的态度。', 'What the world thinks of AI, straight from the surveys.')}</p><p class="foot-date">${tr(`作者：${AUTHOR}`, `By ${AUTHOR}`)}<br>${tr(`数据截至 ${dateText()}`, `Data as of ${dateText()}`)}</p></div>
-<div><h2>${tr('数据', 'Data')}</h2><ul><li><a class="download" href="${esc(fileHref('observations.csv'))}" download="observations.csv">${tr('下载公开数据（CSV）', 'Download the CSV')}</a></li><li><a href="${aboutLink('sources')}">${tr('来源、署名与许可', 'Sources, credits and terms')}</a></li><li><a href="${aboutLink('readme')}">README</a></li></ul></div>
+<div><h2>${tr('数据', 'Data')}</h2><ul><li><a class="download" href="${esc(fileHref('observations.csv'))}" download="observations.csv">${tr('下载公开数据（CSV）', 'Download the CSV')}</a></li><li><a href="${aboutLink('sources')}">${tr('来源、署名与许可', 'Sources, credits and terms')}</a></li><li>${githubDoc('README.md', 'README')}</li></ul></div>
 <div><h2>${tr('了解更多', 'More')}</h2><ul><li><a href="${link.about}">${tr('方法与数据', 'Methods and data')}</a></li><li><a href="${aboutLink('project')}">${tr('关于本站', 'About')}</a></li><li>${external(REPOSITORY, 'GitHub ↗')}</li></ul></div>
 </div>`;
 }
@@ -698,7 +615,6 @@ function render(navigated) {
   if (navigated) {
     window.scrollTo?.(0, 0);
     $('#work h1')?.focus?.({preventScroll: true});
-    if (route.anchor) jumpTo(route.anchor);
   }
 }
 

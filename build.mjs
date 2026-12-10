@@ -47,7 +47,6 @@ const scripts = [
   read('language.js'), parser,
   'const data = JSON.parse(document.querySelector("#atlas-data").textContent);',
   `const atlasFiles = ${json(atlasFiles)};`,
-  `const atlasDocs = ${json({'README.md': read('README.md'), 'Source_Reuse_Review.md': read('Source_Reuse_Review.md')})};`,
   'atlasFiles["observations.csv"] = URL.createObjectURL(new Blob([data.csv], {type: "text/csv;charset=utf-8"}));',
   app, start
 ].join('\n');
