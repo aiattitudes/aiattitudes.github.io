@@ -1,8 +1,8 @@
 {
  "about": "Every text a reader sees on the AI Attitudes Atlas (https://aiattitudes.github.io/). Read i18n/README.md before changing any of it.",
- "strings_version": "3c94081a551d",
+ "strings_version": "d6ff982826ee",
  "counts": {
-  "interface": 140,
+  "interface": 178,
   "theme": 6,
   "question": 15,
   "definition": 15,
@@ -221,7 +221,7 @@
   {
    "id": "U022",
    "group": "interface",
-   "where": "“样本与出处”展开内容；方法与数据页 · 来源卡片",
+   "where": "“样本与出处”展开内容；方法与数据页 · 来源卡片；方法与数据页 · 来源与许可",
    "shown_to": "页面",
    "zh": "查看原文",
    "en": "Original source"
@@ -809,173 +809,52 @@
    "en": "Choose up to four. Each row is one question: coloured dots are your places, grey dots the other countries and areas in the same survey and year."
   },
   {
-   "id": "U087",
+   "id": "U141",
    "group": "interface",
-   "where": "方法与数据页",
+   "where": "方法与数据页 · 子栏目",
    "shown_to": "页面",
-   "zh": "每个数字都是一个比例",
-   "en": "Every number is a share"
+   "zh": "方法",
+   "en": "Methods"
   },
   {
-   "id": "U088",
+   "id": "U142",
    "group": "interface",
-   "where": "方法与数据页",
+   "where": "方法与数据页 · 子栏目；方法与数据页 · 方法",
    "shown_to": "页面",
-   "zh": "即某项调查中给出某种回答的受访者所占的百分比，例如同意“AI 利大于弊”的人占多少。每道题的确切定义写在题目下方。",
-   "en": "It is the percentage of respondents in one survey who gave a particular answer, such as agreeing that AI offers more benefits than drawbacks. Each question’s exact definition appears beneath it."
+   "zh": "来源与许可",
+   "en": "Sources and terms"
   },
   {
-   "id": "U089",
+   "id": "U121",
    "group": "interface",
-   "where": "方法与数据页",
+   "where": "方法与数据页 · 子栏目",
    "shown_to": "页面",
-   "zh": "只在同一道题、同一年内比较",
-   "en": "Compare within one question and year"
+   "zh": "下载与引用",
+   "en": "Download and cite"
   },
   {
-   "id": "U090",
+   "id": "U143",
    "group": "interface",
-   "where": "方法与数据页",
+   "where": "方法与数据页 · 子栏目；方法与数据页 · 来源与许可；方法与数据页 · 下载与引用",
    "shown_to": "页面",
-   "zh": "不同调查的问法、选项和样本各不相同，数字不能直接对比。因此，地图、排名和比较页只把同一调查、同一年的结果放在一起。",
-   "en": "Surveys differ in wording, answer options and samples, so their numbers are not directly comparable. Maps, rankings and comparisons only set results from the same survey and year side by side."
+   "zh": "来源审核记录",
+   "en": "Source review"
   },
   {
-   "id": "U091",
+   "id": "U144",
    "group": "interface",
-   "where": "方法与数据页",
+   "where": "方法与数据页 · 文档",
    "shown_to": "页面",
-   "zh": "留意受访的是谁",
-   "en": "Check who was asked"
+   "zh": "下载原文件",
+   "en": "Download the file"
   },
   {
-   "id": "U092",
+   "id": "U117",
    "group": "interface",
    "where": "方法与数据页",
    "shown_to": "页面",
-   "zh": "部分调查采用在线样本，在一些国家偏向城市居民和受教育程度或收入较高的人群；有些题只问听说过 AI 的人。每个结果都注明了受访人群。",
-   "en": "Some surveys use online samples, which in some countries lean toward urban, better-educated or better-off people, and some questions go only to people who have heard of AI. Every result states who was asked."
-  },
-  {
-   "id": "U093",
-   "group": "interface",
-   "where": "方法与数据页",
-   "shown_to": "页面",
-   "zh": "空白就是没有数据",
-   "en": "A blank means no data"
-  },
-  {
-   "id": "U094",
-   "group": "interface",
-   "where": "方法与数据页",
-   "shown_to": "页面",
-   "zh": "某地某年没有调查或本版未收录时，图谱一律留空：不做估算，也不计算全球平均值。",
-   "en": "Where a place was not surveyed in a year, or this edition does not include it, the atlas leaves a blank. It makes no estimates and computes no global average."
-  },
-  {
-   "id": "U095",
-   "group": "interface",
-   "where": "方法与数据页",
-   "shown_to": "页面",
-   "zh": "年份与调查轮次",
-   "en": "Years and waves"
-  },
-  {
-   "id": "U096",
-   "group": "interface",
-   "where": "方法与数据页",
-   "shown_to": "页面",
-   "note": "OECD 数据的年份标签",
-   "zh": "年份指调查结束的年份或统计时点，OECD 则为会议发布的年份。若样本覆盖、调查方式或题目措辞有变，解读趋势时应对照原始报告；调查方式的变化在图中以虚线标出。面积较小的国家和地区在地图上以圆点表示。英国页面保留各调查原本的范围：大不列颠（Great Britain）或联合王国（United Kingdom）。",
-   "en": "Years refer to the end of fieldwork or to the reference period; for the OECD, to the year of the conference. Before reading a trend, check the original report for changes in sample coverage, survey method or wording. Charts mark a change of survey method with a dashed line. Small countries and areas appear on the map as dots. The UK page keeps each survey’s own geography, Great Britain or the United Kingdom."
-  },
-  {
-   "id": "U097",
-   "group": "interface",
-   "where": "方法与数据页",
-   "shown_to": "页面",
-   "zh": "OECD 的会议数据",
-   "en": "OECD conference results"
-  },
-  {
-   "id": "U098",
-   "group": "interface",
-   "where": "方法与数据页",
-   "shown_to": "页面",
-   "zh": "2026 年 11 月 18 日，OECD 的 Filiz Unsal 在 PIIE 会议第五场介绍了“全球 AI 经济调查”（Global Economic Survey on AI）的初步结果。七国集团的比较见讲稿第 10 页（PDF 第 11 页）。讲稿标有“Restricted Use”（限制使用）。",
-   "en": "Filiz Unsal presented preliminary results from the Global Economic Survey on AI at PIIE on November 18, 2026, in session 5. The G7 comparison is on slide 10 (PDF p. 11). The deck is marked Restricted Use."
-  },
-  {
-   "id": "U099",
-   "group": "interface",
-   "where": "方法与数据页",
-   "shown_to": "页面",
-   "zh": "查看数据所在页",
-   "en": "View the chart"
-  },
-  {
-   "id": "U100",
-   "group": "interface",
-   "where": "方法与数据页",
-   "shown_to": "页面",
-   "zh": "PIIE 会议议程",
-   "en": "PIIE conference program"
-  },
-  {
-   "id": "U101",
-   "group": "interface",
-   "where": "方法与数据页",
-   "shown_to": "页面",
-   "zh": "CNNIC 的最新数字",
-   "en": "A later CNNIC figure"
-  },
-  {
-   "id": "U102",
-   "group": "interface",
-   "where": "方法与数据页",
-   "shown_to": "页面",
-   "zh": "公开版只收录来源审核中选定的数据。CNNIC 另据平台测算，公布 2026 年上半年生成式 AI 用户占比“超过 50%”。这只是一个下限，无法画成确切比例。",
-   "en": "This edition shows only the figures selected in the source review. From platform data, CNNIC separately reported that generative AI users exceeded 50% of the population in the first half of 2026. That is a lower bound, which cannot be plotted as an exact share."
-  },
-  {
-   "id": "U103",
-   "group": "interface",
-   "where": "方法与数据页",
-   "shown_to": "页面",
-   "zh": "CNNIC 原文",
-   "en": "CNNIC report"
-  },
-  {
-   "id": "U104",
-   "group": "interface",
-   "where": "方法与数据页",
-   "shown_to": "页面",
-   "zh": "地区名称",
-   "en": "Geographic names"
-  },
-  {
-   "id": "U105",
-   "group": "interface",
-   "where": "方法与数据页",
-   "shown_to": "页面",
-   "zh": "图谱显示“中国台湾”，英文名称 Taiwan, China 沿用世界银行 WDI 的写法。调查详情和 CSV 文件保留各来源的地区原称。",
-   "en": "The atlas uses the World Bank WDI short name “Taiwan, China” (TWN). Survey details and the CSV retain each source’s geographic label."
-  },
-  {
-   "id": "U106",
-   "group": "interface",
-   "where": "方法与数据页",
-   "shown_to": "页面",
-   "zh": "世界银行 WDI 词条",
-   "en": "World Bank WDI glossary"
-  },
-  {
-   "id": "U107",
-   "group": "interface",
-   "where": "方法与数据页",
-   "shown_to": "页面",
-   "zh": "署名与许可",
-   "en": "Credits and terms"
+   "zh": "本图谱照录各项调查已公开发布的百分比，不重新加权、不做估算，也不把不同调查合成指数。",
+   "en": "The atlas transcribes the percentages each survey has published. It does not reweight or estimate them, or combine surveys into an index."
   },
   {
    "id": "U108",
@@ -986,63 +865,28 @@
    "en": "The atlas reformats selected figures, redraws charts and translates indicator labels. Adapted Melbourne/KPMG material is shared under CC BY-NC-SA 4.0; EU and IDB material under CC BY 4.0; other sources keep their own terms. The basemap is Natural Earth 1:110m public-domain data."
   },
   {
-   "id": "U109",
+   "id": "U145",
    "group": "interface",
    "where": "方法与数据页",
    "shown_to": "页面",
-   "zh": "完整署名与各来源条款",
-   "en": "Full credits and source terms"
+   "zh": "公开数据可以下载、转发和引用。转发时请保留每条数据的出处和署名，并附上来源审核记录。",
+   "en": "The public data can be downloaded, shared and cited. Keep each result’s source and credit, and the source review, with any copy."
   },
   {
-   "id": "U110",
+   "id": "U146",
    "group": "interface",
    "where": "方法与数据页",
    "shown_to": "页面",
-   "zh": "全部 {数据条数} 条公开结果，每行一条，附出处、样本和许可信息。可用 Excel 打开。",
-   "en": "All {数据条数} public results, one per row, with source, sample and terms. Opens in Excel.",
-   "placeholders": [
-    "{数据条数}"
-   ]
+   "zh": "项目说明：各项调查一览、CSV 字段说明、可比性说明和数据更新方法。此文档只有英文版。",
+   "en": "The project’s README: survey coverage, a guide to the CSV columns, comparability notes and how the data are updated."
   },
   {
-   "id": "U111",
+   "id": "U147",
    "group": "interface",
    "where": "方法与数据页",
    "shown_to": "页面",
-   "zh": "字段说明、可比性说明和更新方法。",
-   "en": "Column guide, comparability notes and how the data are updated."
-  },
-  {
-   "id": "U112",
-   "group": "interface",
-   "where": "方法与数据页",
-   "shown_to": "页面",
-   "zh": "各来源的署名、许可条款及收录理由。转发数据时请一并附上。",
-   "en": "Credits, terms and the inclusion decision for each source. Keep it with any copy of the data."
-  },
-  {
-   "id": "U113",
-   "group": "interface",
-   "where": "方法与数据页",
-   "shown_to": "页面",
-   "zh": "单文件离线版，下载后无需联网即可浏览。",
-   "en": "A single-file offline edition that works without a connection."
-  },
-  {
-   "id": "U114",
-   "group": "interface",
-   "where": "方法与数据页",
-   "shown_to": "页面",
-   "zh": "历史版本",
-   "en": "Past editions"
-  },
-  {
-   "id": "U115",
-   "group": "interface",
-   "where": "方法与数据页",
-   "shown_to": "页面",
-   "zh": "每次数据更新都会存档一个版本，便于准确引用。",
-   "en": "Each data update is archived as a release, so citations can point to an exact edition."
+   "zh": "收录每项来源之前对其使用条款的审核记录，以及转发公开数据时应附的署名。此文档只有英文版。",
+   "en": "The review of each source’s terms before it was included, and the credits that go with the public data."
   },
   {
    "id": "U116",
@@ -1056,25 +900,280 @@
    ]
   },
   {
-   "id": "U117",
+   "id": "U087",
    "group": "interface",
-   "where": "方法与数据页",
+   "where": "方法与数据页 · 方法",
    "shown_to": "页面",
-   "zh": "本图谱照录各项调查已公开发布的百分比，不重新加权、不做估算，也不把不同调查合成指数。",
-   "en": "The atlas transcribes the percentages each survey has published. It does not reweight or estimate them, or combine surveys into an index."
+   "zh": "每个数字都是一个比例",
+   "en": "Every number is a share"
+  },
+  {
+   "id": "U088",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "即某项调查中给出某种回答的受访者所占的百分比，例如同意“AI 利大于弊”的人占多少。每道题的确切定义写在题目下方。",
+   "en": "It is the percentage of respondents in one survey who gave a particular answer, such as agreeing that AI offers more benefits than drawbacks. Each question’s exact definition appears beneath it."
+  },
+  {
+   "id": "U089",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "只在同一道题、同一年内比较",
+   "en": "Compare within one question and year"
+  },
+  {
+   "id": "U090",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "不同调查的问法、选项和样本各不相同，数字不能直接对比。因此，地图、排名和比较页只把同一调查、同一年的结果放在一起。",
+   "en": "Surveys differ in wording, answer options and samples, so their numbers are not directly comparable. Maps, rankings and comparisons only set results from the same survey and year side by side."
+  },
+  {
+   "id": "U091",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "留意受访的是谁",
+   "en": "Check who was asked"
+  },
+  {
+   "id": "U092",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "部分调查采用在线样本，在一些国家偏向城市居民和受教育程度或收入较高的人群；有些题只问听说过 AI 的人。每个结果都注明了受访人群。",
+   "en": "Some surveys use online samples, which in some countries lean toward urban, better-educated or better-off people, and some questions go only to people who have heard of AI. Every result states who was asked."
+  },
+  {
+   "id": "U093",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "空白就是没有数据",
+   "en": "A blank means no data"
+  },
+  {
+   "id": "U094",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "某地某年没有调查或本版未收录时，图谱一律留空：不做估算，也不计算全球平均值。",
+   "en": "Where a place was not surveyed in a year, or this edition does not include it, the atlas leaves a blank. It makes no estimates and computes no global average."
+  },
+  {
+   "id": "U148",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "收录什么",
+   "en": "What is included"
+  },
+  {
+   "id": "U149",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "已公开发布的调查中，关于公众怎样看待、是否信任和是否使用 AI 的题目。本版收录 {调查数} 项调查的 {问题数} 个问题，覆盖 {地区数} 个国家和地区，共 {数据条数} 条结果。",
+   "en": "Published survey questions on how people view, trust and use AI. This edition holds {数据条数} results for {问题数} questions from {调查数} surveys, covering {地区数} countries and areas.",
+   "placeholders": [
+    "{调查数}",
+    "{问题数}",
+    "{地区数}",
+    "{数据条数}"
+   ]
+  },
+  {
+   "id": "U150",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "每条结果包含什么",
+   "en": "What each result holds"
+  },
+  {
+   "id": "U151",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "一项调查在一个国家或地区、一轮调查中，对一道题给出某种回答的受访者所占的百分比，并注明受访人群、调查时间、出处和使用条款。",
+   "en": "The share of respondents who gave one answer to one question, in one place and one survey wave, with who was asked, when, the source and its terms."
+  },
+  {
+   "id": "U152",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "照录，不改算",
+   "en": "Copied as published"
+  },
+  {
+   "id": "U153",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "百分比按原报告照录，保留原有的小数位。唯一的例外是盖洛普的“用过 AI”：原报告把使用频率分为三档，本图谱把三档相加。",
+   "en": "Percentages are copied as published, at their original precision. The one exception is Gallup’s AI use: the release splits it into three frequency categories, which the atlas adds up."
+  },
+  {
+   "id": "U154",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "来源审核",
+   "en": "Source review"
+  },
+  {
+   "id": "U155",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "每项来源收录前都核对过使用条款，据此决定收录哪些数字、怎样署名。只见于二手报告的数字不放进公开版。",
+   "en": "Before a source is added, its terms are checked to decide which figures to include and how to credit them. Figures found only in secondary reports stay out of the public edition."
+  },
+  {
+   "id": "U156",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "更新",
+   "en": "Updates"
+  },
+  {
+   "id": "U157",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "每月两次自动检查已收录的调查是否发布了新一轮结果。新数据经人工核对后才发布，每次更新都存档为一个版本。",
+   "en": "Twice a month, an automated check looks for new waves of the surveys already in the atlas. New figures are checked by hand before they are published, and each update is archived as a release."
+  },
+  {
+   "id": "U114",
+   "group": "interface",
+   "where": "方法与数据页 · 方法；方法与数据页 · 下载与引用",
+   "shown_to": "页面",
+   "zh": "历史版本",
+   "en": "Past editions"
+  },
+  {
+   "id": "U095",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "年份与调查轮次",
+   "en": "Years and waves"
+  },
+  {
+   "id": "U096",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "note": "OECD 数据的年份标签",
+   "zh": "年份指调查结束的年份或统计时点，OECD 则为会议发布的年份。若样本覆盖、调查方式或题目措辞有变，解读趋势时应对照原始报告；调查方式的变化在图中以虚线标出。面积较小的国家和地区在地图上以圆点表示。英国页面保留各调查原本的范围：大不列颠（Great Britain）或联合王国（United Kingdom）。",
+   "en": "Years refer to the end of fieldwork or to the reference period; for the OECD, to the year of the conference. Before reading a trend, check the original report for changes in sample coverage, survey method or wording. Charts mark a change of survey method with a dashed line. Small countries and areas appear on the map as dots. The UK page keeps each survey’s own geography, Great Britain or the United Kingdom."
+  },
+  {
+   "id": "U097",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "OECD 的会议数据",
+   "en": "OECD conference results"
+  },
+  {
+   "id": "U098",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "2026 年 11 月 18 日，OECD 的 Filiz Unsal 在 PIIE 会议第五场介绍了“全球 AI 经济调查”（Global Economic Survey on AI）的初步结果。七国集团的比较见讲稿第 10 页（PDF 第 11 页）。讲稿标有“Restricted Use”（限制使用）。",
+   "en": "Filiz Unsal presented preliminary results from the Global Economic Survey on AI at PIIE on November 18, 2026, in session 5. The G7 comparison is on slide 10 (PDF p. 11). The deck is marked Restricted Use."
+  },
+  {
+   "id": "U099",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "查看数据所在页",
+   "en": "View the chart"
+  },
+  {
+   "id": "U100",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "PIIE 会议议程",
+   "en": "PIIE conference program"
+  },
+  {
+   "id": "U101",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "CNNIC 的最新数字",
+   "en": "A later CNNIC figure"
+  },
+  {
+   "id": "U102",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "公开版只收录来源审核中选定的数据。CNNIC 另据平台测算，公布 2026 年上半年生成式 AI 用户占比“超过 50%”。这只是一个下限，无法画成确切比例。",
+   "en": "This edition shows only the figures selected in the source review. From platform data, CNNIC separately reported that generative AI users exceeded 50% of the population in the first half of 2026. That is a lower bound, which cannot be plotted as an exact share."
+  },
+  {
+   "id": "U103",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "CNNIC 原文",
+   "en": "CNNIC report"
+  },
+  {
+   "id": "U104",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "地区名称",
+   "en": "Geographic names"
+  },
+  {
+   "id": "U105",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "图谱显示“中国台湾”，英文名称 Taiwan, China 沿用世界银行 WDI 的写法。调查详情和 CSV 文件保留各来源的地区原称。",
+   "en": "The atlas uses the World Bank WDI short name “Taiwan, China” (TWN). Survey details and the CSV retain each source’s geographic label."
+  },
+  {
+   "id": "U106",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "世界银行 WDI 词条",
+   "en": "World Bank WDI glossary"
   },
   {
    "id": "U118",
    "group": "interface",
-   "where": "方法与数据页",
+   "where": "方法与数据页 · 方法",
    "shown_to": "页面",
    "zh": "怎样读这些数字",
    "en": "How to read the numbers"
   },
   {
+   "id": "U158",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "数据怎样整理",
+   "en": "How the data are compiled"
+  },
+  {
    "id": "U119",
    "group": "interface",
-   "where": "方法与数据页",
+   "where": "方法与数据页 · 方法",
    "shown_to": "页面",
    "zh": "{调查数} 项数据来源",
    "en": "{调查数} sources",
@@ -1085,23 +1184,227 @@
   {
    "id": "U120",
    "group": "interface",
-   "where": "方法与数据页",
+   "where": "方法与数据页 · 方法",
    "shown_to": "页面",
    "zh": "补充说明",
    "en": "Notes"
   },
   {
-   "id": "U121",
+   "id": "U159",
    "group": "interface",
-   "where": "方法与数据页",
+   "where": "方法与数据页 · 来源与许可",
    "shown_to": "页面",
-   "zh": "下载与引用",
-   "en": "Download and cite"
+   "zh": "按来源条款署名引用",
+   "en": "Cited under the source’s own terms"
+  },
+  {
+   "id": "U160",
+   "group": "interface",
+   "where": "方法与数据页 · 来源与许可",
+   "shown_to": "页面",
+   "zh": "条款原文",
+   "en": "Terms"
+  },
+  {
+   "id": "U161",
+   "group": "interface",
+   "where": "方法与数据页 · 来源与许可",
+   "shown_to": "页面",
+   "zh": "公开收录",
+   "en": "In this edition"
+  },
+  {
+   "id": "U162",
+   "group": "interface",
+   "where": "方法与数据页 · 来源与许可",
+   "shown_to": "页面",
+   "note": "只有一个时英文用 en_one 的单数形式",
+   "zh": "{数} 条结果",
+   "en": "{数} results",
+   "en_one": "1 result",
+   "placeholders": [
+    "{数}"
+   ]
+  },
+  {
+   "id": "U163",
+   "group": "interface",
+   "where": "方法与数据页 · 来源与许可",
+   "shown_to": "页面",
+   "zh": "使用条款",
+   "en": "Terms"
+  },
+  {
+   "id": "U164",
+   "group": "interface",
+   "where": "方法与数据页 · 来源与许可",
+   "shown_to": "页面",
+   "zh": "署名",
+   "en": "Credit"
+  },
+  {
+   "id": "U165",
+   "group": "interface",
+   "where": "方法与数据页 · 来源与许可",
+   "shown_to": "页面",
+   "zh": "各来源的署名与条款",
+   "en": "Credits and terms for each source"
+  },
+  {
+   "id": "U166",
+   "group": "interface",
+   "where": "方法与数据页 · 来源与许可",
+   "shown_to": "页面",
+   "note": "{来源审核记录链接} 处显示一个链接，链接文字是“来源审核记录”那一条",
+   "zh": "每项来源为什么收录、依据哪些条款，见{来源审核记录链接}（英文）。",
+   "en": "Why each source was included, and under which terms, is set out in the {来源审核记录链接}.",
+   "placeholders": [
+    "{来源审核记录链接}"
+   ]
+  },
+  {
+   "id": "U110",
+   "group": "interface",
+   "where": "方法与数据页 · 下载与引用",
+   "shown_to": "页面",
+   "zh": "全部 {数据条数} 条公开结果，每行一条，附出处、样本和许可信息。可用 Excel 打开。",
+   "en": "All {数据条数} public results, one per row, with source, sample and terms. Opens in Excel.",
+   "placeholders": [
+    "{数据条数}"
+   ]
+  },
+  {
+   "id": "U111",
+   "group": "interface",
+   "where": "方法与数据页 · 下载与引用",
+   "shown_to": "页面",
+   "zh": "字段说明、可比性说明和更新方法。",
+   "en": "Column guide, comparability notes and how the data are updated."
+  },
+  {
+   "id": "U112",
+   "group": "interface",
+   "where": "方法与数据页 · 下载与引用",
+   "shown_to": "页面",
+   "zh": "各来源的署名、许可条款及收录理由。转发数据时请一并附上。",
+   "en": "Credits, terms and the inclusion decision for each source. Keep it with any copy of the data."
+  },
+  {
+   "id": "U113",
+   "group": "interface",
+   "where": "方法与数据页 · 下载与引用",
+   "shown_to": "页面",
+   "zh": "单文件离线版，下载后无需联网即可浏览。",
+   "en": "A single-file offline edition that works without a connection."
+  },
+  {
+   "id": "U115",
+   "group": "interface",
+   "where": "方法与数据页 · 下载与引用",
+   "shown_to": "页面",
+   "zh": "每次数据更新都会存档一个版本，便于准确引用。",
+   "en": "Each data update is archived as a release, so citations can point to an exact edition."
+  },
+  {
+   "id": "U167",
+   "group": "interface",
+   "where": "方法与数据页 · 下载与引用",
+   "shown_to": "页面",
+   "zh": "调查的代码和名称。",
+   "en": "Survey code and name."
+  },
+  {
+   "id": "U168",
+   "group": "interface",
+   "where": "方法与数据页 · 下载与引用",
+   "shown_to": "页面",
+   "zh": "题目代码和英文定义。定义是对原题的转述，原题措辞和选项见出处。",
+   "en": "Question code and English definition. Definitions paraphrase the survey item; the source has the original wording and answer scale."
+  },
+  {
+   "id": "U169",
+   "group": "interface",
+   "where": "方法与数据页 · 下载与引用",
+   "shown_to": "页面",
+   "zh": "图谱使用的地区代码，以及调查原用的地区名称。引用结果时请保留原名称。",
+   "en": "The atlas’s area code and the survey’s own geographic label. Keep the original label when citing a result."
+  },
+  {
+   "id": "U170",
+   "group": "interface",
+   "where": "方法与数据页 · 下载与引用",
+   "shown_to": "页面",
+   "zh": "用于比较的年份、年份的确定方式，以及调查时间或统计时点。",
+   "en": "Comparison year, how it was assigned, and the fieldwork window or reference date."
+  },
+  {
+   "id": "U171",
+   "group": "interface",
+   "where": "方法与数据页 · 下载与引用",
+   "shown_to": "页面",
+   "zh": "百分比（0–100），以及它的分母人群。",
+   "en": "The published percentage on a 0–100 scale and the population it is a share of."
+  },
+  {
+   "id": "U172",
+   "group": "interface",
+   "where": "方法与数据页 · 下载与引用",
+   "shown_to": "页面",
+   "zh": "数字的得出方式；本轮之前调查方式是否有变（1 表示有变）；其他说明。",
+   "en": "How the figure was obtained; whether the method changed before this wave (1 = yes); other details."
+  },
+  {
+   "id": "U173",
+   "group": "interface",
+   "where": "方法与数据页 · 下载与引用",
+   "shown_to": "页面",
+   "zh": "来源类型：调查报告、跨调查汇编或会议初步结果。",
+   "en": "Kind of source: survey publication, cross-survey compilation or preliminary presentation."
+  },
+  {
+   "id": "U174",
+   "group": "interface",
+   "where": "方法与数据页 · 下载与引用",
+   "shown_to": "页面",
+   "zh": "原文链接、署名、使用条款类别、条款链接，以及是否属于公开版（1 表示是）。",
+   "en": "Original link, credit, reuse category, terms link, and inclusion in this public edition (1 = yes)."
+  },
+  {
+   "id": "U175",
+   "group": "interface",
+   "where": "方法与数据页 · 下载与引用",
+   "shown_to": "页面",
+   "zh": "下载",
+   "en": "Downloads"
+  },
+  {
+   "id": "U176",
+   "group": "interface",
+   "where": "方法与数据页 · 下载与引用",
+   "shown_to": "页面",
+   "zh": "CSV 字段说明",
+   "en": "CSV columns"
+  },
+  {
+   "id": "U177",
+   "group": "interface",
+   "where": "方法与数据页 · 下载与引用",
+   "shown_to": "页面",
+   "zh": "字段",
+   "en": "Columns"
+  },
+  {
+   "id": "U178",
+   "group": "interface",
+   "where": "方法与数据页 · 下载与引用",
+   "shown_to": "页面",
+   "zh": "含义",
+   "en": "Meaning"
   },
   {
    "id": "U122",
    "group": "interface",
-   "where": "方法与数据页",
+   "where": "方法与数据页 · 下载与引用",
    "shown_to": "页面",
    "zh": "建议引用",
    "en": "Suggested citation"
@@ -1109,13 +1412,29 @@
   {
    "id": "U123",
    "group": "interface",
-   "where": "方法与数据页",
+   "where": "方法与数据页 · 下载与引用",
    "shown_to": "页面",
    "zh": "全球 AI 态度图谱（AI Attitudes Atlas），数据截至 {数据日期}。https://aiattitudes.github.io/",
    "en": "AI Attitudes Atlas. Data as of {数据日期}. https://aiattitudes.github.io/",
    "placeholders": [
     "{数据日期}"
    ]
+  },
+  {
+   "id": "U179",
+   "group": "interface",
+   "where": "方法与数据页 · 文档",
+   "shown_to": "页面",
+   "zh": "正在加载…",
+   "en": "Loading…"
+  },
+  {
+   "id": "U180",
+   "group": "interface",
+   "where": "方法与数据页 · 文档",
+   "shown_to": "页面",
+   "zh": "文档加载失败，请刷新页面或下载原文件。",
+   "en": "The document could not be loaded. Refresh the page or download the file."
   },
   {
    "id": "U124",

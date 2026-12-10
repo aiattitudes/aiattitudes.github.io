@@ -96,7 +96,8 @@ const NAMES = {
   'q.text': '问题', 'placeName(top.geo)': '最高地区', 'placeName(bottom.geo)': '最低地区', 'pct(top.value)': '最高值',
   'pct(bottom.value)': '最低值', 'pct(last.value)': '数值', 'nSurveys(coverage.get(g))': 'N 项调查',
   'nQuestions(keys.length)': 'N 个问题', 'latest': '最新年份', 'indicatorKeys.length': '问题数',
-  'diffs.length': '地区数', 'dateText()': '数据日期', 'rank': '名次', 'ordinal(rank)': '名次', 'month': '月份'
+  'diffs.length': '地区数', 'dateText()': '数据日期', 'rank': '名次', 'ordinal(rank)': '名次', 'month': '月份',
+  'reviewLink': '来源审核记录链接'
 };
 // Names that differ inside one function: there `year` is the earlier year of a comparison.
 const LOCAL_NAMES = {deltaText: {year: '上一年份'}};
@@ -145,6 +146,8 @@ const PLACE = {
   readingCard: '首页 · 阅读提示卡片', viewHome: '首页', rankRows: '问题页 · 排名', viewTopic: '问题页',
   viewPlaces: '国家和地区列表页', metricCard: '国家/地区页 · 结果卡片', viewPlace: '国家/地区页', compareRow: '比较页',
   viewCompare: '比较页', sourceCard: '方法与数据页 · 来源卡片', viewAbout: '方法与数据页', renderNav: '顶部导航',
+  aboutLabel: '方法与数据页 · 子栏目', fileLink: '方法与数据页 · 文档', aboutMethods: '方法与数据页 · 方法',
+  aboutSources: '方法与数据页 · 来源与许可', aboutData: '方法与数据页 · 下载与引用', aboutDoc: '方法与数据页 · 文档',
   renderFooter: '页脚', pageTitle: '浏览器标签页标题', showResults: '搜索框',
   nPlaces: '通用（多处）', nSurveys: '通用（多处）', nQuestions: '通用（多处）', yearLabel: '通用（多处）'
 };
@@ -175,6 +178,7 @@ const NOTES = [
   [e => e.zh.includes('{排名说明}'), '{排名说明} 是“在 {地区数} 个国家和地区中排第 {名次}”或“此题仅在本地调查”'],
   [e => e.zh.includes('{N 项调查}'), '{N 项调查}、{N 个问题} 是“{数} 项调查”“{数} 个问题”两条'],
   [e => e.zh.includes('会议发布'), 'OECD 数据的年份标签'],
+  [e => e.zh.includes('{来源审核记录链接}'), '{来源审核记录链接} 处显示一个链接，链接文字是“来源审核记录”那一条'],
   [e => !!e.en_one, '只有一个时英文用 en_one 的单数形式']
 ];
 

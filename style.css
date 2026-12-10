@@ -316,6 +316,39 @@ details summary { cursor: pointer; font-weight: 600; color: var(--link); }
 .downloads li { padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
 .downloads b a { font-weight: 650; }
 .downloads span { color: var(--ink-2); font-size: .9rem; }
+.subnav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.subnav a { padding: 7px 15px; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); color: var(--ink-2); text-decoration: none; font-weight: 560; font-size: .92rem; }
+.subnav a:hover { border-color: var(--accent-mid); color: var(--ink); }
+.subnav a[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.method-list { margin: 0; display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); border-top: 1px solid var(--rule); }
+.method-list dt, .method-list dd { margin: 0; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.method-list dt { font-weight: 700; color: var(--ink); padding-right: 24px; }
+.method-list dd { color: var(--ink-2); max-width: 46em; }
+.terms-card { border-top: 4px solid var(--src); }
+.terms-card dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; font-size: .9rem; }
+.terms-card dt { color: var(--muted); }
+.terms-card dd { margin: 0; color: var(--ink-2); }
+.credit { overflow-wrap: anywhere; }
+.credit + .credit { margin-top: 6px; }
+.doc-meta { color: var(--muted); font-size: .92rem; margin: 0 0 16px; max-width: 52em; }
+.source-grid + .doc-meta { margin-top: 22px; }
+.field-table code, .doc code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; background: var(--rule-soft); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.field-table td:first-child { width: 34%; }
+.doc { max-width: 54em; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 30px 34px 36px; margin-bottom: 48px; color: var(--ink-2); font-size: .96rem; }
+.doc h2 { font-size: 1.5rem; margin: 0 0 14px; }
+.doc h3 { font-size: 1.2rem; margin: 32px 0 10px; }
+.doc h4 { font-size: 1.02rem; margin: 24px 0 8px; }
+.doc :is(h2, h3, h4) { scroll-margin-top: 90px; }
+.doc p, .doc ul, .doc ol { margin: 0 0 12px; }
+.doc ul, .doc ol { padding-left: 1.3em; }
+.doc li + li { margin-top: 6px; }
+.doc strong { color: var(--ink); }
+.doc-table { overflow-x: auto; margin: 4px 0 18px; }
+.doc table { border-collapse: collapse; font-size: .86rem; min-width: 620px; width: 100%; }
+.doc th { text-align: left; color: var(--muted); font-weight: 600; font-size: .8rem; padding: 8px 14px 8px 0; border-bottom: 1px solid var(--rule); vertical-align: bottom; }
+.doc td { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
+.doc .num { text-align: right; }
+.doc td code, .field-table code { white-space: nowrap; }
 .cite { margin: 22px 0 56px; padding: 18px 22px; border-left: 4px solid var(--accent-mid); background: var(--surface); border-radius: 0 10px 10px 0; }
 .cite h3 { font-size: .9rem; color: var(--muted); margin-bottom: 6px; }
 .cite p { font-size: .95rem; overflow-wrap: anywhere; }
@@ -359,6 +392,11 @@ details summary { cursor: pointer; font-weight: 600; color: var(--link); }
   .block { padding-top: 36px; }
   .stats { grid-template-columns: repeat(2, auto); gap: 14px 32px; }
   .feature-grid, .theme-grid, .trend-grid, .source-grid, .note-grid { grid-template-columns: 1fr; }
+  .method-list { grid-template-columns: 1fr; }
+  .method-list dt { border-bottom: 0; padding-bottom: 2px; }
+  .method-list dd { padding-top: 0; }
+  .doc { padding: 20px 18px 24px; }
+  .field-table td:first-child { width: auto; }
   .card { padding: 18px 16px 14px; }
   .map-panel { padding: 10px 8px 12px; }
   .map-panel figcaption { padding: 0 6px; }

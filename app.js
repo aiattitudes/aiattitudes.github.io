@@ -6,7 +6,9 @@
 //   #/places                        all countries and areas
 //   #/place/<GEO>                   one country or area
 //   #/compare/<GEO>,<GEO>,…         up to four places side by side
-//   #/about                         how to read the numbers, sources and downloads
+//   #/about                         methods: how to read the numbers and how the data are compiled
+//   #/about/sources | data          credits and terms for each source | downloads, CSV columns, citation
+//   #/about/readme | review[/<id>]  README.md and Source_Reuse_Review.md, shown as pages
 //
 // Pages are built as HTML strings, so build.mjs can render the overview without a browser.
 // Results are only set side by side within one question and one survey year, and the atlas
@@ -129,7 +131,10 @@ function currentRoute() {
     const geos = parts.length ? parts[0].split(',') : DEFAULT_COMPARE;
     return {view, geos: unique(geos.filter(g => byPlace.has(g))).slice(0, MAX_COMPARE)};
   }
-  if (view === 'about') return {view};
+  if (view === 'about') {
+    const part = ABOUT_PARTS.includes(parts[0]) ? parts[0] : 'methods';
+    return {view, part, anchor: DOCS[part] ? parts[1] || '' : ''};
+  }
   return {view: 'home'};
 }
 
@@ -447,12 +452,48 @@ function sourceCard(s) {
 <p class="card-foot"><span>${nPlaces(unique(list.map(r => r.geo)).length)} · ${yearSpan(years)}</span>${external(src.url, tr('查看原文', 'Original source') + ' ↗')}</p>
 </article>`;
 }
-function viewAbout() {
+// ---------------------------------------------------------------- methods and data
+// The section has five parts; README.md and Source_Reuse_Review.md are shown as pages.
+const ABOUT_PARTS = ['methods', 'sources', 'data', 'readme', 'review'];
+const DOCS = {readme: 'README.md', review: 'Source_Reuse_Review.md'};
+const aboutLink = part => part === 'methods' ? link.about : `${link.about}/${part}`;
+const aboutLabel = part => ({
+  methods: tr('方法', 'Methods'), sources: tr('来源与许可', 'Sources and terms'), data: tr('下载与引用', 'Download and cite'),
+  readme: 'README', review: tr('来源审核记录', 'Source review')
+})[part];
+const fileLink = name => `<a href="${esc(fileHref(name))}" download="${name}">${tr('下载原文件', 'Download the file')}</a>`;
+function viewAbout(route) {
+  const ledes = {
+    methods: tr('本图谱照录各项调查已公开发布的百分比，不重新加权、不做估算，也不把不同调查合成指数。', 'The atlas transcribes the percentages each survey has published. It does not reweight or estimate them, or combine surveys into an index.'),
+    sources: tr('本图谱对选定数据重新制表、绘图，并翻译了指标名称。改编自墨尔本大学与毕马威（KPMG）研究的部分按 CC BY-NC-SA 4.0 许可提供；欧盟和美洲开发银行的数据按 CC BY 4.0 许可提供；其他来源适用各自条款。底图采用 Natural Earth 1:110m 公有领域数据。', 'The atlas reformats selected figures, redraws charts and translates indicator labels. Adapted Melbourne/KPMG material is shared under CC BY-NC-SA 4.0; EU and IDB material under CC BY 4.0; other sources keep their own terms. The basemap is Natural Earth 1:110m public-domain data.'),
+    data: tr('公开数据可以下载、转发和引用。转发时请保留每条数据的出处和署名，并附上来源审核记录。', 'The public data can be downloaded, shared and cited. Keep each result’s source and credit, and the source review, with any copy.'),
+    readme: tr('项目说明：各项调查一览、CSV 字段说明、可比性说明和数据更新方法。此文档只有英文版。', 'The project’s README: survey coverage, a guide to the CSV columns, comparability notes and how the data are updated.'),
+    review: tr('收录每项来源之前对其使用条款的审核记录，以及转发公开数据时应附的署名。此文档只有英文版。', 'The review of each source’s terms before it was included, and the credits that go with the public data.')
+  };
+  const parts = {methods: aboutMethods, sources: aboutSources, data: aboutData, readme: aboutDoc, review: aboutDoc};
+  return `<div class="frame page-head">
+<p class="eyebrow">${tr(`数据截至 ${dateText()}`, `Data as of ${dateText()}`)}</p>
+<h1 tabindex="-1">${tr('方法与数据', 'Methods and data')}</h1>
+<p class="lede">${ledes[route.part]}</p>
+<nav class="subnav" aria-label="${tr('方法与数据', 'Methods and data')}">${ABOUT_PARTS.map(p => `<a href="${aboutLink(p)}"${p === route.part ? ' aria-current="page"' : ''}>${aboutLabel(p)}</a>`).join('')}</nav>
+</div>
+${parts[route.part](route)}`;
+}
+function aboutMethods() {
   const rules = [
     [tr('每个数字都是一个比例', 'Every number is a share'), tr('即某项调查中给出某种回答的受访者所占的百分比，例如同意“AI 利大于弊”的人占多少。每道题的确切定义写在题目下方。', 'It is the percentage of respondents in one survey who gave a particular answer, such as agreeing that AI offers more benefits than drawbacks. Each question’s exact definition appears beneath it.')],
     [tr('只在同一道题、同一年内比较', 'Compare within one question and year'), tr('不同调查的问法、选项和样本各不相同，数字不能直接对比。因此，地图、排名和比较页只把同一调查、同一年的结果放在一起。', 'Surveys differ in wording, answer options and samples, so their numbers are not directly comparable. Maps, rankings and comparisons only set results from the same survey and year side by side.')],
     [tr('留意受访的是谁', 'Check who was asked'), tr('部分调查采用在线样本，在一些国家偏向城市居民和受教育程度或收入较高的人群；有些题只问听说过 AI 的人。每个结果都注明了受访人群。', 'Some surveys use online samples, which in some countries lean toward urban, better-educated or better-off people, and some questions go only to people who have heard of AI. Every result states who was asked.')],
     [tr('空白就是没有数据', 'A blank means no data'), tr('某地某年没有调查或本版未收录时，图谱一律留空：不做估算，也不计算全球平均值。', 'Where a place was not surveyed in a year, or this edition does not include it, the atlas leaves a blank. It makes no estimates and computes no global average.')]
+  ];
+  const steps = [
+    [tr('收录什么', 'What is included'), tr(`已公开发布的调查中，关于公众怎样看待、是否信任和是否使用 AI 的题目。本版收录 ${sourceKeys.length} 项调查的 ${indicatorKeys.length} 个问题，覆盖 ${placeCodes.length} 个国家和地区，共 ${rows.length} 条结果。`, `Published survey questions on how people view, trust and use AI. This edition holds ${rows.length} results for ${indicatorKeys.length} questions from ${sourceKeys.length} surveys, covering ${placeCodes.length} countries and areas.`)],
+    [tr('每条结果包含什么', 'What each result holds'), tr('一项调查在一个国家或地区、一轮调查中，对一道题给出某种回答的受访者所占的百分比，并注明受访人群、调查时间、出处和使用条款。', 'The share of respondents who gave one answer to one question, in one place and one survey wave, with who was asked, when, the source and its terms.')],
+    [tr('照录，不改算', 'Copied as published'), tr('百分比按原报告照录，保留原有的小数位。唯一的例外是盖洛普的“用过 AI”：原报告把使用频率分为三档，本图谱把三档相加。', 'Percentages are copied as published, at their original precision. The one exception is Gallup’s AI use: the release splits it into three frequency categories, which the atlas adds up.')],
+    [tr('来源审核', 'Source review'), tr('每项来源收录前都核对过使用条款，据此决定收录哪些数字、怎样署名。只见于二手报告的数字不放进公开版。', 'Before a source is added, its terms are checked to decide which figures to include and how to credit them. Figures found only in secondary reports stay out of the public edition.')
+      + ` <a href="${aboutLink('sources')}">${tr('来源与许可', 'Sources and terms')}</a>`],
+    [tr('更新', 'Updates'), tr('每月两次自动检查已收录的调查是否发布了新一轮结果。新数据经人工核对后才发布，每次更新都存档为一个版本。', 'Twice a month, an automated check looks for new waves of the surveys already in the atlas. New figures are checked by hand before they are published, and each update is archived as a release.')
+      + ' ' + external(REPOSITORY + '/releases', tr('历史版本', 'Past editions') + ' ↗')]
   ];
   const notes = [
     [tr('年份与调查轮次', 'Years and waves'), tr('年份指调查结束的年份或统计时点，OECD 则为会议发布的年份。若样本覆盖、调查方式或题目措辞有变，解读趋势时应对照原始报告；调查方式的变化在图中以虚线标出。面积较小的国家和地区在地图上以圆点表示。英国页面保留各调查原本的范围：大不列颠（Great Britain）或联合王国（United Kingdom）。', 'Years refer to the end of fieldwork or to the reference period; for the OECD, to the year of the conference. Before reading a trend, check the original report for changes in sample coverage, survey method or wording. Charts mark a change of survey method with a dashed line. Small countries and areas appear on the map as dots. The UK page keeps each survey’s own geography, Great Britain or the United Kingdom.')],
@@ -461,32 +502,143 @@ function viewAbout() {
     [tr('CNNIC 的最新数字', 'A later CNNIC figure'), tr('公开版只收录来源审核中选定的数据。CNNIC 另据平台测算，公布 2026 年上半年生成式 AI 用户占比“超过 50%”。这只是一个下限，无法画成确切比例。', 'This edition shows only the figures selected in the source review. From platform data, CNNIC separately reported that generative AI users exceeded 50% of the population in the first half of 2026. That is a lower bound, which cannot be plotted as an exact share.')
       + ' ' + external('https://www.cnnic.cn/n4/2026/1008/c88-11704.html', tr('CNNIC 原文', 'CNNIC report'))],
     [tr('地区名称', 'Geographic names'), tr('图谱显示“中国台湾”，英文名称 Taiwan, China 沿用世界银行 WDI 的写法。调查详情和 CSV 文件保留各来源的地区原称。', 'The atlas uses the World Bank WDI short name “Taiwan, China” (TWN). Survey details and the CSV retain each source’s geographic label.')
-      + ' ' + external('https://databank.worldbank.org/metadataglossary/world-development-indicators/country/TWN', tr('世界银行 WDI 词条', 'World Bank WDI glossary'))],
-    [tr('署名与许可', 'Credits and terms'), tr('本图谱对选定数据重新制表、绘图，并翻译了指标名称。改编自墨尔本大学与毕马威（KPMG）研究的部分按 CC BY-NC-SA 4.0 许可提供；欧盟和美洲开发银行的数据按 CC BY 4.0 许可提供；其他来源适用各自条款。底图采用 Natural Earth 1:110m 公有领域数据。', 'The atlas reformats selected figures, redraws charts and translates indicator labels. Adapted Melbourne/KPMG material is shared under CC BY-NC-SA 4.0; EU and IDB material under CC BY 4.0; other sources keep their own terms. The basemap is Natural Earth 1:110m public-domain data.')
-      + ' ' + `<a href="${esc(fileHref('Source_Reuse_Review.md'))}" download="Source_Reuse_Review.md">${tr('完整署名与各来源条款', 'Full credits and source terms')}</a> · ` + external('https://creativecommons.org/licenses/by-nc-sa/4.0/', 'CC BY-NC-SA 4.0') + ' · ' + external('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0') + ' · ' + external('https://www.naturalearthdata.com/', 'Natural Earth')]
+      + ' ' + external('https://databank.worldbank.org/metadataglossary/world-development-indicators/country/TWN', tr('世界银行 WDI 词条', 'World Bank WDI glossary'))]
   ];
-  const downloads = [
-    [`<a class="download" href="${esc(fileHref('observations.csv'))}" download="observations.csv">observations.csv</a>`, tr(`全部 ${rows.length} 条公开结果，每行一条，附出处、样本和许可信息。可用 Excel 打开。`, `All ${rows.length} public results, one per row, with source, sample and terms. Opens in Excel.`)],
-    [`<a href="${esc(fileHref('README.md'))}" download="README.md">README.md</a>`, tr('字段说明、可比性说明和更新方法。', 'Column guide, comparability notes and how the data are updated.')],
-    [`<a href="${esc(fileHref('Source_Reuse_Review.md'))}" download="Source_Reuse_Review.md">Source_Reuse_Review.md</a>`, tr('各来源的署名、许可条款及收录理由。转发数据时请一并附上。', 'Credits, terms and the inclusion decision for each source. Keep it with any copy of the data.')],
-    [`<a href="standalone.html">standalone.html</a>`, tr('单文件离线版，下载后无需联网即可浏览。', 'A single-file offline edition that works without a connection.')],
-    [external(REPOSITORY + '/releases', tr('历史版本', 'Past editions') + ' ↗'), tr('每次数据更新都会存档一个版本，便于准确引用。', 'Each data update is archived as a release, so citations can point to an exact edition.')]
-  ];
-  return `<div class="frame page-head">
-<p class="eyebrow">${tr(`数据截至 ${dateText()}`, `Data as of ${dateText()}`)}</p>
-<h1 tabindex="-1">${tr('方法与数据', 'Methods and data')}</h1>
-<p class="lede">${tr('本图谱照录各项调查已公开发布的百分比，不重新加权、不做估算，也不把不同调查合成指数。', 'The atlas transcribes the percentages each survey has published. It does not reweight or estimate them, or combine surveys into an index.')}</p>
-</div>
-<section class="frame block"><h2>${tr('怎样读这些数字', 'How to read the numbers')}</h2>
+  return `<section class="frame block"><h2>${tr('怎样读这些数字', 'How to read the numbers')}</h2>
 <ol class="rules">${rules.map(([title, text], i) => `<li><span class="rule-n" aria-hidden="true">${i + 1}</span><h3>${title}</h3><p>${text}</p></li>`).join('')}</ol></section>
+<section class="frame block"><h2>${tr('数据怎样整理', 'How the data are compiled')}</h2>
+<dl class="method-list">${steps.map(([title, text]) => `<dt>${title}</dt><dd>${text}</dd>`).join('')}</dl></section>
 <section class="frame block"><h2>${tr(`${sourceKeys.length} 项数据来源`, `${sourceKeys.length} sources`)}</h2>
 <div class="source-grid">${sourceKeys.map(sourceCard).join('')}</div></section>
 <section class="frame block"><h2>${tr('补充说明', 'Notes')}</h2>
-<div class="note-grid">${notes.map(([title, text]) => `<section class="panel note-card"><h3>${title}</h3><p>${text}</p></section>`).join('')}</div></section>
-<section class="frame block"><h2>${tr('下载与引用', 'Download and cite')}</h2>
-<ul class="downloads">${downloads.map(([a, text]) => `<li class="panel"><b>${a}</b><span>${text}</span></li>`).join('')}</ul>
-<div class="cite"><h3>${tr('建议引用', 'Suggested citation')}</h3><p>${tr(`全球 AI 态度图谱（AI Attitudes Atlas），数据截至 ${dateText()}。https://aiattitudes.github.io/`, `AI Attitudes Atlas. Data as of ${dateText()}. https://aiattitudes.github.io/`)}</p></div>
-</section>`;
+<div class="note-grid">${notes.map(([title, text]) => `<section class="panel note-card"><h3>${title}</h3><p>${text}</p></section>`).join('')}</div></section>`;
+}
+// Licences named in the CSV's reuse column; other sources are cited under their own terms.
+const licenceName = code => /^CC-/.test(code) ? 'CC ' + code.slice(3).replace(/-(\d[\d.]*)$/, ' $1') : null;
+function aboutSources() {
+  const cards = sourceKeys.map(s => {
+    const src = source(s), list = rows.filter(r => r.source === s), first = list[0], n = list.length;
+    const licence = licenceName(first.reuse);
+    const terms = (licence ? esc(licence) : tr('按来源条款署名引用', 'Cited under the source’s own terms')) + ' · ' + external(first.terms_url, tr('条款原文', 'Terms') + ' ↗');
+    return `<article class="card terms-card" style="--src:${esc(src.color)}">
+<p class="eyebrow">${sourceTag(s)}</p>
+<h3>${esc(src.title)}</h3>
+<dl><dt>${tr('公开收录', 'In this edition')}</dt><dd>${tr(`${n} 条结果`, n === 1 ? '1 result' : `${n} results`)}</dd>
+<dt>${tr('使用条款', 'Terms')}</dt><dd>${terms}</dd>
+<dt>${tr('署名', 'Credit')}</dt><dd>${unique(list.map(r => r.credit)).map(c => `<p class="credit">${esc(c)}</p>`).join('')}</dd></dl>
+<p class="card-foot">${external(src.url, tr('查看原文', 'Original source') + ' ↗')}</p>
+</article>`;
+  });
+  const reviewLink = `<a href="${aboutLink('review')}">${tr('来源审核记录', 'Source review')}</a>`;
+  return `<section class="frame block"><h2>${tr('各来源的署名与条款', 'Credits and terms for each source')}</h2>
+<div class="source-grid">${cards.join('')}</div>
+<p class="doc-meta">${tr(`每项来源为什么收录、依据哪些条款，见${reviewLink}（英文）。`, `Why each source was included, and under which terms, is set out in the ${reviewLink}.`)}
+${external('https://creativecommons.org/licenses/by-nc-sa/4.0/', 'CC BY-NC-SA 4.0')} · ${external('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')} · ${external('https://www.naturalearthdata.com/', 'Natural Earth')}</p></section>`;
+}
+function aboutData() {
+  const downloads = [
+    [`<a class="download" href="${esc(fileHref('observations.csv'))}" download="observations.csv">observations.csv</a>`, tr(`全部 ${rows.length} 条公开结果，每行一条，附出处、样本和许可信息。可用 Excel 打开。`, `All ${rows.length} public results, one per row, with source, sample and terms. Opens in Excel.`)],
+    [`<a href="${aboutLink('readme')}">README</a>`, tr('字段说明、可比性说明和更新方法。', 'Column guide, comparability notes and how the data are updated.') + ' ' + fileLink('README.md')],
+    [`<a href="${aboutLink('review')}">${tr('来源审核记录', 'Source review')}</a>`, tr('各来源的署名、许可条款及收录理由。转发数据时请一并附上。', 'Credits, terms and the inclusion decision for each source. Keep it with any copy of the data.') + ' ' + fileLink('Source_Reuse_Review.md')],
+    [`<a href="standalone.html">standalone.html</a>`, tr('单文件离线版，下载后无需联网即可浏览。', 'A single-file offline edition that works without a connection.')],
+    [external(REPOSITORY + '/releases', tr('历史版本', 'Past editions') + ' ↗'), tr('每次数据更新都会存档一个版本，便于准确引用。', 'Each data update is archived as a release, so citations can point to an exact edition.')]
+  ];
+  const columns = [
+    ['source, survey_project', tr('调查的代码和名称。', 'Survey code and name.')],
+    ['indicator, indicator_definition', tr('题目代码和英文定义。定义是对原题的转述，原题措辞和选项见出处。', 'Question code and English definition. Definitions paraphrase the survey item; the source has the original wording and answer scale.')],
+    ['geo, place', tr('图谱使用的地区代码，以及调查原用的地区名称。引用结果时请保留原名称。', 'The atlas’s area code and the survey’s own geographic label. Keep the original label when citing a result.')],
+    ['year, year_basis, period', tr('用于比较的年份、年份的确定方式，以及调查时间或统计时点。', 'Comparison year, how it was assigned, and the fieldwork window or reference date.')],
+    ['value, base', tr('百分比（0–100），以及它的分母人群。', 'The published percentage on a 0–100 scale and the population it is a share of.')],
+    ['method, breakBefore, note', tr('数字的得出方式；本轮之前调查方式是否有变（1 表示有变）；其他说明。', 'How the figure was obtained; whether the method changed before this wave (1 = yes); other details.')],
+    ['source_type', tr('来源类型：调查报告、跨调查汇编或会议初步结果。', 'Kind of source: survey publication, cross-survey compilation or preliminary presentation.')],
+    ['url, credit, reuse, terms_url, public', tr('原文链接、署名、使用条款类别、条款链接，以及是否属于公开版（1 表示是）。', 'Original link, credit, reuse category, terms link, and inclusion in this public edition (1 = yes).')]
+  ];
+  return `<section class="frame block"><h2>${tr('下载', 'Downloads')}</h2>
+<ul class="downloads">${downloads.map(([a, text]) => `<li class="panel"><b>${a}</b><span>${text}</span></li>`).join('')}</ul></section>
+<section class="frame block"><h2>${tr('CSV 字段说明', 'CSV columns')}</h2>
+<table class="detail-table field-table"><thead><tr><th>${tr('字段', 'Columns')}</th><th>${tr('含义', 'Meaning')}</th></tr></thead>
+<tbody>${columns.map(([names, text]) => `<tr><td>${names.split(', ').map(c => `<code>${c}</code>`).join(' ')}</td><td>${text}</td></tr>`).join('')}</tbody></table></section>
+<section class="frame block"><h2>${tr('建议引用', 'Suggested citation')}</h2>
+<div class="cite"><p>${tr(`全球 AI 态度图谱（AI Attitudes Atlas），数据截至 ${dateText()}。https://aiattitudes.github.io/`, `AI Attitudes Atlas. Data as of ${dateText()}. https://aiattitudes.github.io/`)}</p></div></section>`;
+}
+
+// ---------------------------------------------------------------- documents
+// The two Markdown documents are fetched when first shown; standalone.html has them in atlasDocs.
+const docs = new Map(), docsLoading = new Set();
+function loadDoc(name) {
+  if (docs.has(name) || docsLoading.has(name)) return;
+  // standalone.html carries the documents' text, so they open without fetching.
+  if (typeof atlasDocs !== 'undefined' && atlasDocs[name]) { docs.set(name, atlasDocs[name]); return; }
+  docsLoading.add(name);
+  fetch(fileHref(name)).then(response => { if (!response.ok) throw new Error(name); return response.text(); })
+    .then(text => docs.set(name, text), () => docs.set(name, null))
+    .finally(() => {
+      docsLoading.delete(name);
+      const route = currentRoute();
+      if (route.view === 'about' && DOCS[route.part] === name) { render(false); jumpTo(route.anchor); }
+    });
+}
+function aboutDoc(route) {
+  const name = DOCS[route.part];
+  if (!docs.has(name)) loadDoc(name);
+  const text = docs.get(name), head = `<p class="doc-meta">${name} · ${fileLink(name)}</p>`;
+  if (text === undefined) return `<section class="frame block">${head}<p class="loading">${tr('正在加载…', 'Loading…')}</p></section>`;
+  if (text === null) return `<section class="frame block">${head}<p class="warn">${tr('文档加载失败，请刷新页面或下载原文件。', 'The document could not be loaded. Refresh the page or download the file.')}</p></section>`;
+  return `<section class="frame block">${head}<article class="doc" lang="en">${markdown(text, route.part)}</article></section>`;
+}
+function jumpTo(anchor) {
+  const target = anchor && document.getElementById?.('doc-' + anchor);
+  if (target) target.scrollIntoView();
+}
+// Just enough Markdown for the two documents: headings, paragraphs, lists, tables, links, emphasis and code.
+const slug = text => text.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s/g, '-');
+function docLink(href, html, part) {
+  if (/^https?:/.test(href)) return external(href, html);
+  if (href.startsWith('#')) return `<a href="${aboutLink(part)}/${esc(href.slice(1))}">${html}</a>`;
+  const [file, anchor] = href.split('#'), doc = Object.keys(DOCS).find(p => DOCS[p] === file);
+  if (doc) return `<a href="${aboutLink(doc)}${anchor ? '/' + esc(anchor) : ''}">${html}</a>`;
+  return external(`${REPOSITORY}/blob/main/${file}${anchor ? '#' + anchor : ''}`, html);
+}
+function mdInline(text, part) {
+  const emphasis = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^\w*])\*([^*\s][^*]*?)\*(?![\w*])/g, '$1<em>$2</em>');
+  let out = '', last = 0;
+  for (const m of text.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) {
+    out += emphasis(text.slice(last, m.index)) + docLink(m[2], emphasis(m[1]), part);
+    last = m.index + m[0].length;
+  }
+  return out + emphasis(text.slice(last));
+}
+function markdown(text, part) {
+  const lines = text.replace(/\r/g, '').split('\n'), out = [];
+  const isItem = line => /^\s*(?:[-*]|\d+\.)\s+/.test(line), isRow = line => /^\s*\|/.test(line);
+  const cells = line => line.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    if (!line.trim()) { i++; continue; }
+    const heading = line.match(/^(#{1,5})\s+(.*)$/);
+    if (heading) {
+      const level = heading[1].length + 1;
+      out.push(`<h${level} id="doc-${esc(slug(heading[2]))}">${mdInline(heading[2], part)}</h${level}>`);
+      i++;
+    } else if (isRow(line) && /^\s*\|[\s:|-]+\|\s*$/.test(lines[i + 1] || '')) {
+      const head = cells(line), align = cells(lines[i + 1]).map(c => c.endsWith(':') ? ' class="num"' : '');
+      const body = [];
+      for (i += 2; i < lines.length && isRow(lines[i]); i++) body.push(cells(lines[i]));
+      const cell = (tag, c, j) => `<${tag}${align[j] || ''}>${mdInline(c, part)}</${tag}>`;
+      out.push(`<div class="doc-table"><table><thead><tr>${head.map((c, j) => cell('th', c, j)).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map((c, j) => cell('td', c, j)).join('')}</tr>`).join('')}</tbody></table></div>`);
+    } else if (isItem(line)) {
+      const tag = /^\s*\d+\./.test(line) ? 'ol' : 'ul', items = [];
+      while (i < lines.length && isItem(lines[i])) items.push(lines[i++].replace(/^\s*(?:[-*]|\d+\.)\s+/, ''));
+      out.push(`<${tag}>${items.map(item => `<li>${mdInline(item, part)}</li>`).join('')}</${tag}>`);
+    } else {
+      const para = [lines[i++].trim()];
+      while (i < lines.length && lines[i].trim() && !/^#{1,5}\s/.test(lines[i]) && !isItem(lines[i]) && !isRow(lines[i])) para.push(lines[i++].trim());
+      out.push(`<p>${mdInline(para.join(' '), part)}</p>`);
+    }
+  }
+  return out.join('\n');
 }
 
 // ---------------------------------------------------------------- page frame
@@ -504,7 +656,7 @@ function renderNav(view) {
 function renderFooter() {
   $('#footer').innerHTML = `<div class="frame foot-grid">
 <div><p class="foot-brand">${tr('全球 AI 态度图谱', 'AI Attitudes Atlas')}</p><p>${tr('独立的非商业研究项目，汇编已公开发布的调查结果。', 'An independent, noncommercial research project compiling published survey results.')}</p><p class="foot-date">${tr(`数据截至 ${dateText()}`, `Data as of ${dateText()}`)}</p></div>
-<div><h2>${tr('数据', 'Data')}</h2><ul><li><a class="download" href="${esc(fileHref('observations.csv'))}" download="observations.csv">${tr('下载公开数据 CSV', 'Download the CSV')}</a></li><li><a href="${esc(fileHref('Source_Reuse_Review.md'))}" download="Source_Reuse_Review.md">${tr('来源、署名与许可', 'Sources, credits and terms')}</a></li><li><a href="${esc(fileHref('README.md'))}" download="README.md">README</a></li></ul></div>
+<div><h2>${tr('数据', 'Data')}</h2><ul><li><a class="download" href="${esc(fileHref('observations.csv'))}" download="observations.csv">${tr('下载公开数据 CSV', 'Download the CSV')}</a></li><li><a href="${aboutLink('sources')}">${tr('来源、署名与许可', 'Sources, credits and terms')}</a></li><li><a href="${aboutLink('readme')}">README</a></li></ul></div>
 <div><h2>${tr('了解更多', 'More')}</h2><ul><li><a href="${link.about}">${tr('方法与数据', 'Methods and data')}</a></li><li>${external(REPOSITORY, 'GitHub ↗')}</li></ul></div>
 </div>`;
 }
@@ -512,7 +664,8 @@ function pageTitle(route) {
   const site = tr('全球 AI 态度图谱', 'AI Attitudes Atlas');
   const part = {
     topic: () => question(route.key).text, place: () => placeName(route.geo), places: () => tr('国家和地区', 'Countries and areas'),
-    compare: () => tr('比较国家和地区', 'Compare countries and areas'), about: () => tr('方法与数据', 'Methods and data')
+    compare: () => tr('比较国家和地区', 'Compare countries and areas'),
+    about: () => route.part === 'methods' ? tr('方法与数据', 'Methods and data') : `${aboutLabel(route.part)} · ${tr('方法与数据', 'Methods and data')}`
   }[route.view];
   return part ? `${part()} | ${site}` : `${site} | ${tr('AI Attitudes Atlas', '全球 AI 态度图谱')}`;
 }
@@ -527,6 +680,7 @@ function render(navigated) {
   if (navigated) {
     window.scrollTo?.(0, 0);
     $('#work h1')?.focus?.({preventScroll: true});
+    if (route.anchor) jumpTo(route.anchor);
   }
 }
 
