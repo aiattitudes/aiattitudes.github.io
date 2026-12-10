@@ -17,7 +17,7 @@ function startTracker(atlas, catalog, detailsZh) {
 const rows = atlas.rows;
 const $ = selector => document.querySelector(selector);
 const isEnglish = () => language() === 'en';
-// standalone.html supplies its documents as data links; the website links to the files.
+// standalone.html supplies the CSV as a data link; the website links to the file.
 const fileHref = name => (typeof atlasFiles !== 'undefined' && atlasFiles[name]) || name;
 const REPOSITORY = 'https://github.com/aiattitudes/aiattitudes.github.io';
 const AUTHOR = 'Zhuowen Li';
@@ -552,8 +552,7 @@ function aboutData() {
     [`<a class="download" href="${esc(fileHref('observations.csv'))}" download="observations.csv">observations.csv</a>`, tr(`全部 ${rows.length} 条公开结果，每行一条，附数据来源、样本及许可信息。可用 Excel 打开。`, `All ${rows.length} public results, one per row, with source, sample and terms. Opens in Excel.`)],
     [githubDoc('README.md', 'README'), tr('字段说明、数据可比性及更新方法。', 'Column guide, comparability notes and how the data are updated.')],
     [githubDoc('Source_Reuse_Review.md', tr('来源审核记录', 'Source review')), tr('各来源的署名、许可条款及收录理由。分享数据时请一并附上。', 'Credits, terms and the inclusion decision for each source. Keep it with any copy of the data.')],
-    [`<a href="standalone.html">standalone.html</a>`, tr('单文件离线版，下载后无需联网即可浏览。', 'A single-file offline edition that works without a connection.')],
-    [external(REPOSITORY + '/releases', tr('历史版本', 'Past editions') + ' ↗'), tr('每次数据更新均存档为独立版本，便于准确引用。', 'Each data update is archived as a release, so citations can point to an exact edition.')]
+    [external(REPOSITORY + '/releases', tr('历史版本', 'Past editions') + ' ↗'), tr('每次数据更新均存档为独立版本，附数据 CSV 和单文件离线版，便于准确引用。', 'Each data update is archived as a release, with the CSV and a single-file offline edition, so citations can point to an exact edition.')]
   ];
   const columns = [
     ['source, survey_project', tr('调查的代码和名称。', 'Survey code and name.')],
@@ -565,7 +564,7 @@ function aboutData() {
     ['source_type', tr('来源类型：调查报告、跨调查汇编或会议发布的初步结果。', 'Kind of source: survey publication, cross-survey compilation or preliminary presentation.')],
     ['url, credit, reuse, terms_url, public', tr('原文链接、署名、使用条款类别、条款链接，以及是否纳入公开版（1 表示是）。', 'Original link, credit, reuse category, terms link, and inclusion in this public edition (1 = yes).')]
   ];
-  return `<section class="frame block"><h2>${tr('下载', 'Downloads')}</h2>
+  return `<section class="frame block"><h2>${tr('数据与文档', 'Data and documents')}</h2>
 <ul class="downloads">${downloads.map(([a, text]) => `<li class="panel"><b>${a}</b><span>${text}</span></li>`).join('')}</ul></section>
 <section class="frame block"><h2>${tr('CSV 字段说明', 'CSV columns')}</h2>
 <table class="detail-table field-table"><thead><tr><th>${tr('字段', 'Columns')}</th><th>${tr('含义', 'Meaning')}</th></tr></thead>

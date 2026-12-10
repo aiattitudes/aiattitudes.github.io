@@ -1,8 +1,8 @@
 {
  "about": "Every text a reader sees on the AI Attitudes Atlas (https://aiattitudes.github.io/). Read i18n/README.md before changing any of it.",
- "strings_version": "ad2ac1c5ab85",
+ "strings_version": "689cacb48fd7",
  "counts": {
-  "interface": 177,
+  "interface": 176,
   "theme": 6,
   "question": 15,
   "definition": 15,
@@ -1291,20 +1291,12 @@
    "en": "Credits, terms and the inclusion decision for each source. Keep it with any copy of the data."
   },
   {
-   "id": "U113",
-   "group": "interface",
-   "where": "方法与数据页 · 下载与引用",
-   "shown_to": "页面",
-   "zh": "单文件离线版，下载后无需联网即可浏览。",
-   "en": "A single-file offline edition that works without a connection."
-  },
-  {
    "id": "U115",
    "group": "interface",
    "where": "方法与数据页 · 下载与引用",
    "shown_to": "页面",
-   "zh": "每次数据更新均存档为独立版本，便于准确引用。",
-   "en": "Each data update is archived as a release, so citations can point to an exact edition."
+   "zh": "每次数据更新均存档为独立版本，附数据 CSV 和单文件离线版，便于准确引用。",
+   "en": "Each data update is archived as a release, with the CSV and a single-file offline edition, so citations can point to an exact edition."
   },
   {
    "id": "U167",
@@ -1376,8 +1368,8 @@
    "group": "interface",
    "where": "方法与数据页 · 下载与引用",
    "shown_to": "页面",
-   "zh": "下载",
-   "en": "Downloads"
+   "zh": "数据与文档",
+   "en": "Data and documents"
   },
   {
    "id": "U176",
@@ -1453,7 +1445,7 @@
   {
    "id": "U126",
    "group": "interface",
-   "where": "页脚",
+   "where": "页脚；数据加载失败时",
    "shown_to": "页面",
    "zh": "下载公开数据（CSV）",
    "en": "Download the CSV"
@@ -1491,12 +1483,12 @@
    "en": "Open this folder through a local web server, as described in the README, or open observations.csv in Excel."
   },
   {
-   "id": "U131",
+   "id": "U192",
    "group": "interface",
    "where": "数据加载失败时",
    "shown_to": "页面",
-   "zh": "公开数据加载失败，请刷新页面，或通过页首链接下载 CSV 文件。",
-   "en": "Data could not be loaded. Refresh the page or download the CSV above."
+   "zh": "公开数据加载失败，请刷新页面。",
+   "en": "Data could not be loaded. Refresh the page."
   },
   {
    "id": "U132",
