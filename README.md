@@ -4,9 +4,28 @@ A Chinese–English research dashboard of public attitudes toward AI. The noncom
 
 ## Website and development
 
-[Open AI Attitudes Atlas](https://aiattitudes.github.io/). GitHub Pages serves the static website from the root of the `main` branch. The dashboard loads its CSV, survey metadata, geography, translations, and interface code directly from this repository.
+[Open AI Attitudes Atlas](https://aiattitudes.github.io/). GitHub Pages serves the static website from the root of the `main` branch. The website loads its CSV, survey metadata, geography, translations, and interface code directly from this repository. It has an overview, a map and ranking for each question, a profile for each country or area, a side-by-side comparison of up to four places, and a methods section with credits and terms for each source, downloads, an about page with the author's contact details, and this README and the source reuse review shown as pages. Each page has its own address, such as `#/topic/benefits/2025`, `#/place/JPN` or `#/compare/CHN,USA,DEU`, so any view can be linked.
 
-Edit the corresponding source files and commit to `main` to update the website. To preview a checkout, run `python3 -m http.server 8000` and open `http://localhost:8000/`. To refresh the [downloadable single-file edition](https://aiattitudes.github.io/standalone.html), run `node build.mjs` and commit the resulting `standalone.html` alongside the source changes.
+To preview a checkout, run `python3 -m http.server 8000` and open `http://localhost:8000/`.
+
+### Updating the data
+
+1. Export the public rows from the private master to `observations.csv`. Keep the master and withheld rows out of this repository.
+2. Update `catalog.json`, `details.zh.json` and `geography.json` for new surveys, questions, notes and places, as described under [Comparability and updates](#comparability-and-updates). Give each new question a plain-language wording in Chinese and English under `questions` in `catalog.json`; `featured` lists the questions shown on the overview page. Set `updated` in `catalog.json` to the data date of the new edition. The website, the single-file edition and the release name all take the date from there.
+3. Run `node validate.mjs --compare origin/main`. It checks the files against one another, reports any count in this README or `Source_Reuse_Review.md` that no longer matches the CSV, and summarizes added, removed and changed rows.
+4. Commit to a branch and open a pull request. The **Data checks and build** workflow repeats the check, marks problems on the changed files and shows the change summary on its run page. Merge once it passes.
+
+Merging to `main` publishes the website. A push made directly to `main` is published at once, before any check runs, so make data changes through a pull request. After each push to `main`, the same workflow (`.github/workflows/site.yml`) rebuilds the [downloadable single-file edition](https://aiattitudes.github.io/standalone.html) with `node build.mjs` and commits `standalone.html` when it changes, together with `i18n/strings.json` (see [Wording and translation](#wording-and-translation)). When the data pass the check and their date has no release yet, it also publishes a `data-YYYY-MM-DD` [release](https://github.com/aiattitudes/aiattitudes.github.io/releases). The release attaches the CSV, the single-file edition and both documents, and its notes list the changes since the previous release.
+
+New rows can also be added without the master: `node add-rows.mjs new-rows.json` appends rows given as JSON, copies the stable fields from the survey's earlier rows and refuses duplicates. Add the same rows to the master afterwards.
+
+### Automatic data watch
+
+A scheduled Claude Code task checks the watched surveys twice a month, following [.github/data-watch.md](.github/data-watch.md). When a survey already in the atlas publishes a new wave, it transcribes the results, has them read a second time, runs the check and opens a **draft pull request** for review. New surveys, new questions and results whose reuse terms need a decision go to an issue titled "Data watch" instead. Nothing is published until a pull request is merged.
+
+### Wording and translation
+
+Every text a reader sees, in Chinese and English, is listed in [`i18n/strings.json`](i18n/strings.json) with a stable id, where it appears and what may not change. [`i18n/README.md`](i18n/README.md) is the brief for an AI agent or a translator: give it that file and the brief, and it returns a JSON file of changed texts. `node i18n/check.mjs output.json` checks that file (placeholders, fixed texts, required statements), and `node i18n/apply.mjs output.json` writes it back to `app.js`, `language.js`, `index.html`, `catalog.json`, `details.zh.json` and `geography.json`. Then run `node validate.mjs && node build.mjs` and review the diff.
 
 ## Survey coverage
 
@@ -39,7 +58,7 @@ Edit the corresponding source files and commit to `main` to update the website. 
 
 The atlas displays 中国台湾 / Taiwan, China (TWN), following the English short name in the [World Bank WDI glossary](https://databank.worldbank.org/metadataglossary/world-development-indicators/country/TWN). Survey details and the CSV retain the geographic labels used by each source.
 
-Compare countries within the same survey item. The dashboard preserves the published percentages and weights implicit in them. It computes no pooled global average or composite acceptance score. The map opens on the latest Ipsos wave on whether AI products and services offer more benefits than drawbacks. Select “Number of surveys” to see coverage by geography. Blank comparisons indicate unavailable observations, including figures withheld from this edition. A reported zero remains zero.
+Compare countries within the same survey item. The dashboard preserves the published percentages and weights implicit in them. It computes no pooled global average or composite acceptance score. The overview's map shows how many surveys cover each country or area, and each question has its own map for one survey year. Blank comparisons indicate unavailable observations, including figures withheld from this edition. A reported zero remains zero.
 
 Ipsos fielded its earliest wave in late 2021 and published it in 2022. Its online samples in some markets represent a more urban and connected population. India changed survey mode in 2026. Great Britain and the United Kingdom share a dashboard profile but retain their survey-specific labels. The mainland China 2025 Ipsos cell is blank in the public edition.
 
@@ -55,4 +74,4 @@ The [OECD authors’ conference presentation](https://www.piie.com/sites/default
 
 This release selects and reformats reported percentages, translates indicator labels and redraws charts. The Melbourne/KPMG adapted material is distributed under CC BY-NC-SA 4.0. The EU and IDB material is distributed under CC BY 4.0. Ipsos, CNNIC, Pew and TWNIC have source-specific notices. Pew Research Center has published the original content in English but has not reviewed or approved this translation. Retain row-level credits, original links and the [source reuse review](Source_Reuse_Review.md) with redistributed material.
 
-Author: Zhuowen Li
+Author: Zhuowen Li · Contact: [zhuowenli.research@gmail.com](mailto:zhuowenli.research@gmail.com)

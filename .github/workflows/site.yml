@@ -1,0 +1,105 @@
+# Checks the data, keeps standalone.html in step with the sources and publishes data releases.
+#
+# Pull requests: validate.mjs checks the data and summarizes changes against the target branch
+#   (see the run's summary page), then build.mjs must succeed. Nothing is committed.
+# Pushes to main: the same checks against the previous commit. Then standalone.html and
+#   i18n/strings.json are rebuilt and committed if they changed. If the data are valid and the
+#   "updated" date in catalog.json has no release yet, release data-YYYY-MM-DD is published
+#   with the public files attached.
+name: Data checks and build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      # Runs first so its summary is written even when the build fails;
+      # the last step fails the run if it found errors.
+      - name: Validate data
+        id: validate
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            base="origin/$GITHUB_BASE_REF"
+          elif [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            base="$BEFORE"
+          else
+            base="HEAD^"
+          fi
+          node validate.mjs --compare "$base" --markdown "$GITHUB_STEP_SUMMARY"
+
+      - name: Build standalone.html
+        run: node build.mjs
+
+      # i18n/strings.json lists every text for translators (see i18n/README.md).
+      # A text the exporter cannot read is reported here but does not stop the build.
+      - name: Export the texts for translators
+        continue-on-error: true
+        run: node i18n/export.mjs
+
+      - name: Commit standalone.html and i18n/strings.json if they changed
+        id: commit
+        if: github.event_name != 'pull_request'
+        run: |
+          git fetch origin "$GITHUB_REF_NAME"
+          if [ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]; then
+            echo "A newer commit is on $GITHUB_REF_NAME; its own run will rebuild standalone.html and publish any release."
+            echo "superseded=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git diff --quiet -- standalone.html i18n/strings.json; then
+            echo "standalone.html and i18n/strings.json are already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add standalone.html i18n/strings.json
+          git commit -m "Rebuild standalone.html and i18n/strings.json from ${GITHUB_SHA::7}"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+
+      - name: Publish a release for a new data date
+        if: github.event_name == 'push' && steps.validate.outcome == 'success' && steps.commit.outputs.superseded != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          date=$(node -p "require('./catalog.json').updated")
+          tag="data-$date"
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            echo "Release $tag already exists."
+            exit 0
+          fi
+          previous=$(git tag --list 'data-*' --sort=-version:refname | head -n 1)
+          notes="$RUNNER_TEMP/release-notes.md"
+          {
+            echo "Public edition of the AI Attitudes Atlas with data as of $date: https://aiattitudes.github.io/"
+            echo
+            echo "Keep the row-level credits, the original links and Source_Reuse_Review.md with any copy of this data."
+            echo
+            node validate.mjs ${previous:+--compare "$previous"} --notes
+          } > "$notes"
+          gh release create "$tag" observations.csv standalone.html README.md Source_Reuse_Review.md \
+            --target "$(git rev-parse HEAD)" --title "Data $date" --notes-file "$notes"
+
+      - name: Fail if the data check found errors
+        if: steps.validate.outcome == 'failure'
+        run: |
+          echo "validate.mjs found errors. They are listed on the run's summary page and marked on the files."
+          exit 1
