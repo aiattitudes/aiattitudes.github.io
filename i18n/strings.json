@@ -1,8 +1,8 @@
 {
  "about": "Every text a reader sees on the AI Attitudes Atlas (https://aiattitudes.github.io/). Read i18n/README.md before changing any of it.",
- "strings_version": "95e1e2c4a010",
+ "strings_version": "1b24989216af",
  "counts": {
-  "interface": 180,
+  "interface": 185,
   "theme": 6,
   "question": 15,
   "definition": 15,
@@ -833,6 +833,14 @@
    "en": "Download and cite"
   },
   {
+   "id": "U184",
+   "group": "interface",
+   "where": "方法与数据页 · 子栏目；页脚",
+   "shown_to": "页面",
+   "zh": "关于本站",
+   "en": "About"
+  },
+  {
    "id": "U143",
    "group": "interface",
    "where": "方法与数据页 · 子栏目；方法与数据页 · 来源与许可；方法与数据页 · 下载与引用",
@@ -871,6 +879,17 @@
    "shown_to": "页面",
    "zh": "公开数据可以下载、转发和引用。转发时请保留每条数据的出处和署名，并附上来源审核记录。",
    "en": "The public data can be downloaded, shared and cited. Keep each result’s source and credit, and the source review, with any copy."
+  },
+  {
+   "id": "U185",
+   "group": "interface",
+   "where": "方法与数据页",
+   "shown_to": "页面",
+   "zh": "全球 AI 态度图谱是一个独立的非商业研究项目，由 {作者姓名} 编制和维护，汇集已公开发布的国际调查结果。",
+   "en": "AI Attitudes Atlas is an independent, noncommercial research project compiled and maintained by {作者姓名}. It brings together published international survey results.",
+   "placeholders": [
+    "{作者姓名}"
+   ]
   },
   {
    "id": "U146",
@@ -1263,6 +1282,38 @@
    ]
   },
   {
+   "id": "U186",
+   "group": "interface",
+   "where": "方法与数据页 · 关于本站",
+   "shown_to": "页面",
+   "zh": "作者",
+   "en": "Author"
+  },
+  {
+   "id": "U187",
+   "group": "interface",
+   "where": "方法与数据页 · 关于本站",
+   "shown_to": "页面",
+   "zh": "联系邮箱",
+   "en": "Email"
+  },
+  {
+   "id": "U188",
+   "group": "interface",
+   "where": "方法与数据页 · 关于本站",
+   "shown_to": "页面",
+   "zh": "代码与数据",
+   "en": "Code and data"
+  },
+  {
+   "id": "U189",
+   "group": "interface",
+   "where": "方法与数据页 · 关于本站",
+   "shown_to": "页面",
+   "zh": "发现数据有误，或者想转载、合作，欢迎来信。",
+   "en": "To report an error, or to ask about reuse or collaboration, please get in touch by email."
+  },
+  {
    "id": "U110",
    "group": "interface",
    "where": "方法与数据页 · 下载与引用",
@@ -1454,17 +1505,6 @@
    "en": "By {作者姓名}",
    "placeholders": [
     "{作者姓名}"
-   ]
-  },
-  {
-   "id": "U183",
-   "group": "interface",
-   "where": "页脚",
-   "shown_to": "页面",
-   "zh": "联系邮箱：{邮箱地址}",
-   "en": "Email: {邮箱地址}",
-   "placeholders": [
-    "{邮箱地址}"
    ]
   },
   {

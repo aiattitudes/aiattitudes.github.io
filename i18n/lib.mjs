@@ -147,7 +147,7 @@ const PLACE = {
   viewPlaces: '国家和地区列表页', metricCard: '国家/地区页 · 结果卡片', viewPlace: '国家/地区页', compareRow: '比较页',
   viewCompare: '比较页', sourceCard: '方法与数据页 · 来源卡片', viewAbout: '方法与数据页', renderNav: '顶部导航',
   aboutLabel: '方法与数据页 · 子栏目', fileLink: '方法与数据页 · 文档', aboutMethods: '方法与数据页 · 方法',
-  aboutSources: '方法与数据页 · 来源与许可', aboutData: '方法与数据页 · 下载与引用', aboutDoc: '方法与数据页 · 文档',
+  aboutSources: '方法与数据页 · 来源与许可', aboutData: '方法与数据页 · 下载与引用', aboutProject: '方法与数据页 · 关于本站', aboutDoc: '方法与数据页 · 文档',
   renderFooter: '页脚', pageTitle: '浏览器标签页标题', showResults: '搜索框',
   nPlaces: '通用（多处）', nSurveys: '通用（多处）', nQuestions: '通用（多处）', yearLabel: '通用（多处）'
 };

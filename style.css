@@ -325,6 +325,16 @@ details summary { cursor: pointer; font-weight: 600; color: var(--link); }
 .method-list dt { font-weight: 700; color: var(--ink); padding-right: 24px; }
 .method-list dd { color: var(--ink-2); max-width: 46em; }
 .terms-card { border-top: 4px solid var(--src); }
+.about-card { max-width: 680px; padding: 22px 24px; }
+.about-card dl { margin: 0 0 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 20px; }
+.about-card dt { color: var(--muted); }
+.about-card dd { margin: 0; overflow-wrap: anywhere; }
+.about-card p { color: var(--ink-2); }
+@media (max-width: 560px) {
+  .about-card { padding: 18px; }
+  .about-card dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .about-card dd { margin-bottom: 12px; }
+}
 .terms-card dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; font-size: .9rem; }
 .terms-card dt { color: var(--muted); }
 .terms-card dd { margin: 0; color: var(--ink-2); }

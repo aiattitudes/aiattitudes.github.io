@@ -455,12 +455,12 @@ function sourceCard(s) {
 </article>`;
 }
 // ---------------------------------------------------------------- methods and data
-// The section has five parts; README.md and Source_Reuse_Review.md are shown as pages.
-const ABOUT_PARTS = ['methods', 'sources', 'data', 'readme', 'review'];
+// The section has six parts; README.md and Source_Reuse_Review.md are shown as pages.
+const ABOUT_PARTS = ['methods', 'sources', 'data', 'project', 'readme', 'review'];
 const DOCS = {readme: 'README.md', review: 'Source_Reuse_Review.md'};
 const aboutLink = part => part === 'methods' ? link.about : `${link.about}/${part}`;
 const aboutLabel = part => ({
-  methods: tr('方法', 'Methods'), sources: tr('来源与许可', 'Sources and terms'), data: tr('下载与引用', 'Download and cite'),
+  methods: tr('方法', 'Methods'), sources: tr('来源与许可', 'Sources and terms'), data: tr('下载与引用', 'Download and cite'), project: tr('关于本站', 'About'),
   readme: 'README', review: tr('来源审核记录', 'Source review')
 })[part];
 const fileLink = name => `<a href="${esc(fileHref(name))}" download="${name}">${tr('下载原文件', 'Download the file')}</a>`;
@@ -469,10 +469,11 @@ function viewAbout(route) {
     methods: tr('这里的百分比都照录各项调查公开发布的结果：不重新加权，不做估算，也不把不同调查合成指数。', 'The atlas transcribes the percentages each survey has published. It does not reweight or estimate them, or combine surveys into an index.'),
     sources: tr('图谱选取了部分数据，重新制表、绘图，并翻译了指标名称。其中改编自墨尔本大学和毕马威（KPMG）研究的内容按 CC BY-NC-SA 4.0 许可发布，欧盟和美洲开发银行的数据按 CC BY 4.0 许可发布，其他来源各按其条款使用。底图用的是 Natural Earth 1:110m 公有领域数据。', 'The atlas reformats selected figures, redraws charts and translates indicator labels. Adapted Melbourne/KPMG material is shared under CC BY-NC-SA 4.0; EU and IDB material under CC BY 4.0; other sources keep their own terms. The basemap is Natural Earth 1:110m public-domain data.'),
     data: tr('公开数据可以下载、转发和引用。转发时请保留每条数据的出处和署名，并附上来源审核记录。', 'The public data can be downloaded, shared and cited. Keep each result’s source and credit, and the source review, with any copy.'),
+    project: tr(`全球 AI 态度图谱是一个独立的非商业研究项目，由 ${AUTHOR} 编制和维护，汇集已公开发布的国际调查结果。`, `AI Attitudes Atlas is an independent, noncommercial research project compiled and maintained by ${AUTHOR}. It brings together published international survey results.`),
     readme: tr('项目说明，内容包括各项调查一览、CSV 字段、可比性和数据更新方法。本文只有英文版。', 'The project’s README: survey coverage, a guide to the CSV columns, comparability notes and how the data are updated.'),
     review: tr('收录各项来源前，逐一审核了使用条款。这里是审核记录，以及转发公开数据时应附的署名。本文只有英文版。', 'The review of each source’s terms before it was included, and the credits that go with the public data.')
   };
-  const parts = {methods: aboutMethods, sources: aboutSources, data: aboutData, readme: aboutDoc, review: aboutDoc};
+  const parts = {methods: aboutMethods, sources: aboutSources, data: aboutData, project: aboutProject, readme: aboutDoc, review: aboutDoc};
   return `<div class="frame page-head">
 <p class="eyebrow">${tr(`数据截至 ${dateText()}`, `Data as of ${dateText()}`)}</p>
 <h1 tabindex="-1">${tr('方法与数据', 'Methods and data')}</h1>
@@ -536,6 +537,15 @@ function aboutSources() {
 <div class="source-grid">${cards.join('')}</div>
 <p class="doc-meta">${tr(`每项来源为什么收录、依据哪些条款，见${reviewLink}（英文）。`, `Why each source was included, and under which terms, is set out in the ${reviewLink}.`)}
 ${external('https://creativecommons.org/licenses/by-nc-sa/4.0/', 'CC BY-NC-SA 4.0')} · ${external('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')} · ${external('https://www.naturalearthdata.com/', 'Natural Earth')}</p></section>`;
+}
+function aboutProject() {
+  const contactLink = `<a href="mailto:${CONTACT}">${CONTACT}</a>`;
+  return `<section class="frame block"><div class="panel about-card"><dl>
+<dt>${tr('作者', 'Author')}</dt><dd>${AUTHOR}</dd>
+<dt>${tr('联系邮箱', 'Email')}</dt><dd>${contactLink}</dd>
+<dt>${tr('代码与数据', 'Code and data')}</dt><dd>${external(REPOSITORY, 'GitHub ↗')}</dd>
+</dl>
+<p>${tr('发现数据有误，或者想转载、合作，欢迎来信。', 'To report an error, or to ask about reuse or collaboration, please get in touch by email.')}</p></div></section>`;
 }
 function aboutData() {
   const downloads = [
@@ -657,11 +667,10 @@ function renderNav(view) {
   $('#nav').innerHTML = items.map(([v, href, zh, en]) => `<a href="${href}" data-zh="${zh}" data-en="${en}"${v === current ? ' aria-current="page"' : ''}>${tr(zh, en)}</a>`).join('');
 }
 function renderFooter() {
-  const contactLink = `<a href="mailto:${CONTACT}">${CONTACT}</a>`;
   $('#footer').innerHTML = `<div class="frame foot-grid">
-<div><p class="foot-brand">${tr('全球 AI 态度图谱', 'AI Attitudes Atlas')}</p><p>${tr('独立的非商业研究项目，汇编已公开发布的调查结果。', 'An independent, noncommercial research project compiling published survey results.')}</p><p class="foot-date">${tr(`作者：${AUTHOR}`, `By ${AUTHOR}`)}<br>${tr(`联系邮箱：${contactLink}`, `Email: ${contactLink}`)}<br>${tr(`数据截至 ${dateText()}`, `Data as of ${dateText()}`)}</p></div>
+<div><p class="foot-brand">${tr('全球 AI 态度图谱', 'AI Attitudes Atlas')}</p><p>${tr('独立的非商业研究项目，汇编已公开发布的调查结果。', 'An independent, noncommercial research project compiling published survey results.')}</p><p class="foot-date">${tr(`作者：${AUTHOR}`, `By ${AUTHOR}`)}<br>${tr(`数据截至 ${dateText()}`, `Data as of ${dateText()}`)}</p></div>
 <div><h2>${tr('数据', 'Data')}</h2><ul><li><a class="download" href="${esc(fileHref('observations.csv'))}" download="observations.csv">${tr('下载公开数据 CSV', 'Download the CSV')}</a></li><li><a href="${aboutLink('sources')}">${tr('来源、署名与许可', 'Sources, credits and terms')}</a></li><li><a href="${aboutLink('readme')}">README</a></li></ul></div>
-<div><h2>${tr('了解更多', 'More')}</h2><ul><li><a href="${link.about}">${tr('方法与数据', 'Methods and data')}</a></li><li>${external(REPOSITORY, 'GitHub ↗')}</li></ul></div>
+<div><h2>${tr('了解更多', 'More')}</h2><ul><li><a href="${link.about}">${tr('方法与数据', 'Methods and data')}</a></li><li><a href="${aboutLink('project')}">${tr('关于本站', 'About')}</a></li><li>${external(REPOSITORY, 'GitHub ↗')}</li></ul></div>
 </div>`;
 }
 function pageTitle(route) {
