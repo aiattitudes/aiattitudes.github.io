@@ -668,7 +668,7 @@ function renderNav(view) {
 }
 function renderFooter() {
   $('#footer').innerHTML = `<div class="frame foot-grid">
-<div><p class="foot-brand">${tr('全球 AI 态度图谱', 'AI Attitudes Atlas')}</p><p>${tr('独立的非商业研究项目，汇编已公开发布的调查结果。', 'An independent, noncommercial research project compiling published survey results.')}</p><p class="foot-date">${tr(`作者：${AUTHOR}`, `By ${AUTHOR}`)}<br>${tr(`数据截至 ${dateText()}`, `Data as of ${dateText()}`)}</p></div>
+<div><p class="foot-brand">${tr('全球 AI 态度图谱', 'AI Attitudes Atlas')}</p><p>${tr('世界怎么看 AI，用调查数据说话。', 'What the world thinks of AI, straight from the surveys.')}</p><p class="foot-date">${tr(`作者：${AUTHOR}`, `By ${AUTHOR}`)}<br>${tr(`数据截至 ${dateText()}`, `Data as of ${dateText()}`)}</p></div>
 <div><h2>${tr('数据', 'Data')}</h2><ul><li><a class="download" href="${esc(fileHref('observations.csv'))}" download="observations.csv">${tr('下载公开数据 CSV', 'Download the CSV')}</a></li><li><a href="${aboutLink('sources')}">${tr('来源、署名与许可', 'Sources, credits and terms')}</a></li><li><a href="${aboutLink('readme')}">README</a></li></ul></div>
 <div><h2>${tr('了解更多', 'More')}</h2><ul><li><a href="${link.about}">${tr('方法与数据', 'Methods and data')}</a></li><li><a href="${aboutLink('project')}">${tr('关于本站', 'About')}</a></li><li>${external(REPOSITORY, 'GitHub ↗')}</li></ul></div>
 </div>`;
