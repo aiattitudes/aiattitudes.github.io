@@ -1,6 +1,6 @@
 {
  "about": "Every text a reader sees on the AI Attitudes Atlas (https://aiattitudes.github.io/). Read i18n/README.md before changing any of it.",
- "strings_version": "1b24989216af",
+ "strings_version": "038977aff74f",
  "counts": {
   "interface": 185,
   "theme": 6,
@@ -881,15 +881,12 @@
    "en": "The public data can be downloaded, shared and cited. Keep each result’s source and credit, and the source review, with any copy."
   },
   {
-   "id": "U185",
+   "id": "U190",
    "group": "interface",
    "where": "方法与数据页",
    "shown_to": "页面",
-   "zh": "全球 AI 态度图谱是一个独立的非商业研究项目，由 {作者姓名} 编制和维护，汇集已公开发布的国际调查结果。",
-   "en": "AI Attitudes Atlas is an independent, noncommercial research project compiled and maintained by {作者姓名}. It brings together published international survey results.",
-   "placeholders": [
-    "{作者姓名}"
-   ]
+   "zh": "全球 AI 态度图谱是一个独立的非商业研究项目，汇集已公开发布的国际调查结果。",
+   "en": "AI Attitudes Atlas is an independent, noncommercial research project that brings together published international survey results."
   },
   {
    "id": "U146",
@@ -1310,8 +1307,8 @@
    "group": "interface",
    "where": "方法与数据页 · 关于本站",
    "shown_to": "页面",
-   "zh": "发现数据有误，或者想转载、合作，欢迎来信。",
-   "en": "To report an error, or to ask about reuse or collaboration, please get in touch by email."
+   "zh": "纠错、合作，欢迎来信。",
+   "en": "Corrections and collaboration enquiries are welcome."
   },
   {
    "id": "U110",

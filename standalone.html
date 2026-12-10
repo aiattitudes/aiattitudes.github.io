@@ -1050,7 +1050,7 @@ function viewAbout(route) {
     methods: tr('这里的百分比都照录各项调查公开发布的结果：不重新加权，不做估算，也不把不同调查合成指数。', 'The atlas transcribes the percentages each survey has published. It does not reweight or estimate them, or combine surveys into an index.'),
     sources: tr('图谱选取了部分数据，重新制表、绘图，并翻译了指标名称。其中改编自墨尔本大学和毕马威（KPMG）研究的内容按 CC BY-NC-SA 4.0 许可发布，欧盟和美洲开发银行的数据按 CC BY 4.0 许可发布，其他来源各按其条款使用。底图用的是 Natural Earth 1:110m 公有领域数据。', 'The atlas reformats selected figures, redraws charts and translates indicator labels. Adapted Melbourne/KPMG material is shared under CC BY-NC-SA 4.0; EU and IDB material under CC BY 4.0; other sources keep their own terms. The basemap is Natural Earth 1:110m public-domain data.'),
     data: tr('公开数据可以下载、转发和引用。转发时请保留每条数据的出处和署名，并附上来源审核记录。', 'The public data can be downloaded, shared and cited. Keep each result’s source and credit, and the source review, with any copy.'),
-    project: tr(`全球 AI 态度图谱是一个独立的非商业研究项目，由 ${AUTHOR} 编制和维护，汇集已公开发布的国际调查结果。`, `AI Attitudes Atlas is an independent, noncommercial research project compiled and maintained by ${AUTHOR}. It brings together published international survey results.`),
+    project: tr('全球 AI 态度图谱是一个独立的非商业研究项目，汇集已公开发布的国际调查结果。', 'AI Attitudes Atlas is an independent, noncommercial research project that brings together published international survey results.'),
     readme: tr('项目说明，内容包括各项调查一览、CSV 字段、可比性和数据更新方法。本文只有英文版。', 'The project’s README: survey coverage, a guide to the CSV columns, comparability notes and how the data are updated.'),
     review: tr('收录各项来源前，逐一审核了使用条款。这里是审核记录，以及转发公开数据时应附的署名。本文只有英文版。', 'The review of each source’s terms before it was included, and the credits that go with the public data.')
   };
@@ -1126,7 +1126,7 @@ function aboutProject() {
 <dt>${tr('联系邮箱', 'Email')}</dt><dd>${contactLink}</dd>
 <dt>${tr('代码与数据', 'Code and data')}</dt><dd>${external(REPOSITORY, 'GitHub ↗')}</dd>
 </dl>
-<p>${tr('发现数据有误，或者想转载、合作，欢迎来信。', 'To report an error, or to ask about reuse or collaboration, please get in touch by email.')}</p></div></section>`;
+<p>${tr('纠错、合作，欢迎来信。', 'Corrections and collaboration enquiries are welcome.')}</p></div></section>`;
 }
 function aboutData() {
   const downloads = [
