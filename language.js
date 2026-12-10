@@ -1,5 +1,6 @@
-// Interface language: English (en) by default, or Chinese (zh-CN); index.html sets the default and
-// the reader's choice is remembered between visits.
+// Interface language: English (en) by default, or Chinese (zh-CN). index.html sets the default; a
+// browser whose first preferred language is Chinese opens in Chinese; a choice made with the switch
+// is remembered between visits and wins over both.
 // app.js redraws the page when the language changes.
 const languageButtons = document.querySelectorAll('[data-language]');
 const language = () => document.documentElement.lang;
@@ -15,10 +16,10 @@ function updatePageLanguage() {
   document.querySelector('.brand small').textContent = tr('AI Attitudes Atlas', '全球 AI 态度图谱');
   document.querySelector('#nav').setAttribute('aria-label', tr('网站导航', 'Main sections'));
 }
-try {
-  const saved = localStorage.getItem('tracker-language');
-  if (saved === 'en' || saved === 'zh-CN') document.documentElement.lang = saved;
-} catch {}
+let savedLanguage = null;
+try { savedLanguage = localStorage.getItem('tracker-language'); } catch {}
+if (savedLanguage === 'en' || savedLanguage === 'zh-CN') document.documentElement.lang = savedLanguage;
+else if (/^zh\b/i.test((navigator.languages || [])[0] || navigator.language || '')) document.documentElement.lang = 'zh-CN';
 updatePageLanguage();
 document.querySelector('#work').innerHTML = `<p class="frame loading">${tr('正在加载数据…', 'Loading the data…')}</p>`;
 for (const button of languageButtons) {
