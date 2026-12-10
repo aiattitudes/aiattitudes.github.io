@@ -1,10 +1,12 @@
 # AI Attitudes Atlas (AAA) · 全球 AI 态度图谱
 
-A Chinese–English research dashboard of public attitudes toward AI. The noncommercial research edition contains **498 observations from nine survey projects, covering 86 countries and areas and fifteen indicators**. Each record identifies the survey, its geographic coverage, the question, the respondent base, the survey or reference period, the estimate and the source. Coverage varies by question and wave.
+An English–Chinese research dashboard of public attitudes toward AI. The noncommercial research edition contains **498 observations from nine survey projects, covering 86 countries and areas and fifteen indicators**. Each record identifies the survey, its geographic coverage, the question, the respondent base, the survey or reference period, the estimate and the source. Coverage varies by question and wave.
 
 ## Website and development
 
 [Open AI Attitudes Atlas](https://aiattitudes.github.io/). GitHub Pages serves the static website from the root of the `main` branch. The website loads its CSV, survey metadata, geography, translations, and interface code directly from this repository. It has an overview, a map and ranking for each question, a profile for each country or area, a side-by-side comparison of up to four places, and a methods section with credits and terms for each source, downloads, an about page with the author's contact details, and this README and the source reuse review shown as pages. Each page has its own address, such as `#/topic/benefits/2025`, `#/place/JPN` or `#/compare/CHN,USA,DEU`, so any view can be linked.
+
+The site opens in English, with Chinese a click away in the header; the reader's choice is remembered.
 
 To preview a checkout, run `python3 -m http.server 8000` and open `http://localhost:8000/`.
 

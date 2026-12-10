@@ -1,4 +1,5 @@
-// Interface language: Chinese (zh-CN) or English (en), remembered between visits.
+// Interface language: English (en) by default, or Chinese (zh-CN); index.html sets the default and
+// the reader's choice is remembered between visits.
 // app.js redraws the page when the language changes.
 const languageButtons = document.querySelectorAll('[data-language]');
 const language = () => document.documentElement.lang;
