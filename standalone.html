@@ -337,7 +337,6 @@ details summary { cursor: pointer; font-weight: 600; color: var(--link); }
 .method-list dt, .method-list dd { margin: 0; padding: 16px 0; border-bottom: 1px solid var(--rule); }
 .method-list dt { font-weight: 700; color: var(--ink); padding-right: 24px; }
 .method-list dd { color: var(--ink-2); max-width: 46em; }
-.terms-card { border-top: 4px solid var(--src); }
 .about-card { max-width: 680px; padding: 22px 24px; }
 .about-card dl { margin: 0 0 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 20px; }
 .about-card dt { color: var(--muted); }
@@ -348,9 +347,15 @@ details summary { cursor: pointer; font-weight: 600; color: var(--link); }
   .about-card dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .about-card dd { margin-bottom: 12px; }
 }
-.terms-card dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; font-size: .9rem; }
-.terms-card dt { color: var(--muted); }
-.terms-card dd { margin: 0; color: var(--ink-2); }
+.credit-intro { max-width: 760px; margin: -4px 0 18px; color: var(--ink-2); }
+.credit-list { list-style: none; margin: 0; padding: 0; max-width: 860px; border-bottom: 1px solid var(--rule); }
+.credit-list li { padding: 20px 0 22px; border-top: 1px solid var(--rule); }
+.credit-list h3 { position: relative; padding-left: 20px; font-size: 1.05rem; }
+.credit-list h3::before { content: ''; position: absolute; left: 0; top: .42em; width: 9px; height: 9px; border-radius: 50%; background: var(--src); }
+.credit-meta { margin: 4px 0 12px 20px; color: var(--muted); font-size: .9rem; }
+.credit-meta a { white-space: nowrap; }
+.credit-list .credit { margin-left: 20px; padding-left: 14px; border-left: 2px solid var(--rule); color: var(--ink-2); font-size: .92rem; }
+.credit-list + .doc-meta { margin-top: 22px; }
 .credit { overflow-wrap: anywhere; }
 .credit + .credit { margin-top: 6px; }
 .doc-meta { color: var(--muted); font-size: .92rem; margin: 0 0 16px; max-width: 52em; }
@@ -1102,22 +1107,24 @@ function aboutMethods() {
 // Licences named in the CSV's reuse column; other sources are cited under their own terms.
 const licenceName = code => /^CC-/.test(code) ? 'CC ' + code.slice(3).replace(/-(\d[\d.]*)$/, ' $1') : null;
 function aboutSources() {
-  const cards = sourceKeys.map(s => {
+  // A plain credits list, like the references of a report: name, one line of facts, then the credit.
+  const items = sourceKeys.map(s => {
     const src = source(s), list = rows.filter(r => r.source === s), first = list[0], n = list.length;
     const licence = licenceName(first.reuse);
-    const terms = (licence ? esc(licence) : tr('按来源条款署名引用', 'Cited under the source’s own terms')) + ' · ' + external(first.terms_url, tr('条款原文', 'Terms') + ' ↗');
-    return `<article class="card terms-card" style="--src:${esc(src.color)}">
-<p class="eyebrow">${sourceTag(s)}</p>
-<h3>${esc(src.title)}</h3>
-<dl><dt>${tr('公开收录', 'In this edition')}</dt><dd>${tr(`${n} 条结果`, n === 1 ? '1 result' : `${n} results`)}</dd>
-<dt>${tr('使用条款', 'Terms')}</dt><dd>${terms}</dd>
-<dt>${tr('署名', 'Credit')}</dt><dd>${unique(list.map(r => r.credit)).map(c => `<p class="credit">${esc(c)}</p>`).join('')}</dd></dl>
-<p class="card-foot">${external(src.url, tr('查看原文', 'Original source') + ' ↗')}</p>
-</article>`;
+    const facts = [
+      tr(`${n} 条结果`, n === 1 ? '1 result' : `${n} results`),
+      licence ? esc(licence) : tr('按来源条款署名引用', 'Cited under the source’s own terms'),
+      external(first.terms_url, tr('条款原文', 'Terms') + ' ↗'),
+      external(src.url, tr('查看原文', 'Original source') + ' ↗')
+    ].join(' · ');
+    return `<li style="--src:${esc(src.color)}"><h3>${esc(src.title)}</h3>
+<p class="credit-meta">${facts}</p>
+${unique(list.map(r => r.credit)).map(c => `<p class="credit">${esc(c)}</p>`).join('')}</li>`;
   });
   const reviewLink = `<a href="${aboutLink('review')}">${tr('来源审核记录', 'Source review')}</a>`;
   return `<section class="frame block"><h2>${tr('各来源的署名与条款', 'Credits and terms for each source')}</h2>
-<div class="source-grid">${cards.join('')}</div>
+<p class="credit-intro">${tr('引用或转发数据时，请附上对应来源下列出的署名。', 'When you cite or share the data, include the credit listed under its source.')}</p>
+<ol class="credit-list">${items.join('')}</ol>
 <p class="doc-meta">${tr(`每项来源为什么收录、依据哪些条款，见${reviewLink}（英文）。`, `Why each source was included, and under which terms, is set out in the ${reviewLink}.`)}
 ${external('https://creativecommons.org/licenses/by-nc-sa/4.0/', 'CC BY-NC-SA 4.0')} · ${external('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')} · ${external('https://www.naturalearthdata.com/', 'Natural Earth')}</p></section>`;
 }

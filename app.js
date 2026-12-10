@@ -519,22 +519,24 @@ function aboutMethods() {
 // Licences named in the CSV's reuse column; other sources are cited under their own terms.
 const licenceName = code => /^CC-/.test(code) ? 'CC ' + code.slice(3).replace(/-(\d[\d.]*)$/, ' $1') : null;
 function aboutSources() {
-  const cards = sourceKeys.map(s => {
+  // A plain credits list, like the references of a report: name, one line of facts, then the credit.
+  const items = sourceKeys.map(s => {
     const src = source(s), list = rows.filter(r => r.source === s), first = list[0], n = list.length;
     const licence = licenceName(first.reuse);
-    const terms = (licence ? esc(licence) : tr('按来源条款署名引用', 'Cited under the source’s own terms')) + ' · ' + external(first.terms_url, tr('条款原文', 'Terms') + ' ↗');
-    return `<article class="card terms-card" style="--src:${esc(src.color)}">
-<p class="eyebrow">${sourceTag(s)}</p>
-<h3>${esc(src.title)}</h3>
-<dl><dt>${tr('公开收录', 'In this edition')}</dt><dd>${tr(`${n} 条结果`, n === 1 ? '1 result' : `${n} results`)}</dd>
-<dt>${tr('使用条款', 'Terms')}</dt><dd>${terms}</dd>
-<dt>${tr('署名', 'Credit')}</dt><dd>${unique(list.map(r => r.credit)).map(c => `<p class="credit">${esc(c)}</p>`).join('')}</dd></dl>
-<p class="card-foot">${external(src.url, tr('查看原文', 'Original source') + ' ↗')}</p>
-</article>`;
+    const facts = [
+      tr(`${n} 条结果`, n === 1 ? '1 result' : `${n} results`),
+      licence ? esc(licence) : tr('按来源条款署名引用', 'Cited under the source’s own terms'),
+      external(first.terms_url, tr('条款原文', 'Terms') + ' ↗'),
+      external(src.url, tr('查看原文', 'Original source') + ' ↗')
+    ].join(' · ');
+    return `<li style="--src:${esc(src.color)}"><h3>${esc(src.title)}</h3>
+<p class="credit-meta">${facts}</p>
+${unique(list.map(r => r.credit)).map(c => `<p class="credit">${esc(c)}</p>`).join('')}</li>`;
   });
   const reviewLink = `<a href="${aboutLink('review')}">${tr('来源审核记录', 'Source review')}</a>`;
   return `<section class="frame block"><h2>${tr('各来源的署名与条款', 'Credits and terms for each source')}</h2>
-<div class="source-grid">${cards.join('')}</div>
+<p class="credit-intro">${tr('引用或转发数据时，请附上对应来源下列出的署名。', 'When you cite or share the data, include the credit listed under its source.')}</p>
+<ol class="credit-list">${items.join('')}</ol>
 <p class="doc-meta">${tr(`每项来源为什么收录、依据哪些条款，见${reviewLink}（英文）。`, `Why each source was included, and under which terms, is set out in the ${reviewLink}.`)}
 ${external('https://creativecommons.org/licenses/by-nc-sa/4.0/', 'CC BY-NC-SA 4.0')} · ${external('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')} · ${external('https://www.naturalearthdata.com/', 'Natural Earth')}</p></section>`;
 }
