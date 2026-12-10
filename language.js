@@ -9,10 +9,10 @@ function updatePageLanguage() {
   }
   document.title = tr('全球 AI 态度图谱 | AI Attitudes Atlas', 'AI Attitudes Atlas | 全球 AI 态度图谱');
   document.querySelector('.skip').textContent = tr('跳到正文', 'Skip to content');
-  document.querySelector('.brand').setAttribute('aria-label', tr('全球 AI 态度图谱 首页', 'AI Attitudes Atlas home'));
+  document.querySelector('.brand').setAttribute('aria-label', tr('全球 AI 态度图谱首页', 'AI Attitudes Atlas home'));
   document.querySelector('.brand b').textContent = tr('全球 AI 态度图谱', 'AI Attitudes Atlas');
   document.querySelector('.brand small').textContent = tr('AI Attitudes Atlas', '全球 AI 态度图谱');
-  document.querySelector('#nav').setAttribute('aria-label', tr('主要栏目', 'Main sections'));
+  document.querySelector('#nav').setAttribute('aria-label', tr('网站导航', 'Main sections'));
 }
 try {
   const saved = localStorage.getItem('tracker-language');

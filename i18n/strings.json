@@ -1,6 +1,6 @@
 {
  "about": "Every text a reader sees on the AI Attitudes Atlas (https://aiattitudes.github.io/). Read i18n/README.md before changing any of it.",
- "strings_version": "d6ff982826ee",
+ "strings_version": "e5e30a329d4a",
  "counts": {
   "interface": 178,
   "theme": 6,
@@ -32,7 +32,7 @@
    "group": "interface",
    "where": "页头 / 浏览器标题",
    "shown_to": "页面",
-   "zh": "全球 AI 态度图谱 首页",
+   "zh": "全球 AI 态度图谱首页",
    "en": "AI Attitudes Atlas home"
   },
   {
@@ -56,7 +56,7 @@
    "group": "interface",
    "where": "页头 / 浏览器标题",
    "shown_to": "页面",
-   "zh": "主要栏目",
+   "zh": "网站导航",
    "en": "Main sections"
   },
   {
@@ -199,7 +199,7 @@
    "group": "interface",
    "where": "地图",
    "shown_to": "读屏软件（页面上不显示）",
-   "zh": "世界地图：每个国家和地区收录的调查数量",
+   "zh": "世界地图：各国家和地区收录的调查数",
    "en": "World map of how many surveys cover each country or area"
   },
   {
@@ -231,14 +231,14 @@
    "group": "interface",
    "where": "首页 · 重点问题卡片",
    "shown_to": "页面",
-   "zh": "在 {地区数} 个国家和地区中，比例从{最低地区}的 {最低值} 到{最高地区}的 {最高值}。",
+   "zh": "{地区数} 个国家和地区中，{最高地区}最高（{最高值}），{最低地区}最低（{最低值}）。",
    "en": "Across {地区数} countries and areas, from {最低值} in {最低地区} to {最高值} in {最高地区}.",
    "placeholders": [
     "{地区数}",
-    "{最低地区}",
-    "{最低值}",
     "{最高地区}",
-    "{最高值}"
+    "{最高值}",
+    "{最低地区}",
+    "{最低值}"
    ]
   },
   {
@@ -254,7 +254,7 @@
    "group": "interface",
    "where": "首页 · 阅读提示卡片",
    "shown_to": "页面",
-   "zh": "每个数字都是比例：在某项调查中，给出某种回答的受访者占多少。",
+   "zh": "每个数字都是百分比：在一项调查里，给出某个回答的人占多少。",
    "en": "Every number is a share: the percentage of people in one survey who gave a particular answer."
   },
   {
@@ -262,7 +262,7 @@
    "group": "interface",
    "where": "首页 · 阅读提示卡片",
    "shown_to": "页面",
-   "zh": "只在同一道题、同一年内比较各地。不同调查的问法和样本各异，数字不能直接对比。",
+   "zh": "只比较同一道题、同一年的结果。不同调查问法不同、样本不同，数字不能直接拿来比。",
    "en": "Compare places only within one question and one year. Surveys differ in wording and samples, so their numbers cannot be compared directly."
   },
   {
@@ -270,7 +270,7 @@
    "group": "interface",
    "where": "首页 · 阅读提示卡片",
    "shown_to": "页面",
-   "zh": "空白表示没有调查数据。本图谱不做估算，也不计算全球平均值。",
+   "zh": "空白就是没有数据。图谱不做估算，也不算全球平均数。",
    "en": "A blank means no survey result. The atlas makes no estimates and computes no global average."
   },
   {
@@ -286,7 +286,7 @@
    "group": "interface",
    "where": "首页 · 阅读提示卡片",
    "shown_to": "页面",
-   "zh": "看数字前的三点须知",
+   "zh": "看数字前先了解三点",
    "en": "Three things to know"
   },
   {
@@ -344,7 +344,7 @@
    "group": "interface",
    "where": "首页",
    "shown_to": "页面",
-   "zh": "汇集 {调查数} 项国际调查在 {地区数} 个国家和地区的结果，看各地民众如何评价 AI、是否信任它、担心什么，又用得多不多。",
+   "zh": "汇集 {调查数} 项国际调查，覆盖 {地区数} 个国家和地区：各地民众怎么评价 AI，信不信得过它，担心什么，用得多不多。",
    "en": "Results from {调查数} international surveys in {地区数} countries and areas: how people judge AI, whether they trust it, what worries them and how much they use it.",
    "placeholders": [
     "{调查数}",
@@ -356,7 +356,7 @@
    "group": "interface",
    "where": "首页",
    "shown_to": "页面",
-   "zh": "颜色越深，收录的调查越多。点击任一国家或地区，可查看它的全部结果。",
+   "zh": "颜色越深，收录的调查越多。点一个国家或地区，就能看到那里的全部结果。",
    "en": "Darker means more surveys. Select a place to see all its results."
   },
   {
@@ -372,7 +372,7 @@
    "group": "interface",
    "where": "首页",
    "shown_to": "页面",
-   "zh": "每个圆点代表一个国家或地区；同一张卡片里的结果来自同一项调查、同一年。",
+   "zh": "一个圆点代表一个国家或地区。同一张卡片上的点，都出自同一项调查的同一年。",
    "en": "Each dot is a country or area. All the dots on a card come from the same survey and year."
   },
   {
@@ -391,7 +391,7 @@
    "group": "interface",
    "where": "首页",
    "shown_to": "页面",
-   "zh": "按主题浏览。点开任一问题，即可在地图上查看各地结果。",
+   "zh": "按主题分类。点开一个问题，就能在地图上看到各地的结果。",
    "en": "Browse by theme. Each question opens on a map of every result."
   },
   {
@@ -399,7 +399,7 @@
    "group": "interface",
    "where": "问题页 · 排名",
    "shown_to": "鼠标悬停提示",
-   "zh": "调查方式有变化，不与上一轮比较",
+   "zh": "本轮调查方式有变，不和上一轮比较",
    "en": "Survey method changed; not compared with the previous wave"
   },
   {
@@ -533,7 +533,7 @@
    "group": "interface",
    "where": "问题页",
    "shown_to": "页面",
-   "zh": "按比例从高到低排列，点击可查看该地的全部结果。",
+   "zh": "按比例从高到低排列。点击地名，可以查看当地的全部结果。",
    "en": "Highest share first. Select a place to see all its results."
   },
   {
@@ -541,7 +541,7 @@
    "group": "interface",
    "where": "问题页",
    "shown_to": "页面",
-   "zh": "最右列为与 {上一年份} 年相比的变化（百分点）。",
+   "zh": "最右一列是与 {上一年份} 年相比的变化，单位为百分点。",
    "en": "The last column is the change since {上一年份}, in percentage points.",
    "placeholders": [
     "{上一年份}"
@@ -552,7 +552,7 @@
    "group": "interface",
    "where": "问题页",
    "shown_to": "页面",
-   "zh": "※ 标记的地区本轮调查方式有变化，不与上一轮比较。",
+   "zh": "标 ※ 的地区，本轮调查方式有变，不和上一轮比较。",
    "en": "※ The survey method changed in this wave for places marked ※, so they are not compared with the previous wave."
   },
   {
@@ -616,7 +616,7 @@
    "group": "interface",
    "where": "国家和地区列表页",
    "shown_to": "页面",
-   "zh": "本图谱收录 {地区数} 个国家和地区。颜色越深，收录的调查越多。可在地图上点选，也可直接搜索。",
+   "zh": "共收录 {地区数} 个国家和地区，颜色越深，收录的调查越多。可以在地图上点选，也可以直接搜索。",
    "en": "The atlas covers {地区数} countries and areas. Darker means more surveys. Select one on the map or search for it.",
    "placeholders": [
     "{地区数}"
@@ -648,7 +648,7 @@
    "group": "interface",
    "where": "国家/地区页 · 结果卡片",
    "shown_to": "页面",
-   "zh": "此题仅在本地调查",
+   "zh": "这道题只在当地调查过",
    "en": "Asked only in this place"
   },
   {
@@ -678,7 +678,7 @@
    "group": "interface",
    "where": "国家/地区页 · 结果卡片",
    "shown_to": "页面",
-   "zh": "本轮调查方式有变化，与此前结果比较时需谨慎。",
+   "zh": "本轮调查方式有变，和以前的结果比较时要谨慎。",
    "en": "The survey method changed in this wave, so compare it with earlier results with care."
   },
   {
@@ -727,7 +727,7 @@
    "group": "interface",
    "where": "国家/地区页",
    "shown_to": "页面",
-   "zh": "每张卡片中，橙点是本地，灰点是同一调查、同一年的其他国家和地区。",
+   "zh": "卡片上的橙点是本地，灰点是同一调查同一年的其他国家和地区。",
    "en": "On each card the orange dot is this place and the grey dots are the other countries and areas in the same survey and year."
   },
   {
@@ -765,7 +765,7 @@
    "group": "interface",
    "where": "比较页",
    "shown_to": "页面",
-   "zh": "尚未选择地区。请在上方搜索并添加，最多 4 个。",
+   "zh": "还没有选地区。在上方搜索添加，最多 4 个。",
    "en": "No places chosen yet. Search above to add up to four."
   },
   {
@@ -781,7 +781,7 @@
    "group": "interface",
    "where": "比较页",
    "shown_to": "页面",
-   "zh": "灰线是同一调查中的其他国家和地区；虚线表示调查方式有变化。",
+   "zh": "灰线是同一调查里的其他国家和地区，虚线表示调查方式有变。",
    "en": "Grey lines are the other countries and areas in the same survey. A dashed line marks a change of survey method."
   },
   {
@@ -805,7 +805,7 @@
    "group": "interface",
    "where": "比较页",
    "shown_to": "页面",
-   "zh": "最多可选 4 个。每行是一道题：彩色圆点是所选地区，灰点是同一调查、同一年的其他国家和地区。",
+   "zh": "最多选 4 个。每行一道题，彩色圆点是你选的地区，灰点是同一调查同一年的其他国家和地区。",
    "en": "Choose up to four. Each row is one question: coloured dots are your places, grey dots the other countries and areas in the same survey and year."
   },
   {
@@ -853,7 +853,7 @@
    "group": "interface",
    "where": "方法与数据页",
    "shown_to": "页面",
-   "zh": "本图谱照录各项调查已公开发布的百分比，不重新加权、不做估算，也不把不同调查合成指数。",
+   "zh": "这里的百分比都照录各项调查公开发布的结果：不重新加权，不做估算，也不把不同调查合成指数。",
    "en": "The atlas transcribes the percentages each survey has published. It does not reweight or estimate them, or combine surveys into an index."
   },
   {
@@ -861,7 +861,7 @@
    "group": "interface",
    "where": "方法与数据页",
    "shown_to": "页面",
-   "zh": "本图谱对选定数据重新制表、绘图，并翻译了指标名称。改编自墨尔本大学与毕马威（KPMG）研究的部分按 CC BY-NC-SA 4.0 许可提供；欧盟和美洲开发银行的数据按 CC BY 4.0 许可提供；其他来源适用各自条款。底图采用 Natural Earth 1:110m 公有领域数据。",
+   "zh": "图谱选取了部分数据，重新制表、绘图，并翻译了指标名称。其中改编自墨尔本大学和毕马威（KPMG）研究的内容按 CC BY-NC-SA 4.0 许可发布，欧盟和美洲开发银行的数据按 CC BY 4.0 许可发布，其他来源各按其条款使用。底图用的是 Natural Earth 1:110m 公有领域数据。",
    "en": "The atlas reformats selected figures, redraws charts and translates indicator labels. Adapted Melbourne/KPMG material is shared under CC BY-NC-SA 4.0; EU and IDB material under CC BY 4.0; other sources keep their own terms. The basemap is Natural Earth 1:110m public-domain data."
   },
   {
@@ -877,7 +877,7 @@
    "group": "interface",
    "where": "方法与数据页",
    "shown_to": "页面",
-   "zh": "项目说明：各项调查一览、CSV 字段说明、可比性说明和数据更新方法。此文档只有英文版。",
+   "zh": "项目说明，内容包括各项调查一览、CSV 字段、可比性和数据更新方法。本文只有英文版。",
    "en": "The project’s README: survey coverage, a guide to the CSV columns, comparability notes and how the data are updated."
   },
   {
@@ -885,7 +885,7 @@
    "group": "interface",
    "where": "方法与数据页",
    "shown_to": "页面",
-   "zh": "收录每项来源之前对其使用条款的审核记录，以及转发公开数据时应附的署名。此文档只有英文版。",
+   "zh": "收录各项来源前，逐一审核了使用条款。这里是审核记录，以及转发公开数据时应附的署名。本文只有英文版。",
    "en": "The review of each source’s terms before it was included, and the credits that go with the public data."
   },
   {
@@ -912,7 +912,7 @@
    "group": "interface",
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
-   "zh": "即某项调查中给出某种回答的受访者所占的百分比，例如同意“AI 利大于弊”的人占多少。每道题的确切定义写在题目下方。",
+   "zh": "也就是在一项调查里给出某个回答的人占多大比例，比如有多少人同意“AI 利大于弊”。每道题的确切定义写在题目下方。",
    "en": "It is the percentage of respondents in one survey who gave a particular answer, such as agreeing that AI offers more benefits than drawbacks. Each question’s exact definition appears beneath it."
   },
   {
@@ -920,7 +920,7 @@
    "group": "interface",
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
-   "zh": "只在同一道题、同一年内比较",
+   "zh": "只比较同一道题、同一年",
    "en": "Compare within one question and year"
   },
   {
@@ -928,7 +928,7 @@
    "group": "interface",
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
-   "zh": "不同调查的问法、选项和样本各不相同，数字不能直接对比。因此，地图、排名和比较页只把同一调查、同一年的结果放在一起。",
+   "zh": "不同调查的问法、选项和样本都不一样，数字不能直接比。所以地图、排名和比较页只把同一调查、同一年的结果放在一起。",
    "en": "Surveys differ in wording, answer options and samples, so their numbers are not directly comparable. Maps, rankings and comparisons only set results from the same survey and year side by side."
   },
   {
@@ -936,7 +936,7 @@
    "group": "interface",
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
-   "zh": "留意受访的是谁",
+   "zh": "看清问的是谁",
    "en": "Check who was asked"
   },
   {
@@ -944,7 +944,7 @@
    "group": "interface",
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
-   "zh": "部分调查采用在线样本，在一些国家偏向城市居民和受教育程度或收入较高的人群；有些题只问听说过 AI 的人。每个结果都注明了受访人群。",
+   "zh": "有些调查用的是在线样本，在一些国家，这类样本偏向城市居民和学历、收入较高的人；有些题只问听说过 AI 的人。每个结果都注明了受访人群。",
    "en": "Some surveys use online samples, which in some countries lean toward urban, better-educated or better-off people, and some questions go only to people who have heard of AI. Every result states who was asked."
   },
   {
@@ -960,7 +960,7 @@
    "group": "interface",
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
-   "zh": "某地某年没有调查或本版未收录时，图谱一律留空：不做估算，也不计算全球平均值。",
+   "zh": "某地某年没有调查，或者这一版没有收录，图上就留空。图谱不做估算，也不算全球平均数。",
    "en": "Where a place was not surveyed in a year, or this edition does not include it, the atlas leaves a blank. It makes no estimates and computes no global average."
   },
   {
@@ -976,7 +976,7 @@
    "group": "interface",
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
-   "zh": "已公开发布的调查中，关于公众怎样看待、是否信任和是否使用 AI 的题目。本版收录 {调查数} 项调查的 {问题数} 个问题，覆盖 {地区数} 个国家和地区，共 {数据条数} 条结果。",
+   "zh": "公开发布的调查里，问公众怎么看 AI、信不信任 AI、用不用 AI 的题目。这一版收录了 {调查数} 项调查的 {问题数} 道题，覆盖 {地区数} 个国家和地区，共 {数据条数} 条结果。",
    "en": "Published survey questions on how people view, trust and use AI. This edition holds {数据条数} results for {问题数} questions from {调查数} surveys, covering {地区数} countries and areas.",
    "placeholders": [
     "{调查数}",
@@ -990,7 +990,7 @@
    "group": "interface",
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
-   "zh": "每条结果包含什么",
+   "zh": "一条结果包括什么",
    "en": "What each result holds"
   },
   {
@@ -998,7 +998,7 @@
    "group": "interface",
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
-   "zh": "一项调查在一个国家或地区、一轮调查中，对一道题给出某种回答的受访者所占的百分比，并注明受访人群、调查时间、出处和使用条款。",
+   "zh": "一个百分比：某项调查在某个国家或地区的某一轮里，某道题选某个答案的人占多少。每条结果都注明了问的是谁、什么时候问的、出处和使用条款。",
    "en": "The share of respondents who gave one answer to one question, in one place and one survey wave, with who was asked, when, the source and its terms."
   },
   {
@@ -1006,7 +1006,7 @@
    "group": "interface",
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
-   "zh": "照录，不改算",
+   "zh": "原样照录",
    "en": "Copied as published"
   },
   {
@@ -1014,7 +1014,7 @@
    "group": "interface",
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
-   "zh": "百分比按原报告照录，保留原有的小数位。唯一的例外是盖洛普的“用过 AI”：原报告把使用频率分为三档，本图谱把三档相加。",
+   "zh": "百分比照原报告录入，小数位数也不变。只有一处例外：盖洛普的“用过 AI”，原报告按使用频率分成三档，这里把三档加在一起。",
    "en": "Percentages are copied as published, at their original precision. The one exception is Gallup’s AI use: the release splits it into three frequency categories, which the atlas adds up."
   },
   {
@@ -1030,7 +1030,7 @@
    "group": "interface",
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
-   "zh": "每项来源收录前都核对过使用条款，据此决定收录哪些数字、怎样署名。只见于二手报告的数字不放进公开版。",
+   "zh": "每项来源在收录前都核对过使用条款，再决定收哪些数字、怎么署名。只在二手报告里出现的数字，不放进公开版。",
    "en": "Before a source is added, its terms are checked to decide which figures to include and how to credit them. Figures found only in secondary reports stay out of the public edition."
   },
   {
@@ -1046,7 +1046,7 @@
    "group": "interface",
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
-   "zh": "每月两次自动检查已收录的调查是否发布了新一轮结果。新数据经人工核对后才发布，每次更新都存档为一个版本。",
+   "zh": "每月自动检查两次，看已收录的调查有没有发布新一轮结果。新数据要经人工核对才会发布，每次更新都会存档成一个版本。",
    "en": "Twice a month, an automated check looks for new waves of the surveys already in the atlas. New figures are checked by hand before they are published, and each update is archived as a release."
   },
   {
@@ -1071,7 +1071,7 @@
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
    "note": "OECD 数据的年份标签",
-   "zh": "年份指调查结束的年份或统计时点，OECD 则为会议发布的年份。若样本覆盖、调查方式或题目措辞有变，解读趋势时应对照原始报告；调查方式的变化在图中以虚线标出。面积较小的国家和地区在地图上以圆点表示。英国页面保留各调查原本的范围：大不列颠（Great Britain）或联合王国（United Kingdom）。",
+   "zh": "年份一般是调查结束的年份或数据的统计时点；OECD 的数字用的是会议发布的年份。如果样本范围、调查方式或题目措辞有变化，看趋势时要对照原报告；调查方式的变化在图上用虚线标出。面积小的国家和地区在地图上画成圆点。英国的页面沿用各调查原本的范围：有的是大不列颠（Great Britain），有的是联合王国（United Kingdom）。",
    "en": "Years refer to the end of fieldwork or to the reference period; for the OECD, to the year of the conference. Before reading a trend, check the original report for changes in sample coverage, survey method or wording. Charts mark a change of survey method with a dashed line. Small countries and areas appear on the map as dots. The UK page keeps each survey’s own geography, Great Britain or the United Kingdom."
   },
   {
@@ -1087,7 +1087,7 @@
    "group": "interface",
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
-   "zh": "2026 年 11 月 18 日，OECD 的 Filiz Unsal 在 PIIE 会议第五场介绍了“全球 AI 经济调查”（Global Economic Survey on AI）的初步结果。七国集团的比较见讲稿第 10 页（PDF 第 11 页）。讲稿标有“Restricted Use”（限制使用）。",
+   "zh": "2026 年 11 月 18 日，OECD 的 Filiz Unsal 在 PIIE 会议第五场报告了“全球 AI 经济调查”（Global Economic Survey on AI）的初步结果，七国集团的对比在讲稿第 10 页（PDF 第 11 页）。讲稿上标有“Restricted Use”（限制使用）字样。",
    "en": "Filiz Unsal presented preliminary results from the Global Economic Survey on AI at PIIE on November 18, 2026, in session 5. The G7 comparison is on slide 10 (PDF p. 11). The deck is marked Restricted Use."
   },
   {
@@ -1119,7 +1119,7 @@
    "group": "interface",
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
-   "zh": "公开版只收录来源审核中选定的数据。CNNIC 另据平台测算，公布 2026 年上半年生成式 AI 用户占比“超过 50%”。这只是一个下限，无法画成确切比例。",
+   "zh": "公开版只收录来源审核时选定的数据。CNNIC 后来根据平台数据测算，称 2026 年上半年生成式 AI 用户占比“超过 50%”。这只是个下限，没法画成确切的比例。",
    "en": "This edition shows only the figures selected in the source review. From platform data, CNNIC separately reported that generative AI users exceeded 50% of the population in the first half of 2026. That is a lower bound, which cannot be plotted as an exact share."
   },
   {
@@ -1143,7 +1143,7 @@
    "group": "interface",
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
-   "zh": "图谱显示“中国台湾”，英文名称 Taiwan, China 沿用世界银行 WDI 的写法。调查详情和 CSV 文件保留各来源的地区原称。",
+   "zh": "图谱写作“中国台湾”，英文 Taiwan, China 沿用世界银行 WDI 的写法。调查详情和 CSV 文件保留各来源原用的地区名称。",
    "en": "The atlas uses the World Bank WDI short name “Taiwan, China” (TWN). Survey details and the CSV retain each source’s geographic label."
   },
   {
@@ -1167,7 +1167,7 @@
    "group": "interface",
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
-   "zh": "数据怎样整理",
+   "zh": "数据是怎样整理的",
    "en": "How the data are compiled"
   },
   {
@@ -1294,7 +1294,7 @@
    "group": "interface",
    "where": "方法与数据页 · 下载与引用",
    "shown_to": "页面",
-   "zh": "单文件离线版，下载后无需联网即可浏览。",
+   "zh": "单文件离线版，下载后不联网也能看。",
    "en": "A single-file offline edition that works without a connection."
   },
   {
@@ -1318,7 +1318,7 @@
    "group": "interface",
    "where": "方法与数据页 · 下载与引用",
    "shown_to": "页面",
-   "zh": "题目代码和英文定义。定义是对原题的转述，原题措辞和选项见出处。",
+   "zh": "题目代码和英文定义。定义是对原题的转述，原题的措辞和选项请看出处。",
    "en": "Question code and English definition. Definitions paraphrase the survey item; the source has the original wording and answer scale."
   },
   {
@@ -1326,7 +1326,7 @@
    "group": "interface",
    "where": "方法与数据页 · 下载与引用",
    "shown_to": "页面",
-   "zh": "图谱使用的地区代码，以及调查原用的地区名称。引用结果时请保留原名称。",
+   "zh": "图谱用的地区代码，和调查原用的地区名称。引用结果时请保留原名称。",
    "en": "The atlas’s area code and the survey’s own geographic label. Keep the original label when citing a result."
   },
   {
@@ -1334,7 +1334,7 @@
    "group": "interface",
    "where": "方法与数据页 · 下载与引用",
    "shown_to": "页面",
-   "zh": "用于比较的年份、年份的确定方式，以及调查时间或统计时点。",
+   "zh": "比较用的年份、这个年份是怎么定的，以及调查时间或统计时点。",
    "en": "Comparison year, how it was assigned, and the fieldwork window or reference date."
   },
   {
@@ -1342,7 +1342,7 @@
    "group": "interface",
    "where": "方法与数据页 · 下载与引用",
    "shown_to": "页面",
-   "zh": "百分比（0–100），以及它的分母人群。",
+   "zh": "百分比（0–100），以及这个比例的分母是哪些人。",
    "en": "The published percentage on a 0–100 scale and the population it is a share of."
   },
   {
@@ -1350,7 +1350,7 @@
    "group": "interface",
    "where": "方法与数据页 · 下载与引用",
    "shown_to": "页面",
-   "zh": "数字的得出方式；本轮之前调查方式是否有变（1 表示有变）；其他说明。",
+   "zh": "数字是怎么得出的；这一轮之前调查方式有没有变（1 表示有变）；其他说明。",
    "en": "How the figure was obtained; whether the method changed before this wave (1 = yes); other details."
   },
   {
@@ -1489,7 +1489,7 @@
    "group": "interface",
    "where": "数据加载失败时",
    "shown_to": "页面",
-   "zh": "请用本地网页服务器打开此目录。README 中附有启动命令，也可以直接用 Excel 打开 observations.csv。",
+   "zh": "请用本地网页服务器打开这个文件夹（README 里有启动命令），或者直接用 Excel 打开 observations.csv。",
    "en": "Open this folder through a local web server, as described in the README, or open observations.csv in Excel."
   },
   {
@@ -1598,7 +1598,7 @@
    "id": "T01",
    "group": "theme",
    "where": "主题名：首页分组、题目上方的小标签",
-   "zh": "总体评价",
+   "zh": "总体看法",
    "en": "Overall views"
   },
   {
@@ -1687,7 +1687,7 @@
    "key": "benefitrisk",
    "where": "问题页大标题下方的一句说明",
    "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
-   "zh": "每位受访者被随机分配一种 AI 应用场景；认为它对自己的好处大于风险（含“略大于”）的比例。",
+   "zh": "每位受访者随机分到一种 AI 应用场景，认为它对自己好处大于风险的比例（含“略大于”）。",
    "en": "Each respondent was assigned one AI application. Share who say its benefits to them outweigh the risks, including those who say slightly."
   },
   {
@@ -1705,7 +1705,7 @@
    "key": "accept",
    "where": "问题页大标题下方的一句说明",
    "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
-   "zh": "每位受访者被随机分配一种 AI 应用场景；表示高度或完全接受、认可它的比例。",
+   "zh": "每位受访者随机分到一种 AI 应用场景，表示高度或完全接受、认可它的比例。",
    "en": "Each respondent was assigned one AI application. Share who highly or completely accept or approve of its use."
   },
   {
@@ -1723,7 +1723,7 @@
    "key": "concern",
    "where": "问题页大标题下方的一句说明",
    "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
-   "zh": "对 AI 在日常生活中日益普及感到担忧多于兴奋的比例。另两个选项是“兴奋多于担忧”和“担忧与兴奋参半”。",
+   "zh": "AI 在日常生活中越来越普遍，对此担忧多于兴奋的比例。另外两个选项是“兴奋多于担忧”和“担忧与兴奋参半”。",
    "en": "Share more concerned than excited about the growing use of AI in daily life. The other answers are “more excited than concerned” and “equally concerned and excited.”"
   },
   {
@@ -1741,7 +1741,7 @@
    "key": "oecdexcite",
    "where": "问题页大标题下方的一句说明",
    "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
-   "zh": "对 AI 的可能性感到兴奋或以兴奋为主的比例，只计表达明确态度的人（不含“不确定”、拒答和缺失）。这是会议发布的初步结果，年份为发布年。",
+   "zh": "想到 AI 能带来的种种可能，感到兴奋或大体兴奋的比例，只算态度明确的人（不含“不确定”、拒答和缺失）。这是会议上发布的初步结果，年份按发布年计。",
    "en": "Share excited or mostly excited by the possibilities of AI, among people who gave a clear answer. A preliminary result presented at a conference; the year is the year of the presentation."
   },
   {
@@ -1759,7 +1759,7 @@
    "key": "trustai",
    "where": "问题页大标题下方的一句说明",
    "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
-   "zh": "在由七个题目组成的信任量表上，表示有些、大多或完全愿意信任 AI 系统的比例。",
+   "zh": "用七道题组成的信任量表衡量，表示有些、大多或完全愿意信任 AI 系统的比例。",
    "en": "Share somewhat, mostly or completely willing to trust AI systems, on a seven-item scale."
   },
   {
@@ -1795,7 +1795,7 @@
    "key": "use",
    "where": "问题页大标题下方的一句说明",
    "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
-   "zh": "全体受访成年人中，曾因工作或个人事务使用 AI 的比例。由原表“每天”“每周”“每月或更少”三档相加，因分项已四舍五入，末位可能略有出入。",
+   "zh": "全体受访成年人中，为工作或私事用过 AI 的比例。由原表“每天”“每周”“每月或更少”三档相加而来；各档已四舍五入，末位可能略有出入。",
    "en": "Share of all adults surveyed who have used AI for work or personal reasons. It adds up three published frequency categories (daily, weekly, monthly or less), so rounding may affect the last digit."
   },
   {
@@ -1813,7 +1813,7 @@
    "key": "genuse",
    "where": "问题页大标题下方的一句说明",
    "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
-   "zh": "18–64 岁居民中，过去三个月使用过生成式 AI 的比例。",
+   "zh": "18–64 岁居民中，近三个月用过生成式 AI 的比例。",
    "en": "Share of residents aged 18–64 who used generative AI in the past three months."
   },
   {
@@ -1831,7 +1831,7 @@
    "key": "twuse",
    "where": "问题页大标题下方的一句说明",
    "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
-   "zh": "18 岁及以上居民中（含不上网者），过去三个月使用过生成式 AI 的比例。",
+   "zh": "18 岁及以上居民（包括不上网的人）中，近三个月用过生成式 AI 的比例。",
    "en": "Share of residents aged 18 and over, including people who do not go online, who used generative AI in the past three months."
   },
   {
@@ -1867,7 +1867,7 @@
    "key": "jobs",
    "where": "问题页大标题下方的一句说明",
    "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
-   "zh": "认为未来 20 年 AI 会使本国工作岗位总数减少的比例。",
+   "zh": "认为未来 20 年里 AI 会让本国工作岗位总数减少的比例。",
    "en": "Share who expect AI to reduce the total number of jobs in their country over the next 20 years."
   },
   {
@@ -1885,7 +1885,7 @@
    "key": "robots",
    "where": "问题页大标题下方的一句说明",
    "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
-   "zh": "对在工作场所使用机器人和 AI 持“非常正面”或“比较正面”看法的比例。题目把机器人和 AI 合并提问。",
+   "zh": "对工作场所使用机器人和 AI 看法“非常正面”或“比较正面”的比例。题目把机器人和 AI 放在一起问。",
    "en": "Share very or fairly positive about the use of robots and AI in the workplace. The question asks about both together."
   },
   {
@@ -1903,7 +1903,7 @@
    "key": "regulate",
    "where": "问题页大标题下方的一句说明",
    "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
-   "zh": "上网者中，支持或非常支持用法律规范生成式 AI 产品或服务的比例。",
+   "zh": "网民中，支持或非常支持立法规范生成式 AI 产品和服务的比例。",
    "en": "Share of internet users who support or strongly support regulating generative AI products and services by law."
   },
   {
@@ -1927,7 +1927,7 @@
    "group": "survey",
    "key": "ipsos",
    "where": "Ipsos · 介绍：方法与数据页的来源卡片",
-   "zh": "每年一轮的跨国在线调查，首轮于 2021 年底进行、2022 年发布，各年覆盖的国家不尽相同。在中国大陆等地，在线样本偏向城市居民和受教育程度或收入较高的人群。印度 2026 年改为纯在线访问。",
+   "zh": "每年一轮的跨国在线调查。首轮 2021 年底开展，2022 年发布，此后每年覆盖的国家不尽相同。在中国大陆等地，在线样本偏向城市居民和学历、收入较高的人。印度 2026 年改为只做在线访问。",
    "en": "The first wave was fielded in late 2021 and published in 2022. Country coverage varies by year. In some countries, including mainland China, online samples lean toward more urban, educated or affluent people. India moved to online-only interviews in 2026."
   },
   {
@@ -1952,7 +1952,7 @@
    "key": "pew",
    "where": "Pew · 介绍：方法与数据页的来源卡片",
    "note": "末尾的英文声明是皮尤研究中心要求附上的原文，中英两栏都必须原样保留",
-   "zh": "各地均为成年人样本。担忧题另有“担忧与兴奋参半”选项；就业题问的是未来 20 年本国工作岗位总数的变化。美国数据来自皮尤“美国趋势调查小组”（American Trends Panel）的单独一轮访问。Pew Research Center has published the original content in English but has not reviewed or approved this translation.",
+   "zh": "各地都是成年人样本。担忧题还有“担忧与兴奋参半”一项；就业题问的是未来 20 年本国工作岗位总数会怎么变。美国的数据来自皮尤“美国趋势调查小组”（American Trends Panel）单独开展的访问。Pew Research Center has published the original content in English but has not reviewed or approved this translation.",
    "en": "The concern question also offers “equally concerned and excited.” The jobs question asks about the total number of jobs in the country over the next 20 years. U.S. figures come from separate waves of Pew’s American Trends Panel. Pew Research Center has published the original content in English but has not reviewed or approved this translation.",
    "keep": [
     "Pew Research Center has published the original content in English but has not reviewed or approved this translation."
@@ -1979,7 +1979,7 @@
    "group": "survey",
    "key": "melbourne",
    "where": "Melbourne × KPMG · 介绍：方法与数据页的来源卡片",
-   "zh": "在线调查，2024 年 11 月至 2025 年 1 月进行。每位受访者随机回答一种场景：一般 AI、生成式 AI、医疗或人力资源，本图谱采用四种场景的合并结果。“信任”和“接受”各有独立的量表和门槛。",
+   "zh": "在线调查，2024 年 11 月至 2025 年 1 月进行。每位受访者随机回答四种场景中的一种：一般 AI、生成式 AI、医疗和人力资源，图谱用的是四种场景合并后的结果。“信任”和“接受”各有一套量表和标准。",
    "en": "Online survey, November 2024 to January 2025. Each respondent was assigned one of four AI contexts at random: AI in general, generative AI, healthcare or human resources. The atlas uses the pooled results. Trust and acceptance each have their own scale and threshold."
   },
   {
@@ -2003,7 +2003,7 @@
    "group": "survey",
    "key": "euro",
    "where": "Eurobarometer · 介绍：方法与数据页的来源卡片",
-   "zh": "2024 年调查、2025 年发布。题目把机器人和 AI 放在一起，询问对在工作场所使用它们的看法；受访者包括在职和不在职的人。",
+   "zh": "2024 年调查，2025 年发布。题目把机器人和 AI 放在一起，问大家怎么看在工作场所使用它们；受访者既有在职的，也有不在职的。",
    "en": "Fielded in 2024 and published in 2025. The question asks about robots and AI together, in the workplace. Respondents include people in and out of work."
   },
   {
@@ -2027,7 +2027,7 @@
    "group": "survey",
    "key": "lapop",
    "where": "IDB · 介绍：方法与数据页的来源卡片",
-   "zh": "数字取自美洲开发银行（IDB）的报告：其中 16 地来自范德堡大学 LAPOP 的美洲晴雨表调查，巴巴多斯来自另一项采用相同问卷模块的调查。统计的是 18–64 岁居民过去三个月使用生成式 AI 的比例。",
+   "zh": "数字取自美洲开发银行（IDB）的报告：16 个国家和地区的数据来自范德堡大学 LAPOP 的美洲晴雨表调查，巴巴多斯的数据来自另一项用了同一套问卷模块的调查。统计的是 18–64 岁居民近三个月用过生成式 AI 的比例。",
    "en": "Compiled by the IDB from 16 AmericasBarometer samples and a separate survey in Barbados that used the same module. The measure is generative AI use in the past three months among residents aged 18–64."
   },
   {
@@ -2051,7 +2051,7 @@
    "group": "survey",
    "key": "twnic",
    "where": "TWNIC · 介绍：方法与数据页的来源卡片",
-   "zh": "2025 年 7–9 月进行的市话与手机电话调查。使用率以 18 岁及以上居民为分母，监管题以成年上网者为分母。",
+   "zh": "电话调查（市话加手机），2025 年 7–9 月进行。使用率的分母是 18 岁及以上居民，监管题的分母是成年网民。",
    "en": "Telephone survey of landlines and mobile phones, July–September 2025. The use question covers residents aged 18 and over; the regulation question covers adult internet users."
   },
   {
@@ -2075,7 +2075,7 @@
    "group": "survey",
    "key": "cnnic",
    "where": "CNNIC · 介绍：方法与数据页的来源卡片",
-   "zh": "采用第 57 次统计报告中 2025 年末生成式 AI 用户占总人口的比例。CNNIC 另有 2026 年上半年的平台测算，只公布了“超过 50%”，见下方“补充说明”。",
+   "zh": "用的是第 57 次统计报告里 2025 年末生成式 AI 用户占总人口的比例。CNNIC 后来还根据平台数据测算了 2026 年上半年的情况，只给出“超过 50%”，见下方“补充说明”。",
    "en": "The 57th report gives generative AI users at the end of 2025 as a share of the total population. A later platform-based estimate for the first half of 2026 gives only a lower bound."
   },
   {
@@ -2099,7 +2099,7 @@
    "group": "survey",
    "key": "gallup",
    "where": "Gallup · 介绍：方法与数据页的来源卡片",
-   "zh": "盖洛普与微软于 2026 年 9 月 22 日发布。使用率覆盖 37 个国家和地区的全体受访成年人；预期和信任两题只问听说过 AI 的人，发布中分别给出 10 个和 4 个国家和地区的数字。",
+   "zh": "盖洛普和微软 2026 年 9 月 22 日发布。使用率针对 37 个国家和地区的全体受访成年人；预期和信任两题只问听说过 AI 的人，发布时分别只给出了 10 个和 4 个国家和地区的数字。",
    "en": "Released September 22, 2026. AI use covers all surveyed adults in 37 countries and areas. The help and trust questions went only to adults who had heard of AI, and the release gives figures for 10 and four of them, respectively."
   },
   {
@@ -2123,7 +2123,7 @@
    "group": "survey",
    "key": "oecd",
    "where": "OECD (preliminary) · 介绍：方法与数据页的来源卡片",
-   "zh": "OECD 与谷歌、益普索合作开展的调查。本图谱只收录 2026 年 11 月会议讲稿中标出数值的七个 G7 经济体；年份为发布年，调查日期尚未公布。",
+   "zh": "OECD 与谷歌、益普索合作开展的调查。图谱只收录 2026 年 11 月会议讲稿里标出数值的七个 G7 经济体；年份按发布年计，调查日期尚未公布。",
    "en": "Seven G7 figures labeled in the authors’ preliminary presentation at a PIIE conference on November 18, 2026, session 5 (slide 10, PDF p. 11). The year is the year of the presentation; field dates were not reported."
   },
   {
@@ -2142,7 +2142,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（Eurobarometer，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "当地居住的 15 岁及以上欧盟公民（样本量 1,000）",
+   "zh": "常住当地的 15 岁及以上欧盟公民（样本量 1,000）",
    "en": "Resident EU citizens aged 15+ (n=1,000).",
    "fixed": [
     "en"
@@ -2153,7 +2153,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（Eurobarometer，2 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "当地居住的 15 岁及以上欧盟公民（样本量 1,002）",
+   "zh": "常住当地的 15 岁及以上欧盟公民（样本量 1,002）",
    "en": "Resident EU citizens aged 15+ (n=1,002).",
    "fixed": [
     "en"
@@ -2164,7 +2164,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（Eurobarometer，2 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "当地居住的 15 岁及以上欧盟公民（样本量 1,003）",
+   "zh": "常住当地的 15 岁及以上欧盟公民（样本量 1,003）",
    "en": "Resident EU citizens aged 15+ (n=1,003).",
    "fixed": [
     "en"
@@ -2175,7 +2175,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（Eurobarometer，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "当地居住的 15 岁及以上欧盟公民（样本量 1,005）",
+   "zh": "常住当地的 15 岁及以上欧盟公民（样本量 1,005）",
    "en": "Resident EU citizens aged 15+ (n=1,005).",
    "fixed": [
     "en"
@@ -2186,7 +2186,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（Eurobarometer，2 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "当地居住的 15 岁及以上欧盟公民（样本量 1,006）",
+   "zh": "常住当地的 15 岁及以上欧盟公民（样本量 1,006）",
    "en": "Resident EU citizens aged 15+ (n=1,006).",
    "fixed": [
     "en"
@@ -2197,7 +2197,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（Eurobarometer，3 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "当地居住的 15 岁及以上欧盟公民（样本量 1,007）",
+   "zh": "常住当地的 15 岁及以上欧盟公民（样本量 1,007）",
    "en": "Resident EU citizens aged 15+ (n=1,007).",
    "fixed": [
     "en"
@@ -2208,7 +2208,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（Eurobarometer，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "当地居住的 15 岁及以上欧盟公民（样本量 1,010）",
+   "zh": "常住当地的 15 岁及以上欧盟公民（样本量 1,010）",
    "en": "Resident EU citizens aged 15+ (n=1,010).",
    "fixed": [
     "en"
@@ -2219,7 +2219,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（Eurobarometer，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "当地居住的 15 岁及以上欧盟公民（样本量 1,011）",
+   "zh": "常住当地的 15 岁及以上欧盟公民（样本量 1,011）",
    "en": "Resident EU citizens aged 15+ (n=1,011).",
    "fixed": [
     "en"
@@ -2230,7 +2230,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（Eurobarometer，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "当地居住的 15 岁及以上欧盟公民（样本量 1,012）",
+   "zh": "常住当地的 15 岁及以上欧盟公民（样本量 1,012）",
    "en": "Resident EU citizens aged 15+ (n=1,012).",
    "fixed": [
     "en"
@@ -2241,7 +2241,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（Eurobarometer，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "当地居住的 15 岁及以上欧盟公民（样本量 1,014）",
+   "zh": "常住当地的 15 岁及以上欧盟公民（样本量 1,014）",
    "en": "Resident EU citizens aged 15+ (n=1,014).",
    "fixed": [
     "en"
@@ -2252,7 +2252,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（Eurobarometer，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "当地居住的 15 岁及以上欧盟公民（样本量 1,018）",
+   "zh": "常住当地的 15 岁及以上欧盟公民（样本量 1,018）",
    "en": "Resident EU citizens aged 15+ (n=1,018).",
    "fixed": [
     "en"
@@ -2263,7 +2263,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（Eurobarometer，3 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "当地居住的 15 岁及以上欧盟公民（样本量 1,019）",
+   "zh": "常住当地的 15 岁及以上欧盟公民（样本量 1,019）",
    "en": "Resident EU citizens aged 15+ (n=1,019).",
    "fixed": [
     "en"
@@ -2274,7 +2274,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（Eurobarometer，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "当地居住的 15 岁及以上欧盟公民（样本量 1,023）",
+   "zh": "常住当地的 15 岁及以上欧盟公民（样本量 1,023）",
    "en": "Resident EU citizens aged 15+ (n=1,023).",
    "fixed": [
     "en"
@@ -2285,7 +2285,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（Eurobarometer，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "当地居住的 15 岁及以上欧盟公民（样本量 1,029）",
+   "zh": "常住当地的 15 岁及以上欧盟公民（样本量 1,029）",
    "en": "Resident EU citizens aged 15+ (n=1,029).",
    "fixed": [
     "en"
@@ -2296,7 +2296,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（Eurobarometer，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "当地居住的 15 岁及以上欧盟公民（样本量 1,037）",
+   "zh": "常住当地的 15 岁及以上欧盟公民（样本量 1,037）",
    "en": "Resident EU citizens aged 15+ (n=1,037).",
    "fixed": [
     "en"
@@ -2307,7 +2307,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（Eurobarometer，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "当地居住的 15 岁及以上欧盟公民（样本量 1,042）",
+   "zh": "常住当地的 15 岁及以上欧盟公民（样本量 1,042）",
    "en": "Resident EU citizens aged 15+ (n=1,042).",
    "fixed": [
     "en"
@@ -2318,7 +2318,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（Eurobarometer，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "当地居住的 15 岁及以上欧盟公民（样本量 1,603）",
+   "zh": "常住当地的 15 岁及以上欧盟公民（样本量 1,603）",
    "en": "Resident EU citizens aged 15+ (n=1,603).",
    "fixed": [
     "en"
@@ -2329,7 +2329,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（Eurobarometer，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "当地居住的 15 岁及以上欧盟公民（样本量 500）",
+   "zh": "常住当地的 15 岁及以上欧盟公民（样本量 500）",
    "en": "Resident EU citizens aged 15+ (n=500).",
    "fixed": [
     "en"
@@ -2340,7 +2340,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（Eurobarometer，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "当地居住的 15 岁及以上欧盟公民（样本量 504）",
+   "zh": "常住当地的 15 岁及以上欧盟公民（样本量 504）",
    "en": "Resident EU citizens aged 15+ (n=504).",
    "fixed": [
     "en"
@@ -2351,7 +2351,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（Eurobarometer，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "当地居住的 15 岁及以上欧盟公民（样本量 507）",
+   "zh": "常住当地的 15 岁及以上欧盟公民（样本量 507）",
    "en": "Resident EU citizens aged 15+ (n=507).",
    "fixed": [
     "en"
@@ -2395,7 +2395,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（Ipsos，3 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "印度城市地区 18 岁及以上受访者，面访与在线访问结合（IndiaBus）",
+   "zh": "印度城市 18 岁及以上受访者，面访加在线访问（IndiaBus）",
    "en": "Respondents aged 18+ in urban India; face-to-face and online (IndiaBus)",
    "fixed": [
     "en"
@@ -2483,7 +2483,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（Melbourne × KPMG，141 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "成年人在线样本；合并随机分配的四种场景：一般 AI、生成式 AI、医疗和人力资源",
+   "zh": "成年人在线样本；四种随机分配的场景（一般 AI、生成式 AI、医疗、人力资源）合并计算",
    "en": "Adult online panel; four randomly assigned AI contexts pooled (general, generative, healthcare, human resources).",
    "fixed": [
     "en"
@@ -2494,7 +2494,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（OECD (preliminary)，7 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "表达了明确态度的受访者，不论是否就业、是否使用 AI",
+   "zh": "态度明确的受访者，不论是否就业、是否用 AI",
    "en": "Respondents with a substantive sentiment answer, regardless of employment or AI use",
    "fixed": [
     "en"
@@ -2505,7 +2505,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（Pew，96 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "受访地区的成年人，包括此前没听说过 AI 的人",
+   "zh": "当地成年人，包括以前没听说过 AI 的人",
    "en": "Adults in the surveyed geography, including those who had heard nothing about AI",
    "fixed": [
     "en"
@@ -2516,7 +2516,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（Pew，3 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "美国成年人，来自具有全国代表性的美国趋势调查小组（American Trends Panel）",
+   "zh": "美国成年人，样本来自有全国代表性的美国趋势调查小组（American Trends Panel）",
    "en": "U.S. adults, nationally representative American Trends Panel",
    "fixed": [
     "en"
@@ -2527,7 +2527,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（TWNIC，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "18 岁及以上上网者，不含拒答者（样本量 1,891）",
+   "zh": "18 岁及以上网民，不含拒答（样本量 1,891）",
    "en": "Internet users aged 18+, excluding refusals, n=1,891.",
    "fixed": [
     "en"
@@ -2538,7 +2538,7 @@
    "group": "detail",
    "where": "调查细节 · 受访人群（TWNIC，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "18 岁及以上居民，市话与手机电话访问（样本量 2,142）",
+   "zh": "18 岁及以上居民，市话加手机电话访问（样本量 2,142）",
    "en": "Residents aged 18+; dual-frame telephone survey, N=2,142.",
    "fixed": [
     "en"
@@ -2791,7 +2791,7 @@
    "group": "detail",
    "where": "调查细节 · 调查时间（IDB，16 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "2025 年 10 月至 2026 年 5 月（各国调查时段）",
+   "zh": "2025 年 10 月至 2026 年 5 月（各国调查均在此期间）",
    "en": "Oct 2025–May 2026 (cross-country fieldwork window)",
    "fixed": [
     "en"
@@ -2934,7 +2934,7 @@
    "group": "detail",
    "where": "调查细节 · 说明（CNNIC，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "第 57 次统计报告图 37，为年末的人口估计。2026 年上半年的报告只给出基于平台测算的下限。",
+   "zh": "第 57 次统计报告图 37，是年末的人口估计。2026 年上半年的报告只给出了根据平台数据测算的下限。",
    "en": "57th Statistical Report, figure 37. End-of-year population estimate. The 2026 H1 report gives only a threshold based on platform estimates.",
    "fixed": [
     "en"
@@ -2945,7 +2945,7 @@
    "group": "detail",
    "where": "调查细节 · 说明（Eurobarometer，27 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "特别欧洲晴雨表第 554 期，第 31 页，QB5 题。机器人与 AI 合并提问，汇总“非常正面”和“比较正面”的回答，受访者包括不在职的人。",
+   "zh": "特别欧洲晴雨表第 554 期第 31 页，QB5 题。机器人和 AI 放在一起问；数字是“非常正面”和“比较正面”之和；受访者也包括不在职的人。",
    "en": "Special Eurobarometer 554, QB5, p. 31. Very or fairly positive about workplace use of robots and AI, asked jointly. Includes respondents outside employment.",
    "fixed": [
     "en"
@@ -2967,7 +2967,7 @@
    "group": "detail",
    "where": "调查细节 · 说明（Gallup，37 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "由原表“每天”“每周”“每月或更少”三档使用比例相加，各分项已四舍五入到一位小数。",
+   "zh": "原表“每天”“每周”“每月或更少”三档使用比例之和；各档已四舍五入到一位小数。",
    "en": "Sum of the published daily, weekly and monthly-or-less use shares. Each component is rounded to one decimal place.",
    "fixed": [
     "en"
@@ -2978,7 +2978,7 @@
    "group": "detail",
    "where": "调查细节 · 说明（Gallup，4 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "完全或非常信任 AI 能提供准确信息。采用发布正文中明确列出的各国数值。",
+   "zh": "完全或非常信任 AI 能提供准确信息。数字取自发布正文里明确写出的各国总体数值。",
    "en": "Trust AI completely or a lot to provide accurate information. Overall country figures explicitly reported in the release text.",
    "fixed": [
     "en"
@@ -2989,7 +2989,7 @@
    "group": "detail",
    "where": "调查细节 · 说明（IDB，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "巴巴多斯数字素养调查采用了同一套 IDB 问卷模块。数值见 IDB 报告图 3.9（近三个月使用生成式 AI 的比例）。",
+   "zh": "巴巴多斯数字素养调查，用的是同一套 IDB 问卷模块。数字见 IDB 报告图 3.9（近三个月用过生成式 AI 的比例）。",
    "en": "Barbados Digital Literacy Survey, using the same IDB survey module. IDB Figure 3.9 reports past-three-month generative AI use.",
    "fixed": [
     "en"
@@ -3000,7 +3000,7 @@
    "group": "detail",
    "where": "调查细节 · 说明（IDB，16 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "来自 LAPOP 美洲晴雨表调查。数值见 IDB 报告图 3.9（近三个月使用生成式 AI 的比例）。",
+   "zh": "LAPOP 美洲晴雨表调查。数字见 IDB 报告图 3.9（近三个月用过生成式 AI 的比例）。",
    "en": "LAPOP AmericasBarometer. IDB Figure 3.9 reports past-three-month generative AI use.",
    "fixed": [
     "en"
@@ -3011,7 +3011,7 @@
    "group": "detail",
    "where": "调查细节 · 说明（Ipsos，27 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "2022 年 1 月发布，调查于 2021 年 11–12 月进行。",
+   "zh": "2021 年 11–12 月调查，2022 年 1 月发布。",
    "en": "Published January 2022; fieldwork took place in November–December 2021.",
    "fixed": [
     "en"
@@ -3022,7 +3022,7 @@
    "group": "detail",
    "where": "调查细节 · 说明（Ipsos，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "2022 年 1 月发布，调查于 2021 年 11–12 月进行。在线调查；印度在 2023–2025 年改用城市地区的 IndiaBus 混合方式访问，2026 年恢复在线访问。",
+   "zh": "2021 年 11–12 月调查，2022 年 1 月发布。在线调查；印度 2023–2025 年改用 IndiaBus 在城市地区混合访问，2026 年又恢复在线访问。",
    "en": "Published January 2022; fieldwork took place in November–December 2021. Online survey; India switched to mixed-mode urban IndiaBus for 2023–2025, then back to online in 2026.",
    "fixed": [
     "en"
@@ -3055,7 +3055,7 @@
    "group": "detail",
    "where": "调查细节 · 说明（Melbourne × KPMG，43 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "报告第 32 页图 13。“高度接受”指对所分配的 AI 应用高度或完全接受、认可，不含中等程度的接受。",
+   "zh": "报告第 32 页图 13。“高度接受”指对分到的 AI 应用场景高度或完全接受、认可，中等程度的接受不算在内。",
    "en": "Figure 13, p. 32. High acceptance includes highly or completely accepting/approving use of the assigned AI application. Moderate acceptance is excluded.",
    "fixed": [
     "en"
@@ -3066,7 +3066,7 @@
    "group": "detail",
    "where": "调查细节 · 说明（Melbourne × KPMG，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "报告第 32 页图 13。“高度接受”指对所分配的 AI 应用高度或完全接受、认可，不含中等程度的接受。样本不含约旦河西岸的定居点。",
+   "zh": "报告第 32 页图 13。“高度接受”指对分到的 AI 应用场景高度或完全接受、认可，中等程度的接受不算在内。样本不含约旦河西岸的定居点。",
    "en": "Figure 13, p. 32. High acceptance includes highly or completely accepting/approving use of the assigned AI application. Moderate acceptance is excluded. The sample excluded West Bank settlements.",
    "fixed": [
     "en"
@@ -3077,7 +3077,7 @@
    "group": "detail",
    "where": "调查细节 · 说明（Melbourne × KPMG，3 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "报告第 32 页图 13。“高度接受”指对所分配的 AI 应用高度或完全接受、认可，不含中等程度的接受。样本中城市居民的比例高于全国人口。",
+   "zh": "报告第 32 页图 13。“高度接受”指对分到的 AI 应用场景高度或完全接受、认可，中等程度的接受不算在内。样本里城市居民的比例高于全国。",
    "en": "Figure 13, p. 32. High acceptance includes highly or completely accepting/approving use of the assigned AI application. Moderate acceptance is excluded. The sample was more urban than the national population.",
    "fixed": [
     "en"
@@ -3088,7 +3088,7 @@
    "group": "detail",
    "where": "调查细节 · 说明（Melbourne × KPMG，43 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "报告第 32 页图 13。七题信任意愿量表，汇总“有些”“大多”和“完全”愿意信任的回答。",
+   "zh": "报告第 32 页图 13。七道题的信任意愿量表，数字是“有些”“大多”“完全”愿意信任三项之和。",
    "en": "Figure 13, p. 32. Seven-item willingness-to-trust scale. Includes somewhat, mostly or completely willing.",
    "fixed": [
     "en"
@@ -3099,7 +3099,7 @@
    "group": "detail",
    "where": "调查细节 · 说明（Melbourne × KPMG，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "报告第 32 页图 13。七题信任意愿量表，汇总“有些”“大多”和“完全”愿意信任的回答。样本不含约旦河西岸的定居点。",
+   "zh": "报告第 32 页图 13。七道题的信任意愿量表，数字是“有些”“大多”“完全”愿意信任三项之和。样本不含约旦河西岸的定居点。",
    "en": "Figure 13, p. 32. Seven-item willingness-to-trust scale. Includes somewhat, mostly or completely willing. The sample excluded West Bank settlements.",
    "fixed": [
     "en"
@@ -3110,7 +3110,7 @@
    "group": "detail",
    "where": "调查细节 · 说明（Melbourne × KPMG，3 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "报告第 32 页图 13。七题信任意愿量表，汇总“有些”“大多”和“完全”愿意信任的回答。样本中城市居民的比例高于全国人口。",
+   "zh": "报告第 32 页图 13。七道题的信任意愿量表，数字是“有些”“大多”“完全”愿意信任三项之和。样本里城市居民的比例高于全国。",
    "en": "Figure 13, p. 32. Seven-item willingness-to-trust scale. Includes somewhat, mostly or completely willing. The sample was more urban than the national population.",
    "fixed": [
     "en"
@@ -3121,7 +3121,7 @@
    "group": "detail",
    "where": "调查细节 · 说明（Melbourne × KPMG，47 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "报告第 45 页图 23。汇总认为所分配的 AI 应用对自己的好处略大于、明显大于或远大于风险的回答。",
+   "zh": "报告第 45 页图 23。认为分到的 AI 应用场景对自己好处略大于、明显大于或远大于风险，三项合计。",
    "en": "Figure 23, p. 45. Includes respondents who say the personal benefits of the assigned AI application outweigh its risks slightly, plainly or strongly.",
    "fixed": [
     "en"
@@ -3132,7 +3132,7 @@
    "group": "detail",
    "where": "调查细节 · 说明（OECD (preliminary)，7 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "对 AI 的可能性感到兴奋或以兴奋为主的比例，不含“不确定”、拒答和缺失回答。调查覆盖 62 国，图中单独标出了 G7 七国的数字。数据为 2026 年 11 月 18 日 PIIE 会议第五场发布的初步结果，见讲稿第 10 页（PDF 第 11 页）。",
+   "zh": "想到 AI 能带来的种种可能，感到兴奋或大体兴奋的比例，不含“不确定”、拒答和缺失回答。调查覆盖 62 个国家，图中单独标出了 G7 七国的数字。这是 2026 年 11 月 18 日 PIIE 会议第五场发布的初步结果，见讲稿第 10 页（PDF 第 11 页）。",
    "en": "Share reporting excitement or mostly excitement about AI's possibilities. Excludes unsure, refusals and missing responses. The 62-country presentation labels seven individual G7 estimates. Preliminary results presented at PIIE on November 18, 2026, session 5, slide 10 (PDF p. 11).",
    "fixed": [
     "en"
@@ -3154,7 +3154,7 @@
    "group": "detail",
    "where": "调查细节 · 说明（TWNIC，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "统计过去三个月的使用情况，分母包含不上网者。",
+   "zh": "统计近三个月的使用情况，分母包括不上网的人。",
    "en": "Past three months. Includes non-internet users in the denominator.",
    "fixed": [
     "en"
@@ -3165,7 +3165,7 @@
    "group": "detail",
    "where": "调查细节 · 说明（TWNIC，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "支持或非常支持以法律规范生成式 AI 产品或服务。",
+   "zh": "支持或非常支持立法规范生成式 AI 产品和服务。",
    "en": "Support or strongly support legal regulation of generative AI products and services.",
    "fixed": [
     "en"

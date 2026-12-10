@@ -173,7 +173,7 @@ function coverageMap() {
   return worldMap({
     values: coverage, fill: n => 'n' + Math.min(n, 6),
     tip: g => `${placeName(g)} · ${nSurveys(coverage.get(g))}`,
-    label: tr('世界地图：每个国家和地区收录的调查数量', 'World map of how many surveys cover each country or area')
+    label: tr('世界地图：各国家和地区收录的调查数', 'World map of how many surveys cover each country or area')
   });
 }
 // Every place in one survey year as a dot on a 0–100 line. marks: place → colour class.
@@ -230,7 +230,7 @@ function sourceDetail(r) {
 function featureCard(k) {
   const q = question(k), year = latestYear(k), list = wave(k, year), top = list[0], bottom = list.at(-1);
   const sentence = list.length > 1
-    ? tr(`在 ${list.length} 个国家和地区中，比例从${placeName(bottom.geo)}的 ${pct(bottom.value)} 到${placeName(top.geo)}的 ${pct(top.value)}。`,
+    ? tr(`${list.length} 个国家和地区中，${placeName(top.geo)}最高（${pct(top.value)}），${placeName(bottom.geo)}最低（${pct(bottom.value)}）。`,
       `Across ${list.length} countries and areas, from ${pct(bottom.value)} in ${placeName(bottom.geo)} to ${pct(top.value)} in ${placeName(top.geo)}.`)
     : '';
   return `<article class="card feature">
@@ -243,11 +243,11 @@ ${strip(list, {ends: true, label: sentence})}
 }
 function readingCard() {
   const rules = [
-    tr('每个数字都是比例：在某项调查中，给出某种回答的受访者占多少。', 'Every number is a share: the percentage of people in one survey who gave a particular answer.'),
-    tr('只在同一道题、同一年内比较各地。不同调查的问法和样本各异，数字不能直接对比。', 'Compare places only within one question and one year. Surveys differ in wording and samples, so their numbers cannot be compared directly.'),
-    tr('空白表示没有调查数据。本图谱不做估算，也不计算全球平均值。', 'A blank means no survey result. The atlas makes no estimates and computes no global average.')
+    tr('每个数字都是百分比：在一项调查里，给出某个回答的人占多少。', 'Every number is a share: the percentage of people in one survey who gave a particular answer.'),
+    tr('只比较同一道题、同一年的结果。不同调查问法不同、样本不同，数字不能直接拿来比。', 'Compare places only within one question and one year. Surveys differ in wording and samples, so their numbers cannot be compared directly.'),
+    tr('空白就是没有数据。图谱不做估算，也不算全球平均数。', 'A blank means no survey result. The atlas makes no estimates and computes no global average.')
   ];
-  return `<article class="card reading"><p class="eyebrow">${tr('阅读提示', 'Before you read')}</p><h3>${tr('看数字前的三点须知', 'Three things to know')}</h3><ol>${rules.map(rule => `<li>${rule}</li>`).join('')}</ol><p class="card-foot"><a class="more" href="${link.about}">${tr('方法与数据', 'Methods and data')} →</a></p></article>`;
+  return `<article class="card reading"><p class="eyebrow">${tr('阅读提示', 'Before you read')}</p><h3>${tr('看数字前先了解三点', 'Three things to know')}</h3><ol>${rules.map(rule => `<li>${rule}</li>`).join('')}</ol><p class="card-foot"><a class="more" href="${link.about}">${tr('方法与数据', 'Methods and data')} →</a></p></article>`;
 }
 function questionList(keys) {
   return `<ul class="q-list">${keys.map(k => {
@@ -261,19 +261,19 @@ function viewHome() {
 <div class="hero-copy">
 <p class="kicker">${tr('公众如何看待人工智能 · 国际调查汇编', 'Public opinion on artificial intelligence, from international surveys')}</p>
 <h1 tabindex="-1">${tr('世界如何看待人工智能？', 'How does the world feel about AI?')}</h1>
-<p class="lede">${tr(`汇集 ${sourceKeys.length} 项国际调查在 ${placeCodes.length} 个国家和地区的结果，看各地民众如何评价 AI、是否信任它、担心什么，又用得多不多。`,
+<p class="lede">${tr(`汇集 ${sourceKeys.length} 项国际调查，覆盖 ${placeCodes.length} 个国家和地区：各地民众怎么评价 AI，信不信得过它，担心什么，用得多不多。`,
   `Results from ${sourceKeys.length} international surveys in ${placeCodes.length} countries and areas: how people judge AI, whether they trust it, what worries them and how much they use it.`)}</p>
 ${searchBox('place')}
 <dl class="stats">${stats.map(([n, text]) => `<div><dt>${text}</dt><dd>${n}</dd></div>`).join('')}</dl>
 </div>
-<figure class="hero-map">${coverageMap()}<figcaption>${coverageLegend()}<span>${tr('颜色越深，收录的调查越多。点击任一国家或地区，可查看它的全部结果。', 'Darker means more surveys. Select a place to see all its results.')}</span></figcaption></figure>
+<figure class="hero-map">${coverageMap()}<figcaption>${coverageLegend()}<span>${tr('颜色越深，收录的调查越多。点一个国家或地区，就能看到那里的全部结果。', 'Darker means more surveys. Select a place to see all its results.')}</span></figcaption></figure>
 </div></section>
 <section class="frame block">
-<header class="block-head"><h2>${tr('重点问题一览', 'Key questions at a glance')}</h2><p>${tr('每个圆点代表一个国家或地区；同一张卡片里的结果来自同一项调查、同一年。', 'Each dot is a country or area. All the dots on a card come from the same survey and year.')}</p></header>
+<header class="block-head"><h2>${tr('重点问题一览', 'Key questions at a glance')}</h2><p>${tr('一个圆点代表一个国家或地区。同一张卡片上的点，都出自同一项调查的同一年。', 'Each dot is a country or area. All the dots on a card come from the same survey and year.')}</p></header>
 <div class="feature-grid">${featured.map(featureCard).join('')}${readingCard()}</div>
 </section>
 <section class="frame block">
-<header class="block-head"><h2>${tr(`全部 ${indicatorKeys.length} 个问题`, `All ${indicatorKeys.length} questions`)}</h2><p>${tr('按主题浏览。点开任一问题，即可在地图上查看各地结果。', 'Browse by theme. Each question opens on a map of every result.')}</p></header>
+<header class="block-head"><h2>${tr(`全部 ${indicatorKeys.length} 个问题`, `All ${indicatorKeys.length} questions`)}</h2><p>${tr('按主题分类。点开一个问题，就能在地图上看到各地的结果。', 'Browse by theme. Each question opens on a map of every result.')}</p></header>
 <div class="theme-grid">${themes().map(t => `<section class="theme-card"><h3>${esc(t.name)}</h3>${questionList(t.keys)}</section>`).join('')}</div>
 </section>`;
 }
@@ -286,7 +286,7 @@ function rankRows(k, year, prevYear) {
     let change = '';
     if (before) {
       const d = before.has(r.geo) && !r.breakBefore ? r.value - before.get(r.geo) : null;
-      const title = r.breakBefore ? tr('调查方式有变化，不与上一轮比较', 'Survey method changed; not compared with the previous wave')
+      const title = r.breakBefore ? tr('本轮调查方式有变，不和上一轮比较', 'Survey method changed; not compared with the previous wave')
         : d === null ? tr(`${prevYear} 年未调查`, `Not surveyed in ${prevYear}`)
         : deltaText(d, prevYear);
       change = `<span class="delta" title="${esc(title)}">${d === null ? (r.breakBefore ? '※' : '–') : signed(d)}</span>`;
@@ -339,9 +339,9 @@ ${years.length > 1 ? `<nav class="years" aria-label="${tr('调查年份', 'Surve
 <aside class="panel facts"><dl>${facts.join('')}</dl></aside>
 </div>
 <section class="frame panel ranking">
-<header class="panel-head"><h2>${tr(`各地结果（${year} 年）`, `All results, ${year}`)}</h2><p>${tr('按比例从高到低排列，点击可查看该地的全部结果。', 'Highest share first. Select a place to see all its results.')}${prevYear ? ' ' + tr(`最右列为与 ${prevYear} 年相比的变化（百分点）。`, `The last column is the change since ${prevYear}, in percentage points.`) : ''}</p></header>
+<header class="panel-head"><h2>${tr(`各地结果（${year} 年）`, `All results, ${year}`)}</h2><p>${tr('按比例从高到低排列。点击地名，可以查看当地的全部结果。', 'Highest share first. Select a place to see all its results.')}${prevYear ? ' ' + tr(`最右一列是与 ${prevYear} 年相比的变化，单位为百分点。`, `The last column is the change since ${prevYear}, in percentage points.`) : ''}</p></header>
 <ol class="rank-list">${rankRows(k, year, prevYear)}</ol>
-${list.some(r => r.breakBefore) ? `<p class="warn">${tr('※ 标记的地区本轮调查方式有变化，不与上一轮比较。', '※ The survey method changed in this wave for places marked ※, so they are not compared with the previous wave.')}</p>` : ''}
+${list.some(r => r.breakBefore) ? `<p class="warn">${tr('标 ※ 的地区，本轮调查方式有变，不和上一轮比较。', '※ The survey method changed in this wave for places marked ※, so they are not compared with the previous wave.')}</p>` : ''}
 </section>
 <section class="frame panel notes-panel">
 <h2>${tr('题目说明', 'About this question')}</h2>
@@ -359,7 +359,7 @@ function viewPlaces() {
   return `<div class="frame page-head">
 <p class="eyebrow">${tr('按地区浏览', 'Browse by place')}</p>
 <h1 tabindex="-1">${tr('国家和地区', 'Countries and areas')}</h1>
-<p class="lede">${tr(`本图谱收录 ${placeCodes.length} 个国家和地区。颜色越深，收录的调查越多。可在地图上点选，也可直接搜索。`, `The atlas covers ${placeCodes.length} countries and areas. Darker means more surveys. Select one on the map or search for it.`)}</p>
+<p class="lede">${tr(`共收录 ${placeCodes.length} 个国家和地区，颜色越深，收录的调查越多。可以在地图上点选，也可以直接搜索。`, `The atlas covers ${placeCodes.length} countries and areas. Darker means more surveys. Select one on the map or search for it.`)}</p>
 ${searchBox('place')}
 </div>
 <div class="frame"><figure class="panel map-panel">${coverageMap()}<figcaption>${coverageLegend()}</figcaption></figure></div>
@@ -372,7 +372,7 @@ function metricCard(g, k) {
   const rank = rankIn(list, last);
   const standing = list.length > 1
     ? tr(`在 ${list.length} 个国家和地区中排第 ${rank}`, `${ordinal(rank)} highest of ${list.length}`)
-    : tr('此题仅在本地调查', 'Asked only in this place');
+    : tr('这道题只在当地调查过', 'Asked only in this place');
   const label = tr(`${placeName(g)}：${pct(last.value)}，${standing}`, `${placeName(g)}: ${pct(last.value)}, ${standing}`);
   return `<article class="card metric">
 <p class="eyebrow">${esc(q.theme)} · ${sourceTag(sourceOf(k))} · ${esc(yearLabel(last))}</p>
@@ -380,7 +380,7 @@ function metricCard(g, k) {
 <div class="metric-row"><span class="value">${pct(last.value)}</span><span class="standing">${standing}</span></div>
 ${list.length > 1 ? strip(list, {marks: new Map([[g, 'me']]), label}) : `<div class="meter" aria-hidden="true"><i style="width:${last.value}%"></i></div>`}
 ${series.length > 1 ? `<div class="mini-trend"><h4>${tr('历年结果', 'Over the years')}</h4>${trendChart(k, new Map([[g, 'me']]), {labels: true, label: series.map(r => `${r.year}: ${pct(r.value)}`).join(', ')})}</div>` : ''}
-${last.breakBefore ? `<p class="warn">${tr('本轮调查方式有变化，与此前结果比较时需谨慎。', 'The survey method changed in this wave, so compare it with earlier results with care.')}</p>` : ''}
+${last.breakBefore ? `<p class="warn">${tr('本轮调查方式有变，和以前的结果比较时要谨慎。', 'The survey method changed in this wave, so compare it with earlier results with care.')}</p>` : ''}
 <details class="more-info"><summary>${tr('样本与出处', 'Sample and source')}</summary>${[...series].reverse().map(sourceDetail).join('')}</details>
 </article>`;
 }
@@ -399,7 +399,7 @@ ${otherName(g) ? `<p class="alt" lang="${isEnglish() ? 'zh-CN' : 'en'}">${esc(ot
 <figure class="locator">${worldMap({highlight: g, label: tr(`${placeName(g)}在世界地图上的位置`, `${placeName(g)} on the world map`)})}</figure>
 </div>
 <div class="frame">
-<p class="hint">${tr('每张卡片中，橙点是本地，灰点是同一调查、同一年的其他国家和地区。', 'On each card the orange dot is this place and the grey dots are the other countries and areas in the same survey and year.')}</p>
+<p class="hint">${tr('卡片上的橙点是本地，灰点是同一调查同一年的其他国家和地区。', 'On each card the orange dot is this place and the grey dots are the other countries and areas in the same survey and year.')}</p>
 <h2 class="sr-only">${tr('各项结果', 'Results')}</h2>
 <div class="metric-grid">${themes(keys).flatMap(t => t.keys).map(k => metricCard(g, k)).join('')}</div>
 </div>`;
@@ -428,13 +428,13 @@ function viewCompare({geos}) {
   const keys = indicatorKeys.filter(k => geos.some(g => byPlace.get(g).some(r => r.indicator === k)));
   const trendKeys = keys.filter(k => yearsOf(k).length > 1 && geos.some(g => seriesOf(g, k).length > 1));
   const body = !geos.length
-    ? `<div class="panel empty"><p>${tr('尚未选择地区。请在上方搜索并添加，最多 4 个。', 'No places chosen yet. Search above to add up to four.')}</p></div>`
+    ? `<div class="panel empty"><p>${tr('还没有选地区。在上方搜索添加，最多 4 个。', 'No places chosen yet. Search above to add up to four.')}</p></div>`
     : themes(keys).map(t => `<section class="theme-section"><h2>${esc(t.name)}</h2><div class="panel cmp-panel">${t.keys.map(k => compareRow(k, geos, marks)).join('')}</div></section>`).join('')
-      + (trendKeys.length ? `<section class="theme-section"><h2>${tr('历年变化', 'Over the years')}</h2><div class="trend-grid">${trendKeys.map(k => `<article class="card"><p class="eyebrow">${sourceTag(sourceOf(k))} · ${yearSpan(yearsOf(k))}</p><h3><a href="${link.topic(k)}">${esc(question(k).text)}</a></h3>${trendChart(k, marks, {label: question(k).text})}<ul class="cmp-vals">${geos.filter(g => seriesOf(g, k).length).map(g => { const last = seriesOf(g, k).at(-1); return `<li><i class="${marks.get(g)}" aria-hidden="true"></i>${esc(placeName(g))}<b>${pct(last.value)}</b><span>${last.year}</span></li>`; }).join('')}</ul></article>`).join('')}</div><p class="hint">${tr('灰线是同一调查中的其他国家和地区；虚线表示调查方式有变化。', 'Grey lines are the other countries and areas in the same survey. A dashed line marks a change of survey method.')}</p></section>` : '');
+      + (trendKeys.length ? `<section class="theme-section"><h2>${tr('历年变化', 'Over the years')}</h2><div class="trend-grid">${trendKeys.map(k => `<article class="card"><p class="eyebrow">${sourceTag(sourceOf(k))} · ${yearSpan(yearsOf(k))}</p><h3><a href="${link.topic(k)}">${esc(question(k).text)}</a></h3>${trendChart(k, marks, {label: question(k).text})}<ul class="cmp-vals">${geos.filter(g => seriesOf(g, k).length).map(g => { const last = seriesOf(g, k).at(-1); return `<li><i class="${marks.get(g)}" aria-hidden="true"></i>${esc(placeName(g))}<b>${pct(last.value)}</b><span>${last.year}</span></li>`; }).join('')}</ul></article>`).join('')}</div><p class="hint">${tr('灰线是同一调查里的其他国家和地区，虚线表示调查方式有变。', 'Grey lines are the other countries and areas in the same survey. A dashed line marks a change of survey method.')}</p></section>` : '');
   return `<div class="frame page-head">
 <p class="eyebrow">${tr('并排查看', 'Side by side')}</p>
 <h1 tabindex="-1">${tr('比较国家和地区', 'Compare countries and areas')}</h1>
-<p class="lede">${tr('最多可选 4 个。每行是一道题：彩色圆点是所选地区，灰点是同一调查、同一年的其他国家和地区。', 'Choose up to four. Each row is one question: coloured dots are your places, grey dots the other countries and areas in the same survey and year.')}</p>
+<p class="lede">${tr('最多选 4 个。每行一道题，彩色圆点是你选的地区，灰点是同一调查同一年的其他国家和地区。', 'Choose up to four. Each row is one question: coloured dots are your places, grey dots the other countries and areas in the same survey and year.')}</p>
 <ul class="chips">${chips}${geos.length < MAX_COMPARE ? `<li class="chip-add">${searchBox('compare', geos)}</li>` : ''}</ul>
 </div>
 <div class="frame">${body}</div>`;
@@ -464,11 +464,11 @@ const aboutLabel = part => ({
 const fileLink = name => `<a href="${esc(fileHref(name))}" download="${name}">${tr('下载原文件', 'Download the file')}</a>`;
 function viewAbout(route) {
   const ledes = {
-    methods: tr('本图谱照录各项调查已公开发布的百分比，不重新加权、不做估算，也不把不同调查合成指数。', 'The atlas transcribes the percentages each survey has published. It does not reweight or estimate them, or combine surveys into an index.'),
-    sources: tr('本图谱对选定数据重新制表、绘图，并翻译了指标名称。改编自墨尔本大学与毕马威（KPMG）研究的部分按 CC BY-NC-SA 4.0 许可提供；欧盟和美洲开发银行的数据按 CC BY 4.0 许可提供；其他来源适用各自条款。底图采用 Natural Earth 1:110m 公有领域数据。', 'The atlas reformats selected figures, redraws charts and translates indicator labels. Adapted Melbourne/KPMG material is shared under CC BY-NC-SA 4.0; EU and IDB material under CC BY 4.0; other sources keep their own terms. The basemap is Natural Earth 1:110m public-domain data.'),
+    methods: tr('这里的百分比都照录各项调查公开发布的结果：不重新加权，不做估算，也不把不同调查合成指数。', 'The atlas transcribes the percentages each survey has published. It does not reweight or estimate them, or combine surveys into an index.'),
+    sources: tr('图谱选取了部分数据，重新制表、绘图，并翻译了指标名称。其中改编自墨尔本大学和毕马威（KPMG）研究的内容按 CC BY-NC-SA 4.0 许可发布，欧盟和美洲开发银行的数据按 CC BY 4.0 许可发布，其他来源各按其条款使用。底图用的是 Natural Earth 1:110m 公有领域数据。', 'The atlas reformats selected figures, redraws charts and translates indicator labels. Adapted Melbourne/KPMG material is shared under CC BY-NC-SA 4.0; EU and IDB material under CC BY 4.0; other sources keep their own terms. The basemap is Natural Earth 1:110m public-domain data.'),
     data: tr('公开数据可以下载、转发和引用。转发时请保留每条数据的出处和署名，并附上来源审核记录。', 'The public data can be downloaded, shared and cited. Keep each result’s source and credit, and the source review, with any copy.'),
-    readme: tr('项目说明：各项调查一览、CSV 字段说明、可比性说明和数据更新方法。此文档只有英文版。', 'The project’s README: survey coverage, a guide to the CSV columns, comparability notes and how the data are updated.'),
-    review: tr('收录每项来源之前对其使用条款的审核记录，以及转发公开数据时应附的署名。此文档只有英文版。', 'The review of each source’s terms before it was included, and the credits that go with the public data.')
+    readme: tr('项目说明，内容包括各项调查一览、CSV 字段、可比性和数据更新方法。本文只有英文版。', 'The project’s README: survey coverage, a guide to the CSV columns, comparability notes and how the data are updated.'),
+    review: tr('收录各项来源前，逐一审核了使用条款。这里是审核记录，以及转发公开数据时应附的署名。本文只有英文版。', 'The review of each source’s terms before it was included, and the credits that go with the public data.')
   };
   const parts = {methods: aboutMethods, sources: aboutSources, data: aboutData, readme: aboutDoc, review: aboutDoc};
   return `<div class="frame page-head">
@@ -481,32 +481,32 @@ ${parts[route.part](route)}`;
 }
 function aboutMethods() {
   const rules = [
-    [tr('每个数字都是一个比例', 'Every number is a share'), tr('即某项调查中给出某种回答的受访者所占的百分比，例如同意“AI 利大于弊”的人占多少。每道题的确切定义写在题目下方。', 'It is the percentage of respondents in one survey who gave a particular answer, such as agreeing that AI offers more benefits than drawbacks. Each question’s exact definition appears beneath it.')],
-    [tr('只在同一道题、同一年内比较', 'Compare within one question and year'), tr('不同调查的问法、选项和样本各不相同，数字不能直接对比。因此，地图、排名和比较页只把同一调查、同一年的结果放在一起。', 'Surveys differ in wording, answer options and samples, so their numbers are not directly comparable. Maps, rankings and comparisons only set results from the same survey and year side by side.')],
-    [tr('留意受访的是谁', 'Check who was asked'), tr('部分调查采用在线样本，在一些国家偏向城市居民和受教育程度或收入较高的人群；有些题只问听说过 AI 的人。每个结果都注明了受访人群。', 'Some surveys use online samples, which in some countries lean toward urban, better-educated or better-off people, and some questions go only to people who have heard of AI. Every result states who was asked.')],
-    [tr('空白就是没有数据', 'A blank means no data'), tr('某地某年没有调查或本版未收录时，图谱一律留空：不做估算，也不计算全球平均值。', 'Where a place was not surveyed in a year, or this edition does not include it, the atlas leaves a blank. It makes no estimates and computes no global average.')]
+    [tr('每个数字都是一个比例', 'Every number is a share'), tr('也就是在一项调查里给出某个回答的人占多大比例，比如有多少人同意“AI 利大于弊”。每道题的确切定义写在题目下方。', 'It is the percentage of respondents in one survey who gave a particular answer, such as agreeing that AI offers more benefits than drawbacks. Each question’s exact definition appears beneath it.')],
+    [tr('只比较同一道题、同一年', 'Compare within one question and year'), tr('不同调查的问法、选项和样本都不一样，数字不能直接比。所以地图、排名和比较页只把同一调查、同一年的结果放在一起。', 'Surveys differ in wording, answer options and samples, so their numbers are not directly comparable. Maps, rankings and comparisons only set results from the same survey and year side by side.')],
+    [tr('看清问的是谁', 'Check who was asked'), tr('有些调查用的是在线样本，在一些国家，这类样本偏向城市居民和学历、收入较高的人；有些题只问听说过 AI 的人。每个结果都注明了受访人群。', 'Some surveys use online samples, which in some countries lean toward urban, better-educated or better-off people, and some questions go only to people who have heard of AI. Every result states who was asked.')],
+    [tr('空白就是没有数据', 'A blank means no data'), tr('某地某年没有调查，或者这一版没有收录，图上就留空。图谱不做估算，也不算全球平均数。', 'Where a place was not surveyed in a year, or this edition does not include it, the atlas leaves a blank. It makes no estimates and computes no global average.')]
   ];
   const steps = [
-    [tr('收录什么', 'What is included'), tr(`已公开发布的调查中，关于公众怎样看待、是否信任和是否使用 AI 的题目。本版收录 ${sourceKeys.length} 项调查的 ${indicatorKeys.length} 个问题，覆盖 ${placeCodes.length} 个国家和地区，共 ${rows.length} 条结果。`, `Published survey questions on how people view, trust and use AI. This edition holds ${rows.length} results for ${indicatorKeys.length} questions from ${sourceKeys.length} surveys, covering ${placeCodes.length} countries and areas.`)],
-    [tr('每条结果包含什么', 'What each result holds'), tr('一项调查在一个国家或地区、一轮调查中，对一道题给出某种回答的受访者所占的百分比，并注明受访人群、调查时间、出处和使用条款。', 'The share of respondents who gave one answer to one question, in one place and one survey wave, with who was asked, when, the source and its terms.')],
-    [tr('照录，不改算', 'Copied as published'), tr('百分比按原报告照录，保留原有的小数位。唯一的例外是盖洛普的“用过 AI”：原报告把使用频率分为三档，本图谱把三档相加。', 'Percentages are copied as published, at their original precision. The one exception is Gallup’s AI use: the release splits it into three frequency categories, which the atlas adds up.')],
-    [tr('来源审核', 'Source review'), tr('每项来源收录前都核对过使用条款，据此决定收录哪些数字、怎样署名。只见于二手报告的数字不放进公开版。', 'Before a source is added, its terms are checked to decide which figures to include and how to credit them. Figures found only in secondary reports stay out of the public edition.')
+    [tr('收录什么', 'What is included'), tr(`公开发布的调查里，问公众怎么看 AI、信不信任 AI、用不用 AI 的题目。这一版收录了 ${sourceKeys.length} 项调查的 ${indicatorKeys.length} 道题，覆盖 ${placeCodes.length} 个国家和地区，共 ${rows.length} 条结果。`, `Published survey questions on how people view, trust and use AI. This edition holds ${rows.length} results for ${indicatorKeys.length} questions from ${sourceKeys.length} surveys, covering ${placeCodes.length} countries and areas.`)],
+    [tr('一条结果包括什么', 'What each result holds'), tr('一个百分比：某项调查在某个国家或地区的某一轮里，某道题选某个答案的人占多少。每条结果都注明了问的是谁、什么时候问的、出处和使用条款。', 'The share of respondents who gave one answer to one question, in one place and one survey wave, with who was asked, when, the source and its terms.')],
+    [tr('原样照录', 'Copied as published'), tr('百分比照原报告录入，小数位数也不变。只有一处例外：盖洛普的“用过 AI”，原报告按使用频率分成三档，这里把三档加在一起。', 'Percentages are copied as published, at their original precision. The one exception is Gallup’s AI use: the release splits it into three frequency categories, which the atlas adds up.')],
+    [tr('来源审核', 'Source review'), tr('每项来源在收录前都核对过使用条款，再决定收哪些数字、怎么署名。只在二手报告里出现的数字，不放进公开版。', 'Before a source is added, its terms are checked to decide which figures to include and how to credit them. Figures found only in secondary reports stay out of the public edition.')
       + ` <a href="${aboutLink('sources')}">${tr('来源与许可', 'Sources and terms')}</a>`],
-    [tr('更新', 'Updates'), tr('每月两次自动检查已收录的调查是否发布了新一轮结果。新数据经人工核对后才发布，每次更新都存档为一个版本。', 'Twice a month, an automated check looks for new waves of the surveys already in the atlas. New figures are checked by hand before they are published, and each update is archived as a release.')
+    [tr('更新', 'Updates'), tr('每月自动检查两次，看已收录的调查有没有发布新一轮结果。新数据要经人工核对才会发布，每次更新都会存档成一个版本。', 'Twice a month, an automated check looks for new waves of the surveys already in the atlas. New figures are checked by hand before they are published, and each update is archived as a release.')
       + ' ' + external(REPOSITORY + '/releases', tr('历史版本', 'Past editions') + ' ↗')]
   ];
   const notes = [
-    [tr('年份与调查轮次', 'Years and waves'), tr('年份指调查结束的年份或统计时点，OECD 则为会议发布的年份。若样本覆盖、调查方式或题目措辞有变，解读趋势时应对照原始报告；调查方式的变化在图中以虚线标出。面积较小的国家和地区在地图上以圆点表示。英国页面保留各调查原本的范围：大不列颠（Great Britain）或联合王国（United Kingdom）。', 'Years refer to the end of fieldwork or to the reference period; for the OECD, to the year of the conference. Before reading a trend, check the original report for changes in sample coverage, survey method or wording. Charts mark a change of survey method with a dashed line. Small countries and areas appear on the map as dots. The UK page keeps each survey’s own geography, Great Britain or the United Kingdom.')],
-    [tr('OECD 的会议数据', 'OECD conference results'), tr('2026 年 11 月 18 日，OECD 的 Filiz Unsal 在 PIIE 会议第五场介绍了“全球 AI 经济调查”（Global Economic Survey on AI）的初步结果。七国集团的比较见讲稿第 10 页（PDF 第 11 页）。讲稿标有“Restricted Use”（限制使用）。', 'Filiz Unsal presented preliminary results from the Global Economic Survey on AI at PIIE on November 18, 2026, in session 5. The G7 comparison is on slide 10 (PDF p. 11). The deck is marked Restricted Use.')
+    [tr('年份与调查轮次', 'Years and waves'), tr('年份一般是调查结束的年份或数据的统计时点；OECD 的数字用的是会议发布的年份。如果样本范围、调查方式或题目措辞有变化，看趋势时要对照原报告；调查方式的变化在图上用虚线标出。面积小的国家和地区在地图上画成圆点。英国的页面沿用各调查原本的范围：有的是大不列颠（Great Britain），有的是联合王国（United Kingdom）。', 'Years refer to the end of fieldwork or to the reference period; for the OECD, to the year of the conference. Before reading a trend, check the original report for changes in sample coverage, survey method or wording. Charts mark a change of survey method with a dashed line. Small countries and areas appear on the map as dots. The UK page keeps each survey’s own geography, Great Britain or the United Kingdom.')],
+    [tr('OECD 的会议数据', 'OECD conference results'), tr('2026 年 11 月 18 日，OECD 的 Filiz Unsal 在 PIIE 会议第五场报告了“全球 AI 经济调查”（Global Economic Survey on AI）的初步结果，七国集团的对比在讲稿第 10 页（PDF 第 11 页）。讲稿上标有“Restricted Use”（限制使用）字样。', 'Filiz Unsal presented preliminary results from the Global Economic Survey on AI at PIIE on November 18, 2026, in session 5. The G7 comparison is on slide 10 (PDF p. 11). The deck is marked Restricted Use.')
       + ' ' + external('https://www.piie.com/sites/default/files/2026-11/2026-11-18-session-5.pdf#page=11', tr('查看数据所在页', 'View the chart')) + ' · ' + external('https://www.piie.com/events/2026/labor-markets-and-structural-transformation-times-change-ai-and-demographic-shifts', tr('PIIE 会议议程', 'PIIE conference program'))],
-    [tr('CNNIC 的最新数字', 'A later CNNIC figure'), tr('公开版只收录来源审核中选定的数据。CNNIC 另据平台测算，公布 2026 年上半年生成式 AI 用户占比“超过 50%”。这只是一个下限，无法画成确切比例。', 'This edition shows only the figures selected in the source review. From platform data, CNNIC separately reported that generative AI users exceeded 50% of the population in the first half of 2026. That is a lower bound, which cannot be plotted as an exact share.')
+    [tr('CNNIC 的最新数字', 'A later CNNIC figure'), tr('公开版只收录来源审核时选定的数据。CNNIC 后来根据平台数据测算，称 2026 年上半年生成式 AI 用户占比“超过 50%”。这只是个下限，没法画成确切的比例。', 'This edition shows only the figures selected in the source review. From platform data, CNNIC separately reported that generative AI users exceeded 50% of the population in the first half of 2026. That is a lower bound, which cannot be plotted as an exact share.')
       + ' ' + external('https://www.cnnic.cn/n4/2026/1008/c88-11704.html', tr('CNNIC 原文', 'CNNIC report'))],
-    [tr('地区名称', 'Geographic names'), tr('图谱显示“中国台湾”，英文名称 Taiwan, China 沿用世界银行 WDI 的写法。调查详情和 CSV 文件保留各来源的地区原称。', 'The atlas uses the World Bank WDI short name “Taiwan, China” (TWN). Survey details and the CSV retain each source’s geographic label.')
+    [tr('地区名称', 'Geographic names'), tr('图谱写作“中国台湾”，英文 Taiwan, China 沿用世界银行 WDI 的写法。调查详情和 CSV 文件保留各来源原用的地区名称。', 'The atlas uses the World Bank WDI short name “Taiwan, China” (TWN). Survey details and the CSV retain each source’s geographic label.')
       + ' ' + external('https://databank.worldbank.org/metadataglossary/world-development-indicators/country/TWN', tr('世界银行 WDI 词条', 'World Bank WDI glossary'))]
   ];
   return `<section class="frame block"><h2>${tr('怎样读这些数字', 'How to read the numbers')}</h2>
 <ol class="rules">${rules.map(([title, text], i) => `<li><span class="rule-n" aria-hidden="true">${i + 1}</span><h3>${title}</h3><p>${text}</p></li>`).join('')}</ol></section>
-<section class="frame block"><h2>${tr('数据怎样整理', 'How the data are compiled')}</h2>
+<section class="frame block"><h2>${tr('数据是怎样整理的', 'How the data are compiled')}</h2>
 <dl class="method-list">${steps.map(([title, text]) => `<dt>${title}</dt><dd>${text}</dd>`).join('')}</dl></section>
 <section class="frame block"><h2>${tr(`${sourceKeys.length} 项数据来源`, `${sourceKeys.length} sources`)}</h2>
 <div class="source-grid">${sourceKeys.map(sourceCard).join('')}</div></section>
@@ -540,16 +540,16 @@ function aboutData() {
     [`<a class="download" href="${esc(fileHref('observations.csv'))}" download="observations.csv">observations.csv</a>`, tr(`全部 ${rows.length} 条公开结果，每行一条，附出处、样本和许可信息。可用 Excel 打开。`, `All ${rows.length} public results, one per row, with source, sample and terms. Opens in Excel.`)],
     [`<a href="${aboutLink('readme')}">README</a>`, tr('字段说明、可比性说明和更新方法。', 'Column guide, comparability notes and how the data are updated.') + ' ' + fileLink('README.md')],
     [`<a href="${aboutLink('review')}">${tr('来源审核记录', 'Source review')}</a>`, tr('各来源的署名、许可条款及收录理由。转发数据时请一并附上。', 'Credits, terms and the inclusion decision for each source. Keep it with any copy of the data.') + ' ' + fileLink('Source_Reuse_Review.md')],
-    [`<a href="standalone.html">standalone.html</a>`, tr('单文件离线版，下载后无需联网即可浏览。', 'A single-file offline edition that works without a connection.')],
+    [`<a href="standalone.html">standalone.html</a>`, tr('单文件离线版，下载后不联网也能看。', 'A single-file offline edition that works without a connection.')],
     [external(REPOSITORY + '/releases', tr('历史版本', 'Past editions') + ' ↗'), tr('每次数据更新都会存档一个版本，便于准确引用。', 'Each data update is archived as a release, so citations can point to an exact edition.')]
   ];
   const columns = [
     ['source, survey_project', tr('调查的代码和名称。', 'Survey code and name.')],
-    ['indicator, indicator_definition', tr('题目代码和英文定义。定义是对原题的转述，原题措辞和选项见出处。', 'Question code and English definition. Definitions paraphrase the survey item; the source has the original wording and answer scale.')],
-    ['geo, place', tr('图谱使用的地区代码，以及调查原用的地区名称。引用结果时请保留原名称。', 'The atlas’s area code and the survey’s own geographic label. Keep the original label when citing a result.')],
-    ['year, year_basis, period', tr('用于比较的年份、年份的确定方式，以及调查时间或统计时点。', 'Comparison year, how it was assigned, and the fieldwork window or reference date.')],
-    ['value, base', tr('百分比（0–100），以及它的分母人群。', 'The published percentage on a 0–100 scale and the population it is a share of.')],
-    ['method, breakBefore, note', tr('数字的得出方式；本轮之前调查方式是否有变（1 表示有变）；其他说明。', 'How the figure was obtained; whether the method changed before this wave (1 = yes); other details.')],
+    ['indicator, indicator_definition', tr('题目代码和英文定义。定义是对原题的转述，原题的措辞和选项请看出处。', 'Question code and English definition. Definitions paraphrase the survey item; the source has the original wording and answer scale.')],
+    ['geo, place', tr('图谱用的地区代码，和调查原用的地区名称。引用结果时请保留原名称。', 'The atlas’s area code and the survey’s own geographic label. Keep the original label when citing a result.')],
+    ['year, year_basis, period', tr('比较用的年份、这个年份是怎么定的，以及调查时间或统计时点。', 'Comparison year, how it was assigned, and the fieldwork window or reference date.')],
+    ['value, base', tr('百分比（0–100），以及这个比例的分母是哪些人。', 'The published percentage on a 0–100 scale and the population it is a share of.')],
+    ['method, breakBefore, note', tr('数字是怎么得出的；这一轮之前调查方式有没有变（1 表示有变）；其他说明。', 'How the figure was obtained; whether the method changed before this wave (1 = yes); other details.')],
     ['source_type', tr('来源类型：调查报告、跨调查汇编或会议初步结果。', 'Kind of source: survey publication, cross-survey compilation or preliminary presentation.')],
     ['url, credit, reuse, terms_url, public', tr('原文链接、署名、使用条款类别、条款链接，以及是否属于公开版（1 表示是）。', 'Original link, credit, reuse category, terms link, and inclusion in this public edition (1 = yes).')]
   ];
