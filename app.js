@@ -261,8 +261,8 @@ function viewHome() {
   const stats = [[sourceKeys.length, tr('项调查', 'surveys')], [placeCodes.length, tr('个国家和地区', 'countries and areas')], [indicatorKeys.length, tr('个问题', 'questions')], [rows.length, tr('条数据', 'data points')]];
   return `<section class="hero"><div class="frame hero-grid">
 <div class="hero-copy">
-<p class="kicker">${tr('公众如何看待人工智能 · 国际调查汇编', 'Public opinion on artificial intelligence, from international surveys')}</p>
-<h1 tabindex="-1">${tr('世界如何看待人工智能？', 'How does the world feel about AI?')}</h1>
+<p class="kicker">${tr('AI 民意 · 国际调查汇编', 'Public opinion on artificial intelligence, from international surveys')}</p>
+<h1 tabindex="-1">${tr('世界各地的人怎么看待 AI？', 'How does the world feel about AI?')}</h1>
 <p class="lede">${tr(`汇集 ${sourceKeys.length} 项国际调查，覆盖 ${placeCodes.length} 个国家和地区：各地民众怎么评价 AI，信不信得过它，担心什么，用得多不多。`,
   `Results from ${sourceKeys.length} international surveys in ${placeCodes.length} countries and areas: how people judge AI, whether they trust it, what worries them and how much they use it.`)}</p>
 ${searchBox('place')}
@@ -668,7 +668,7 @@ function renderNav(view) {
 }
 function renderFooter() {
   $('#footer').innerHTML = `<div class="frame foot-grid">
-<div><p class="foot-brand">${tr('全球 AI 态度图谱', 'AI Attitudes Atlas')}</p><p>${tr('独立的非商业研究项目，汇编已公开发布的调查结果。', 'An independent, noncommercial research project compiling published survey results.')}</p><p class="foot-date">${tr(`作者：${AUTHOR}`, `By ${AUTHOR}`)}<br>${tr(`数据截至 ${dateText()}`, `Data as of ${dateText()}`)}</p></div>
+<div><p class="foot-brand">${tr('全球 AI 态度图谱', 'AI Attitudes Atlas')}</p><p>${tr('各国民众怎么看 AI，用数据说话。', 'What the world thinks of AI, straight from the surveys.')}</p><p class="foot-date">${tr(`作者：${AUTHOR}`, `By ${AUTHOR}`)}<br>${tr(`数据截至 ${dateText()}`, `Data as of ${dateText()}`)}</p></div>
 <div><h2>${tr('数据', 'Data')}</h2><ul><li><a class="download" href="${esc(fileHref('observations.csv'))}" download="observations.csv">${tr('下载公开数据 CSV', 'Download the CSV')}</a></li><li><a href="${aboutLink('sources')}">${tr('来源、署名与许可', 'Sources, credits and terms')}</a></li><li><a href="${aboutLink('readme')}">README</a></li></ul></div>
 <div><h2>${tr('了解更多', 'More')}</h2><ul><li><a href="${link.about}">${tr('方法与数据', 'Methods and data')}</a></li><li><a href="${aboutLink('project')}">${tr('关于本站', 'About')}</a></li><li>${external(REPOSITORY, 'GitHub ↗')}</li></ul></div>
 </div>`;

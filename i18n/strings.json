@@ -1,6 +1,6 @@
 {
  "about": "Every text a reader sees on the AI Attitudes Atlas (https://aiattitudes.github.io/). Read i18n/README.md before changing any of it.",
- "strings_version": "038977aff74f",
+ "strings_version": "bf012cb3e008",
  "counts": {
   "interface": 185,
   "theme": 6,
@@ -328,7 +328,7 @@
    "group": "interface",
    "where": "首页",
    "shown_to": "页面",
-   "zh": "公众如何看待人工智能 · 国际调查汇编",
+   "zh": "AI 民意 · 国际调查汇编",
    "en": "Public opinion on artificial intelligence, from international surveys"
   },
   {
@@ -336,7 +336,7 @@
    "group": "interface",
    "where": "首页",
    "shown_to": "页面",
-   "zh": "世界如何看待人工智能？",
+   "zh": "世界各地的人怎么看待 AI？",
    "en": "How does the world feel about AI?"
   },
   {
@@ -1490,8 +1490,8 @@
    "group": "interface",
    "where": "页脚",
    "shown_to": "页面",
-   "zh": "独立的非商业研究项目，汇编已公开发布的调查结果。",
-   "en": "An independent, noncommercial research project compiling published survey results."
+   "zh": "各国民众怎么看 AI，用数据说话。",
+   "en": "What the world thinks of AI, straight from the surveys."
   },
   {
    "id": "U182",
