@@ -225,8 +225,9 @@ function interfaceTexts() {
   const html = read('index.html');
   const sw = html.match(/(<div class="lang-switch" role="group" aria-label=")([^"]*) \/ ([^"]*)(">)/);
   add(sw[2], sw[3], {where: '页头 · 语言切换', shown_to: '读屏软件（页面上不显示）'}, {kind: 'langSwitch'});
+  // English first, as the site opens in English.
   const ns = html.match(/<div class="frame noscript">([^<]*)<a href="standalone.html">([^<]*)<\/a>([^<]*?) · ([^<]*)<a href="standalone.html">([^<]*)<\/a>([^<]*)<\/div>/);
-  add(`${ns[1]}[[${ns[2]}]]${ns[3]}`, `${ns[4]}[[${ns[5]}]]${ns[6]}`, {where: '浏览器关闭 JavaScript 时'}, {kind: 'noscript'});
+  add(`${ns[4]}[[${ns[5]}]]${ns[6]}`, `${ns[1]}[[${ns[2]}]]${ns[3]}`, {where: '浏览器关闭 JavaScript 时'}, {kind: 'noscript'});
   return [...items.values()].map(item => {
     item.where = item.where.join('；');
     const notes = NOTES.filter(([test]) => test(item)).map(([, note]) => note);
@@ -363,9 +364,9 @@ export function applyChanges(changes) {
             const other = partsToCode(textToParts(en, o.enNames, o.enConds));
             edit(o.file, o.en.start, o.en.end, o.test ? `${o.test} ? ${partsToCode(textToParts(en_one, o.enNames, []))} : ${other}` : other);
           }
-          // index.html starts with copies of the Chinese header texts that language.js sets.
-          if (o.file === 'language.js' && zh !== item.zh) {
-            const html = get('index.html').split(`>${escHtml(item.zh)}<`).join(`>${escHtml(zh)}<`).split(`"${escHtml(item.zh)}"`).join(`"${escHtml(zh)}"`);
+          // index.html starts with copies of the English header texts that language.js sets.
+          if (o.file === 'language.js' && en !== item.en) {
+            const html = get('index.html').split(`>${escHtml(item.en)}<`).join(`>${escHtml(en)}<`).split(`"${escHtml(item.en)}"`).join(`"${escHtml(en)}"`);
             files.set('index.html', html);
           }
         } else if (o.kind === 'pair') {
@@ -377,7 +378,7 @@ export function applyChanges(changes) {
           const split = t => { const m = t.match(/^([^[]*)\[\[([^\]]*)\]\](.*)$/); return [m[1], m[2], m[3]].map(escHtml); };
           const [a, b, c] = split(zh), [d, e, f] = split(en);
           files.set('index.html', get('index.html').replace(/(<div class="frame noscript">)[\s\S]*?(<\/div>)/,
-            (_, open, close) => `${open}${a}<a href="standalone.html">${b}</a>${c} · ${d}<a href="standalone.html">${e}</a>${f}${close}`));
+            (_, open, close) => `${open}${d}<a href="standalone.html">${e}</a>${f} · ${a}<a href="standalone.html">${b}</a>${c}${close}`));
         }
       }
     } else if (item.at.theme) {

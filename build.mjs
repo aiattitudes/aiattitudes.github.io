@@ -22,7 +22,7 @@ const atlasFiles = {
   'Source_Reuse_Review.md': dataLink('Source_Reuse_Review.md', 'text/markdown')
 };
 
-// Render the overview in Chinese, as a browser would on a first visit.
+// Render the overview in English, as a browser would on a first visit.
 const elements = new Map();
 const document = {
   title: '',
@@ -34,7 +34,7 @@ const document = {
   addEventListener() {}
 };
 runInNewContext([parser, app, start].join('\n'), {
-  data, atlasFiles, document, tr: zh => zh, language: () => 'zh-CN',
+  data, atlasFiles, document, tr: (zh, en) => en, language: () => 'en',
   window: {addEventListener() {}}
 });
 const rendered = selector => elements.get(selector).innerHTML;
