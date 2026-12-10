@@ -1189,8 +1189,7 @@ function loadDoc(name) {
 function aboutDoc(route) {
   const name = DOCS[route.part];
   if (!docs.has(name)) loadDoc(name);
-  const parent = DOC_PARENT[route.part];
-  const text = docs.get(name), head = `<p class="doc-meta"><a href="${aboutLink(parent)}">← ${aboutLabel(parent)}</a> · ${name} · ${fileLink(name)}</p>`;
+  const text = docs.get(name), head = `<p class="doc-meta">${name} · ${fileLink(name)}</p>`;
   if (text === undefined) return `<section class="frame block">${head}<p class="loading">${tr('正在加载…', 'Loading…')}</p></section>`;
   if (text === null) return `<section class="frame block">${head}<p class="warn">${tr('文档加载失败，请刷新页面或下载原文件。', 'The document could not be loaded. Refresh the page or download the file.')}</p></section>`;
   return `<section class="frame block">${head}<article class="doc" lang="en">${markdown(text, route.part)}</article></section>`;
