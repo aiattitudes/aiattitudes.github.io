@@ -74,4 +74,4 @@ The [OECD authors’ conference presentation](https://www.piie.com/sites/default
 
 This release selects and reformats reported percentages, translates indicator labels and redraws charts. The Melbourne/KPMG adapted material is distributed under CC BY-NC-SA 4.0. The EU and IDB material is distributed under CC BY 4.0. Ipsos, CNNIC, Pew and TWNIC have source-specific notices. Pew Research Center has published the original content in English but has not reviewed or approved this translation. Retain row-level credits, original links and the [source reuse review](Source_Reuse_Review.md) with redistributed material.
 
-Author: Zhuowen Li
+Author: Zhuowen Li · Contact: [zhuowenliresearch@gmail.com](mailto:zhuowenliresearch@gmail.com)

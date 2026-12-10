@@ -1,8 +1,8 @@
 {
  "about": "Every text a reader sees on the AI Attitudes Atlas (https://aiattitudes.github.io/). Read i18n/README.md before changing any of it.",
- "strings_version": "150109394b99",
+ "strings_version": "95e1e2c4a010",
  "counts": {
-  "interface": 179,
+  "interface": 180,
   "theme": 6,
   "question": 15,
   "definition": 15,
@@ -1454,6 +1454,17 @@
    "en": "By {作者姓名}",
    "placeholders": [
     "{作者姓名}"
+   ]
+  },
+  {
+   "id": "U183",
+   "group": "interface",
+   "where": "页脚",
+   "shown_to": "页面",
+   "zh": "联系邮箱：{邮箱地址}",
+   "en": "Email: {邮箱地址}",
+   "placeholders": [
+    "{邮箱地址}"
    ]
   },
   {

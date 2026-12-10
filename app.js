@@ -21,6 +21,7 @@ const isEnglish = () => language() === 'en';
 const fileHref = name => (typeof atlasFiles !== 'undefined' && atlasFiles[name]) || name;
 const REPOSITORY = 'https://github.com/aiattitudes/aiattitudes.github.io';
 const AUTHOR = 'Zhuowen Li';
+const CONTACT = 'zhuowenliresearch@gmail.com';
 const DEFAULT_COMPARE = ['CHN', 'USA', 'DEU'];
 const MAX_COMPARE = 4;
 
@@ -596,6 +597,7 @@ const slug = text => text.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').trim()
 function docLink(href, html, part) {
   if (/^https?:/.test(href)) return external(href, html);
   if (href.startsWith('#')) return `<a href="${aboutLink(part)}/${esc(href.slice(1))}">${html}</a>`;
+  if (href.startsWith('mailto:')) return `<a href="${esc(href)}">${html}</a>`;
   const [file, anchor] = href.split('#'), doc = Object.keys(DOCS).find(p => DOCS[p] === file);
   if (doc) return `<a href="${aboutLink(doc)}${anchor ? '/' + esc(anchor) : ''}">${html}</a>`;
   return external(`${REPOSITORY}/blob/main/${file}${anchor ? '#' + anchor : ''}`, html);
@@ -655,8 +657,9 @@ function renderNav(view) {
   $('#nav').innerHTML = items.map(([v, href, zh, en]) => `<a href="${href}" data-zh="${zh}" data-en="${en}"${v === current ? ' aria-current="page"' : ''}>${tr(zh, en)}</a>`).join('');
 }
 function renderFooter() {
+  const contactLink = `<a href="mailto:${CONTACT}">${CONTACT}</a>`;
   $('#footer').innerHTML = `<div class="frame foot-grid">
-<div><p class="foot-brand">${tr('全球 AI 态度图谱', 'AI Attitudes Atlas')}</p><p>${tr('独立的非商业研究项目，汇编已公开发布的调查结果。', 'An independent, noncommercial research project compiling published survey results.')}</p><p class="foot-date">${tr(`作者：${AUTHOR}`, `By ${AUTHOR}`)}<br>${tr(`数据截至 ${dateText()}`, `Data as of ${dateText()}`)}</p></div>
+<div><p class="foot-brand">${tr('全球 AI 态度图谱', 'AI Attitudes Atlas')}</p><p>${tr('独立的非商业研究项目，汇编已公开发布的调查结果。', 'An independent, noncommercial research project compiling published survey results.')}</p><p class="foot-date">${tr(`作者：${AUTHOR}`, `By ${AUTHOR}`)}<br>${tr(`联系邮箱：${contactLink}`, `Email: ${contactLink}`)}<br>${tr(`数据截至 ${dateText()}`, `Data as of ${dateText()}`)}</p></div>
 <div><h2>${tr('数据', 'Data')}</h2><ul><li><a class="download" href="${esc(fileHref('observations.csv'))}" download="observations.csv">${tr('下载公开数据 CSV', 'Download the CSV')}</a></li><li><a href="${aboutLink('sources')}">${tr('来源、署名与许可', 'Sources, credits and terms')}</a></li><li><a href="${aboutLink('readme')}">README</a></li></ul></div>
 <div><h2>${tr('了解更多', 'More')}</h2><ul><li><a href="${link.about}">${tr('方法与数据', 'Methods and data')}</a></li><li>${external(REPOSITORY, 'GitHub ↗')}</li></ul></div>
 </div>`;

@@ -96,7 +96,7 @@ const NAMES = {
   'q.text': '问题', 'placeName(top.geo)': '最高地区', 'placeName(bottom.geo)': '最低地区', 'pct(top.value)': '最高值',
   'pct(bottom.value)': '最低值', 'pct(last.value)': '数值', 'nSurveys(coverage.get(g))': 'N 项调查',
   'nQuestions(keys.length)': 'N 个问题', 'latest': '最新年份', 'indicatorKeys.length': '问题数',
-  'diffs.length': '地区数', 'dateText()': '数据日期', 'AUTHOR': '作者姓名', 'rank': '名次', 'ordinal(rank)': '名次', 'month': '月份',
+  'diffs.length': '地区数', 'dateText()': '数据日期', 'AUTHOR': '作者姓名', 'contactLink': '邮箱地址', 'rank': '名次', 'ordinal(rank)': '名次', 'month': '月份',
   'reviewLink': '来源审核记录链接'
 };
 // Names that differ inside one function: there `year` is the earlier year of a comparison.
