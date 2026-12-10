@@ -1047,10 +1047,10 @@ function sourceCard(s) {
 }
 // ---------------------------------------------------------------- methods and data
 // The section has four tabs. README.md and Source_Reuse_Review.md are shown as pages one level down,
-// under Download and cite and under Sources and terms, which link to them.
+// under Download and cite, whose list of downloads links to both.
 const ABOUT_PARTS = ['methods', 'sources', 'data', 'project', 'readme', 'review'];
 const ABOUT_TABS = ['methods', 'sources', 'data', 'project'];
-const DOC_PARENT = {readme: 'data', review: 'sources'};
+const DOC_PARENT = {readme: 'data', review: 'data'};
 const DOCS = {readme: 'README.md', review: 'Source_Reuse_Review.md'};
 const aboutLink = part => part === 'methods' ? link.about : `${link.about}/${part}`;
 const aboutLabel = part => ({
