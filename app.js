@@ -547,7 +547,7 @@ function aboutProject() {
 <dt>${tr('联系邮箱', 'Email')}</dt><dd>${contactLink}</dd>
 <dt>${tr('代码与数据', 'Code and data')}</dt><dd>${external(REPOSITORY, 'GitHub ↗')}</dd>
 </dl>
-<p>${tr('欢迎来信指正。', 'Corrections and collaboration enquiries are welcome.')}</p></div></section>`;
+<p>${tr('欢迎来信指正。', 'Corrections are welcome.')}</p></div></section>`;
 }
 function aboutData() {
   const downloads = [
