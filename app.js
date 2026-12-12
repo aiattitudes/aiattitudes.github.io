@@ -62,6 +62,16 @@ function latestYear(k) {
   return [...years].reverse().find(y => wave(k, y).length > 1) ?? years.at(-1);
 }
 const rankIn = (list, r) => 1 + list.filter(x => x.value > r.value).length;
+// The highest and lowest results of one wave with every place tied at either end, compared on the
+// published values. None for a single result: one place is neither highest nor lowest.
+function extremes(list) {
+  if (list.length < 2) return null;
+  const hi = list[0].value, lo = list.at(-1).value;
+  return {hi, lo, same: hi === lo, top: list.filter(r => r.value === hi), bottom: list.filter(r => r.value === lo)};
+}
+// The survey waves of a question with no result for one place between two of its results. A trend line
+// joins two results only when no such wave lies between them.
+const wavesBetween = (k, a, b) => yearsOf(k).filter(y => y > a.year && y < b.year);
 
 // ---------------------------------------------------------------- words
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -75,6 +85,38 @@ const ordinal = n => { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n
 const nPlaces = n => tr(`${n} 个国家和地区`, n === 1 ? '1 country or area' : `${n} countries and areas`);
 const nSurveys = n => tr(`${n} 项调查`, n === 1 ? '1 survey' : `${n} surveys`);
 const nQuestions = n => tr(`${n} 个问题`, n === 1 ? '1 question' : `${n} questions`);
+const MAX_NAMED = 3;
+// Up to three place names as one phrase (“意大利和美国”, “Italy and the United States”); past that, how many.
+function placeList(rs) {
+  if (rs.length > MAX_NAMED) return nPlaces(rs.length);
+  return new Intl.ListFormat(isEnglish() ? 'en-GB' : 'zh-CN', {type: 'conjunction'}).format(rs.map(r => placeName(r.geo)));
+}
+// One end of a wave: “意大利和美国并列最高（50%）”, “50% in Italy and the United States”.
+function endText(rs, highest) {
+  const names = placeList(rs), value = pct(rs[0].value);
+  if (rs.length === 1) return highest ? tr(`${names}最高（${value}）`, `${value} in ${names}`) : tr(`${names}最低（${value}）`, `${value} in ${names}`);
+  return highest ? tr(`${names}并列最高（${value}）`, `${value} in ${names}`) : tr(`${names}并列最低（${value}）`, `${value} in ${names}`);
+}
+// The range of a wave in one sentence, naming every tie, or its one value when all places share it.
+function rangeText(list) {
+  const ends = extremes(list);
+  if (!ends) return '';
+  if (ends.same) return tr(`${list.length} 个国家和地区的结果均为 ${pct(ends.hi)}。`, `All ${list.length} countries and areas: ${pct(ends.hi)}.`);
+  const topText = endText(ends.top, true), bottomText = endText(ends.bottom, false);
+  return tr(`在 ${list.length} 个国家和地区中，${topText}，${bottomText}。`, `Across ${list.length} countries and areas, from ${bottomText} to ${topText}.`);
+}
+// Past three tied places a summary gives only their number; this lists them all.
+function tiesNote(list) {
+  const ends = extremes(list);
+  const groups = !ends ? [] : (ends.same ? [list] : [ends.top, ends.bottom]).filter(rs => rs.length > MAX_NAMED);
+  if (!groups.length) return '';
+  return `<details class="ties"><summary>${tr('查看并列名单', 'Show the tied places')}</summary>${groups.map(rs => `<p><b>${pct(rs[0].value)}</b> ${esc(rs.map(r => placeName(r.geo)).join(isEnglish() ? ', ' : '、'))}</p>`).join('')}</details>`;
+}
+// Links to tied places; past three, behind their number.
+function placeLinks(rs) {
+  const links = rs.map(r => `<a href="${link.place(r.geo)}">${esc(placeName(r.geo))}</a>`).join(isEnglish() ? ', ' : '、');
+  return rs.length > MAX_NAMED ? `<details class="ties"><summary>${nPlaces(rs.length)}</summary>${links}</details>` : links;
+}
 const external = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 const yearLabel = r => r.year_basis === 'presentation' ? tr(`${r.year} 年会议发布`, `${r.year} conference`) : String(r.year);
 const yearSpan = years => years[0] === years.at(-1) ? String(years[0]) : `${years[0]}–${years.at(-1)}`;
@@ -179,20 +221,26 @@ function coverageMap() {
     label: tr('世界地图：各国家和地区的调查数量', 'World map of how many surveys cover each country or area')
   });
 }
-// Every place in one survey year as a dot on a 0–100 line. marks: place → colour class.
+// Every place in one survey year as a dot on a 0–100 line. marks: place → colour class. With ends, the
+// highest and lowest dots are labelled with every place tied there.
 function strip(list, {marks = new Map(), ends = false, label = ''} = {}) {
+  const range = ends ? extremes(list) : null;
   const dot = (r, cls) => `<span class="dot${cls}" style="left:${r.value}%" title="${esc(placeName(r.geo) + ' ' + pct(r.value))}"></span>`;
-  const isEnd = r => ends && list.length > 1 && (r === list[0] || r === list.at(-1));
+  const isEnd = r => range && (r.value === range.hi || r.value === range.lo);
   const plain = list.filter(r => !marks.has(r.geo)).map(r => dot(r, isEnd(r) ? ' end' : ''));
   const marked = list.filter(r => marks.has(r.geo)).map(r => dot(r, ' mark ' + marks.get(r.geo)));
   let tags = '';
-  if (ends && list.length > 1) {
-    const tag = (r, side) => `<span class="tag ${side}${r.value > 55 ? ' flip' : ''}" style="left:${r.value}%">${esc(placeName(r.geo))} <b>${pct(r.value)}</b></span>`;
-    tags = tag(list[0], 'above') + tag(list.at(-1), 'below');
+  if (range) {
+    // Shifting a label by its own share of the width keeps it inside the line at either end.
+    const tag = (rs, side) => { const v = rs[0].value; return `<span class="tag ${side}" style="left:${v}%;transform:translateX(-${v}%)">${esc(placeList(rs))} <b>${pct(v)}</b></span>`; };
+    tags = range.same ? tag(list, 'above') : tag(range.top, 'above') + tag(range.bottom, 'below');
   }
   return `<div class="strip${tags ? ' ends' : ''}" role="img" aria-label="${esc(label)}"><div class="track">${plain.join('')}${marked.join('')}${tags}</div><div class="axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div></div>`;
 }
-// One question over the years: grey lines for every place, coloured lines for the marked ones.
+// One question over its survey waves: grey lines for every place, coloured lines and dots for the marked
+// ones. Results are placed by year and joined only across consecutive waves of the question: where a
+// wave in between has no result for the place, the line breaks. A dashed segment marks a change of
+// method between two consecutive waves. The dots take focus and show their value on focus or tap.
 function trendChart(k, marks, {labels = false, label = ''} = {}) {
   const years = yearsOf(k);
   if (years.length < 2) return '';
@@ -204,20 +252,34 @@ function trendChart(k, marks, {labels = false, label = ''} = {}) {
     if (series.length < 2 && !cls) continue;
     for (let i = 1; i < series.length; i++) {
       const a = series[i - 1], b = series[i];
+      if (wavesBetween(k, a, b).length) continue;
       const line = `<line x1="${x(a.year)}" y1="${y(a.value)}" x2="${x(b.year)}" y2="${y(b.value)}" class="${cls ? 'hi ' + cls : 'ctx'}${b.breakBefore ? ' brk' : ''}"/>`;
       (cls ? lines : context).push(line);
     }
     if (!cls) continue;
     series.forEach((r, i) => {
-      dots.push(`<span class="pt ${cls}" style="left:${x(r.year)}%;top:${y(r.value)}%" title="${esc(`${placeName(g)} · ${r.year} · ${pct(r.value)}`)}"></span>`);
-      // Label the first and the latest result only; the dots carry the rest on hover.
-      if (labels && (i === 0 || i === series.length - 1)) dots.push(`<span class="pt-tag${i === 0 ? ' first' : ' last'}" style="left:${x(r.year)}%;top:${y(r.value)}%">${pct(r.value)}</span>`);
+      const text = `${placeName(g)} · ${r.year} · ${pct(r.value)}`, side = x(r.year) > 70 ? ' tip-left' : x(r.year) < 30 ? ' tip-right' : '';
+      dots.push(`<span class="pt ${cls}${side}" style="left:${x(r.year)}%;top:${y(r.value)}%" tabindex="0" role="img" aria-label="${esc(text)}" data-tip="${esc(text)}"></span>`);
+      // Label the first and the latest result only; the dots carry the rest on focus.
+      if (labels && (i === 0 || i === series.length - 1)) dots.push(`<span class="pt-tag${i === 0 ? ' first' : ' last'}" style="left:${x(r.year)}%;top:${y(r.value)}%" aria-hidden="true">${pct(r.value)}</span>`);
     });
   }
   const grid = [0, 25, 50, 75, 100].map(v => `<line x1="0" x2="100" y1="${y(v)}" y2="${y(v)}" class="grid"/>`).join('');
-  const yLabels = [0, 50, 100].map(v => `<span class="yl" style="top:${y(v)}%">${v}</span>`).join('');
-  const xLabels = years.map(year => `<span class="xl" style="left:${x(year)}%">${year}</span>`).join('');
-  return `<figure class="trend" role="img" aria-label="${esc(label)}"><div class="plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${grid}${context.join('')}${lines.join('')}</svg>${dots.join('')}${yLabels}${xLabels}</div></figure>`;
+  const yLabels = [0, 50, 100].map(v => `<span class="yl" style="top:${y(v)}%" aria-hidden="true">${v}</span>`).join('');
+  const xLabels = years.map(year => `<span class="xl" style="left:${x(year)}%" aria-hidden="true">${year}</span>`).join('');
+  return `<figure class="trend"><figcaption class="sr-only">${esc(label)}</figcaption><div class="plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${grid}${context.join('')}${lines.join('')}</svg>${dots.join('')}${yLabels}${xLabels}</div></figure>`;
+}
+// The same results as text, wave by wave from a place's first result to its latest.
+function trendValues(g, k) {
+  const series = seriesOf(g, k), span = yearsOf(k).filter(y => y >= series[0].year && y <= series.at(-1).year);
+  return `<ul class="trend-values">${span.map(year => { const r = series.find(s => s.year === year); return r ? `<li>${year} <b>${pct(r.value)}</b>${r.breakBefore ? ' ※' : ''}</li>` : `<li class="none">${year} <span>${tr('本版暂无数据', 'No data in this edition')}</span></li>`; }).join('')}</ul>`;
+}
+// Several places' results for one question as a table, one column per survey wave.
+function trendTable(k, geos) {
+  const years = yearsOf(k), none = `<span aria-hidden="true">–</span><span class="sr-only">${tr('本版暂无数据', 'No data in this edition')}</span>`;
+  const head = `<tr><th>${tr('国家或地区', 'Place')}</th>${years.map(y => `<th>${y}</th>`).join('')}</tr>`;
+  const body = geos.map(g => `<tr><th>${esc(placeName(g))}</th>${years.map(y => { const r = seriesOf(g, k).find(s => s.year === y); return `<td>${r ? pct(r.value) + (r.breakBefore ? ' ※' : '') : none}</td>`; }).join('')}</tr>`).join('');
+  return `<details class="trend-table"><summary>${tr('数据表', 'Data table')}</summary><div class="table-scroll"><table><thead>${head}</thead><tbody>${body}</tbody></table></div></details>`;
 }
 let searchCount = 0;
 function searchBox(mode, current = []) {
@@ -231,17 +293,13 @@ function sourceDetail(r) {
 
 // ---------------------------------------------------------------- overview
 function featureCard(k) {
-  const q = question(k), year = latestYear(k), list = wave(k, year), top = list[0], bottom = list.at(-1);
-  const sentence = list.length > 1
-    ? tr(`在 ${list.length} 个国家和地区中，${placeName(top.geo)}最高（${pct(top.value)}），${placeName(bottom.geo)}最低（${pct(bottom.value)}）。`,
-      `Across ${list.length} countries and areas, from ${pct(bottom.value)} in ${placeName(bottom.geo)} to ${pct(top.value)} in ${placeName(top.geo)}.`)
-    : '';
+  const q = question(k), year = latestYear(k), list = wave(k, year), sentence = rangeText(list);
   return `<article class="card feature">
 <p class="eyebrow">${esc(q.theme)}</p>
 <h3><a href="${link.topic(k, year)}">${esc(q.text)}</a></h3>
 ${strip(list, {ends: true, label: sentence})}
-<p class="sentence">${esc(sentence)}</p>
-<p class="card-foot">${sourceTag(sourceOf(k))}<span>${esc(yearLabel(top))}</span><a class="more" href="${link.topic(k, year)}">${tr('查看地图', 'See the map')} →</a></p>
+<p class="sentence">${esc(sentence)}</p>${tiesNote(list)}
+<p class="card-foot">${sourceTag(sourceOf(k))}<span>${esc(yearLabel(list[0]))}</span><a class="more" href="${link.topic(k, year)}">${tr('查看地图', 'See the map')} →</a></p>
 </article>`;
 }
 function readingCard() {
@@ -290,7 +348,7 @@ function rankRows(k, year, prevYear) {
     if (before) {
       const d = before.has(r.geo) && !r.breakBefore ? r.value - before.get(r.geo) : null;
       const title = r.breakBefore ? tr('本轮调查方式发生变化，不与上一轮比较', 'Survey method changed; not compared with the previous wave')
-        : d === null ? tr(`${prevYear} 年未调查`, `Not surveyed in ${prevYear}`)
+        : d === null ? tr(`${prevYear} 年本版暂无数据`, `No ${prevYear} result in this edition`)
         : deltaText(d, prevYear);
       change = `<span class="delta" title="${esc(title)}">${d === null ? (r.breakBefore ? '※' : '–') : signed(d)}</span>`;
     }
@@ -306,10 +364,12 @@ function viewTopic({key: k, year}) {
     label: tr(`世界地图：${q.text}（${year} 年）。各地数值见下方排名。`, `World map: ${q.text} (${year}). Every value is listed in the ranking below.`)
   });
   const facts = [`<div class="fact"><dt>${tr('调查范围', 'Coverage')}</dt><dd class="big">${list.length}</dd><dd>${tr('个国家和地区', list.length === 1 ? 'country or area' : 'countries and areas')}</dd></div>`];
-  if (list.length > 1) {
-    const top = list[0], bottom = list.at(-1);
-    for (const [r, zh, en] of [[top, '最高', 'Highest'], [bottom, '最低', 'Lowest']]) {
-      facts.push(`<div class="fact half"><dt>${tr(zh, en)}</dt><dd class="num">${pct(r.value)}</dd><dd><a href="${link.place(r.geo)}">${esc(placeName(r.geo))}</a></dd></div>`);
+  const ends = extremes(list);
+  if (ends?.same) {
+    facts.push(`<div class="fact"><dt>${tr('各地结果', 'Every place')}</dt><dd class="num">${pct(ends.hi)}</dd><dd>${tr('所有国家和地区的结果相同', 'The same in all of them')}</dd></div>`);
+  } else if (ends) {
+    for (const [rs, zh, en] of [[ends.top, '最高', 'Highest'], [ends.bottom, '最低', 'Lowest']]) {
+      facts.push(`<div class="fact half"><dt>${tr(zh, en)}</dt><dd class="num">${pct(rs[0].value)}</dd><dd>${placeLinks(rs)}</dd></div>`);
     }
   }
   if (prevYear) {
@@ -382,7 +442,7 @@ function metricCard(g, k) {
 <h3><a href="${link.topic(k, last.year)}">${esc(q.text)}</a></h3>
 <div class="metric-row"><span class="value">${pct(last.value)}</span><span class="standing">${standing}</span></div>
 ${list.length > 1 ? strip(list, {marks: new Map([[g, 'me']]), label}) : `<div class="meter" aria-hidden="true"><i style="width:${last.value}%"></i></div>`}
-${series.length > 1 ? `<div class="mini-trend"><h4>${tr('历年结果', 'Over the years')}</h4>${trendChart(k, new Map([[g, 'me']]), {labels: true, label: series.map(r => `${r.year}: ${pct(r.value)}`).join(', ')})}</div>` : ''}
+${series.length > 1 ? `<div class="mini-trend"><h4>${tr('历年结果', 'Over the years')}</h4>${trendChart(k, new Map([[g, 'me']]), {labels: true, label: series.map(r => `${r.year}: ${pct(r.value)}`).join(', ')})}${trendValues(g, k)}</div>` : ''}
 ${last.breakBefore ? `<p class="warn">${tr('本轮调查方式发生变化，与以往结果比较时需谨慎。', 'The survey method changed in this wave, so compare it with earlier results with care.')}</p>` : ''}
 <details class="more-info"><summary>${tr('样本与来源', 'Sample and source')}</summary>${[...series].reverse().map(sourceDetail).join('')}</details>
 </article>`;
@@ -409,31 +469,56 @@ ${otherName(g) ? `<p class="alt" lang="${isEnglish() ? 'zh-CN' : 'en'}">${esc(ot
 }
 
 // ---------------------------------------------------------------- compare
-function compareRow(k, geos, marks) {
-  const q = question(k), years = yearsOf(k);
-  // The latest year that includes the most of the chosen places.
-  let year = years.at(-1), most = -1;
-  for (const y of years) {
+// The year compared for one question: the one with results for the most of the chosen places, the
+// latest of those if several tie. n is how many of the chosen places it has.
+function compareYear(k, geos) {
+  let year = yearsOf(k).at(-1), most = -1;
+  for (const y of yearsOf(k)) {
     const n = geos.filter(g => wave(k, y).some(r => r.geo === g)).length;
     if (n >= most) { year = y; most = n; }
   }
+  return {k, year, n: most};
+}
+function compareRow({k, year}, geos, marks) {
+  const q = question(k);
   const list = wave(k, year), present = geos.filter(g => list.some(r => r.geo === g)), absent = geos.filter(g => !present.includes(g));
   const label = present.map(g => `${placeName(g)} ${pct(list.find(r => r.geo === g).value)}`).join(', ');
   return `<article class="cmp-row">
-<div class="cmp-q"><h3><a href="${link.topic(k, year)}">${esc(q.text)}</a></h3><p class="eyebrow">${sourceTag(sourceOf(k))} · ${esc(yearLabel(list[0]))} · ${nPlaces(list.length)}</p></div>
+<div class="cmp-q"><h3><a href="${link.topic(k, year)}">${esc(q.text)}</a></h3><p class="eyebrow">${esc(q.theme)} · ${sourceTag(sourceOf(k))} · ${esc(yearLabel(list[0]))} · ${nPlaces(list.length)}</p></div>
 <div class="cmp-plot">${strip(list, {marks, label})}</div>
-<ul class="cmp-vals">${present.map(g => `<li><i class="${marks.get(g)}" aria-hidden="true"></i>${esc(placeName(g))}<b>${pct(list.find(r => r.geo === g).value)}</b></li>`).join('')}${absent.map(g => `<li class="absent"><i aria-hidden="true"></i>${esc(placeName(g))}<span>${tr(`${year} 年未调查`, `not surveyed in ${year}`)}</span></li>`).join('')}</ul>
+<ul class="cmp-vals">${present.map(g => `<li><i class="${marks.get(g)}" aria-hidden="true"></i>${esc(placeName(g))}<b>${pct(list.find(r => r.geo === g).value)}</b></li>`).join('')}${absent.map(g => `<li class="absent"><i aria-hidden="true"></i>${esc(placeName(g))}<span>${tr('本版暂无数据', 'No data in this edition')}</span></li>`).join('')}</ul>
 </article>`;
+}
+// Questions with results for every chosen place come first; the rest are folded by how many of the
+// places they have. Within a group, questions keep their theme order.
+function compareGroups(keys, geos, marks) {
+  const items = keys.map(k => compareYear(k, geos));
+  const rowsOf = list => `<div class="panel cmp-panel">${list.map(item => compareRow(item, geos, marks)).join('')}</div>`;
+  const full = items.filter(item => item.n === geos.length);
+  const counts = unique(items.filter(item => item.n < geos.length).map(item => item.n)).sort((a, b) => b - a);
+  const note = `<p class="hint cmp-note">${tr('每个问题单独选取年份：优先选所选地区有结果最多的一年，有结果的地区数相同时取最近一年。因此各问题的年份不一定相同。', 'Each question uses its own year: the one with results for the most of your places, and the latest if several tie. So the questions can come from different years.')}</p>`;
+  const head = full.length
+    ? `<section class="cmp-group"><h2>${tr(`所选地区都有结果（${nQuestions(full.length)}）`, `Results for every place you chose (${nQuestions(full.length)})`)}</h2>${rowsOf(full)}</section>`
+    : `<p class="warn">${tr('没有哪个问题在所选地区都有结果，下面已展开有结果的地区最多的一组。', 'No question has results for every place you chose. The group with the most is open below.')}</p>`;
+  const folded = counts.map((n, i) => {
+    const list = items.filter(item => item.n === n);
+    return `<details class="cmp-group"${!full.length && i === 0 ? ' open' : ''}><summary><h2>${tr(`所选 ${geos.length} 地中 ${n} 地有结果（${nQuestions(list.length)}）`, `Results for ${n} of the ${geos.length} places (${nQuestions(list.length)})`)}</h2></summary>${rowsOf(list)}</details>`;
+  }).join('');
+  return note + head + folded;
 }
 function viewCompare({geos}) {
   const marks = new Map(geos.map((g, i) => [g, 'k' + i]));
   const chips = geos.map((g, i) => `<li class="chip"><i class="k${i}" aria-hidden="true"></i><a href="${link.place(g)}">${esc(placeName(g))}</a><a class="x" href="${link.compare(geos.filter(x => x !== g))}" aria-label="${esc(tr(`移除${placeName(g)}`, `Remove ${placeName(g)}`))}">×</a></li>`).join('');
-  const keys = indicatorKeys.filter(k => geos.some(g => byPlace.get(g).some(r => r.indicator === k)));
+  const keys = themes(indicatorKeys.filter(k => geos.some(g => byPlace.get(g).some(r => r.indicator === k)))).flatMap(t => t.keys);
   const trendKeys = keys.filter(k => yearsOf(k).length > 1 && geos.some(g => seriesOf(g, k).length > 1));
+  // One place needs no grouping by coverage: every question listed has its result.
+  const results = geos.length === 1
+    ? themes(keys).map(t => `<section class="theme-section"><h2>${esc(t.name)}</h2><div class="panel cmp-panel">${t.keys.map(k => compareRow(compareYear(k, geos), geos, marks)).join('')}</div></section>`).join('')
+    : compareGroups(keys, geos, marks);
+  const trends = trendKeys.length ? `<section class="theme-section"><h2>${tr('历年变化', 'Over the years')}</h2><div class="trend-grid">${trendKeys.map(k => `<article class="card"><p class="eyebrow">${sourceTag(sourceOf(k))} · ${yearSpan(yearsOf(k))}</p><h3><a href="${link.topic(k)}">${esc(question(k).text)}</a></h3>${trendChart(k, marks, {label: question(k).text})}<ul class="cmp-vals">${geos.filter(g => seriesOf(g, k).length).map(g => { const last = seriesOf(g, k).at(-1); return `<li><i class="${marks.get(g)}" aria-hidden="true"></i>${esc(placeName(g))}<b>${pct(last.value)}</b><span>${last.year}</span></li>`; }).join('')}</ul>${trendTable(k, geos.filter(g => seriesOf(g, k).length))}</article>`).join('')}</div><p class="hint">${tr('灰线代表同一项调查中的其他国家和地区，虚线表示调查方式发生变化。', 'Grey lines are the other countries and areas in the same survey. A dashed line marks a change of survey method.')} ${tr('某一轮没有结果时，线在该处断开。', 'A line breaks where a wave has no result for that place.')}</p></section>` : '';
   const body = !geos.length
     ? `<div class="panel empty"><p>${tr('尚未选择国家或地区。请在上方搜索并添加，最多 4 个。', 'No places chosen yet. Search above to add up to four.')}</p></div>`
-    : themes(keys).map(t => `<section class="theme-section"><h2>${esc(t.name)}</h2><div class="panel cmp-panel">${t.keys.map(k => compareRow(k, geos, marks)).join('')}</div></section>`).join('')
-      + (trendKeys.length ? `<section class="theme-section"><h2>${tr('历年变化', 'Over the years')}</h2><div class="trend-grid">${trendKeys.map(k => `<article class="card"><p class="eyebrow">${sourceTag(sourceOf(k))} · ${yearSpan(yearsOf(k))}</p><h3><a href="${link.topic(k)}">${esc(question(k).text)}</a></h3>${trendChart(k, marks, {label: question(k).text})}<ul class="cmp-vals">${geos.filter(g => seriesOf(g, k).length).map(g => { const last = seriesOf(g, k).at(-1); return `<li><i class="${marks.get(g)}" aria-hidden="true"></i>${esc(placeName(g))}<b>${pct(last.value)}</b><span>${last.year}</span></li>`; }).join('')}</ul></article>`).join('')}</div><p class="hint">${tr('灰线代表同一项调查中的其他国家和地区，虚线表示调查方式发生变化。', 'Grey lines are the other countries and areas in the same survey. A dashed line marks a change of survey method.')}</p></section>` : '');
+    : results + trends;
   return `<div class="frame page-head">
 <p class="eyebrow">${tr('并排查看', 'Side by side')}</p>
 <h1 tabindex="-1">${tr('国家和地区比较', 'Compare countries and areas')}</h1>

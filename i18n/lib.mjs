@@ -97,10 +97,11 @@ const NAMES = {
   'pct(bottom.value)': '最低值', 'pct(last.value)': '数值', 'nSurveys(coverage.get(g))': 'N 项调查',
   'nQuestions(keys.length)': 'N 个问题', 'latest': '最新年份', 'indicatorKeys.length': '问题数',
   'diffs.length': '地区数', 'dateText()': '数据日期', 'AUTHOR': '作者姓名', 'contactLink': '邮箱地址', 'rank': '名次', 'ordinal(rank)': '名次', 'month': '月份',
-  'reviewLink': '来源审核记录链接'
+  'reviewLink': '来源审核记录链接', 'names': '地区名单', 'value': '数值', 'topText': '最高部分', 'bottomText': '最低部分',
+  'pct(ends.hi)': '数值', 'geos.length': '所选地区数', 'nQuestions(full.length)': 'N 个问题', 'nQuestions(list.length)': 'N 个问题'
 };
 // Names that differ inside one function: there `year` is the earlier year of a comparison.
-const LOCAL_NAMES = {deltaText: {year: '上一年份'}};
+const LOCAL_NAMES = {deltaText: {year: '上一年份'}, compareGroups: {n: '有结果的地区数'}};
 function partsToText(parts, names, conds, where, local = {}) {
   return parts.map(p => {
     if ('t' in p) return p.t;
@@ -149,6 +150,8 @@ const PLACE = {
   aboutLabel: '方法与数据页 · 子栏目', aboutMethods: '方法与数据页 · 方法',
   aboutSources: '方法与数据页 · 来源与许可', aboutData: '方法与数据页 · 下载与引用', aboutProject: '方法与数据页 · 关于本站',
   renderFooter: '页脚', pageTitle: '浏览器标签页标题', showResults: '搜索框',
+  endText: '首页卡片与问题页 · 最高最低', rangeText: '首页 · 重点问题卡片', tiesNote: '首页 · 重点问题卡片（并列超过三地时）',
+  compareGroups: '比较页 · 分组', trendValues: '国家/地区页 · 历年结果', trendTable: '比较页 · 历年变化数据表',
   nPlaces: '通用（多处）', nSurveys: '通用（多处）', nQuestions: '通用（多处）', yearLabel: '通用（多处）'
 };
 function functionAt(src, line) {
@@ -214,7 +217,7 @@ function interfaceTexts() {
   // Labels that app.js keeps in lists rather than in tr() calls.
   const app = read('app.js');
   for (const [fn, where, re] of [['renderNav', '顶部导航', /^ *\['\w+', .*, ('[^'\\]*'), ('[^'\\]*')\],?$/dgm],
-                                  ['viewTopic', '问题页 · 右侧要点', /\[(?:top|bottom), ('[^'\\]*'), ('[^'\\]*')\]/dg]]) {
+                                  ['viewTopic', '问题页 · 右侧要点', /\[ends\.(?:top|bottom), ('[^'\\]*'), ('[^'\\]*')\]/dg]]) {
     const start = app.indexOf(`function ${fn}(`), end = app.indexOf('\n}\n', start);
     for (const m of app.slice(start, end).matchAll(re)) {
       const [zs, ze] = m.indices[1], [es, ee] = m.indices[2];
