@@ -1,8 +1,8 @@
 {
  "about": "Every text a reader sees on the AI Attitudes Atlas (https://aiattitudes.github.io/). Read i18n/README.md before changing any of it.",
- "strings_version": "689cacb48fd7",
+ "strings_version": "86cab9af60a5",
  "counts": {
-  "interface": 176,
+  "interface": 191,
   "theme": 6,
   "question": 15,
   "definition": 15,
@@ -107,6 +107,87 @@
    ]
   },
   {
+   "id": "U193",
+   "group": "interface",
+   "where": "首页卡片与问题页 · 最高最低",
+   "shown_to": "页面",
+   "zh": "{地区名单}最高（{数值}）",
+   "en": "{数值} in {地区名单}",
+   "placeholders": [
+    "{地区名单}",
+    "{数值}"
+   ]
+  },
+  {
+   "id": "U194",
+   "group": "interface",
+   "where": "首页卡片与问题页 · 最高最低",
+   "shown_to": "页面",
+   "zh": "{地区名单}最低（{数值}）",
+   "en": "{数值} in {地区名单}",
+   "placeholders": [
+    "{地区名单}",
+    "{数值}"
+   ]
+  },
+  {
+   "id": "U195",
+   "group": "interface",
+   "where": "首页卡片与问题页 · 最高最低",
+   "shown_to": "页面",
+   "zh": "{地区名单}并列最高（{数值}）",
+   "en": "{数值} in {地区名单}",
+   "placeholders": [
+    "{地区名单}",
+    "{数值}"
+   ]
+  },
+  {
+   "id": "U196",
+   "group": "interface",
+   "where": "首页卡片与问题页 · 最高最低",
+   "shown_to": "页面",
+   "zh": "{地区名单}并列最低（{数值}）",
+   "en": "{数值} in {地区名单}",
+   "placeholders": [
+    "{地区名单}",
+    "{数值}"
+   ]
+  },
+  {
+   "id": "U197",
+   "group": "interface",
+   "where": "首页 · 重点问题卡片",
+   "shown_to": "页面",
+   "zh": "{地区数} 个国家和地区的结果均为 {数值}。",
+   "en": "All {地区数} countries and areas: {数值}.",
+   "placeholders": [
+    "{地区数}",
+    "{数值}"
+   ]
+  },
+  {
+   "id": "U198",
+   "group": "interface",
+   "where": "首页 · 重点问题卡片",
+   "shown_to": "页面",
+   "zh": "在 {地区数} 个国家和地区中，{最高部分}，{最低部分}。",
+   "en": "Across {地区数} countries and areas, from {最低部分} to {最高部分}.",
+   "placeholders": [
+    "{地区数}",
+    "{最高部分}",
+    "{最低部分}"
+   ]
+  },
+  {
+   "id": "U199",
+   "group": "interface",
+   "where": "首页 · 重点问题卡片（并列超过三地时）",
+   "shown_to": "页面",
+   "zh": "查看并列名单",
+   "en": "Show the tied places"
+  },
+  {
    "id": "U011",
    "group": "interface",
    "where": "通用（多处）",
@@ -203,6 +284,30 @@
    "en": "World map of how many surveys cover each country or area"
   },
   {
+   "id": "U200",
+   "group": "interface",
+   "where": "国家/地区页 · 历年结果；比较页 · 历年变化数据表；比较页",
+   "shown_to": "页面",
+   "zh": "本版暂无数据",
+   "en": "No data in this edition"
+  },
+  {
+   "id": "U201",
+   "group": "interface",
+   "where": "比较页 · 历年变化数据表",
+   "shown_to": "页面",
+   "zh": "国家或地区",
+   "en": "Place"
+  },
+  {
+   "id": "U202",
+   "group": "interface",
+   "where": "比较页 · 历年变化数据表",
+   "shown_to": "页面",
+   "zh": "数据表",
+   "en": "Data table"
+  },
+  {
    "id": "U020",
    "group": "interface",
    "where": "搜索框",
@@ -225,21 +330,6 @@
    "shown_to": "页面",
    "zh": "查看原文",
    "en": "Original source"
-  },
-  {
-   "id": "U023",
-   "group": "interface",
-   "where": "首页 · 重点问题卡片",
-   "shown_to": "页面",
-   "zh": "在 {地区数} 个国家和地区中，{最高地区}最高（{最高值}），{最低地区}最低（{最低值}）。",
-   "en": "Across {地区数} countries and areas, from {最低值} in {最低地区} to {最高值} in {最高地区}.",
-   "placeholders": [
-    "{地区数}",
-    "{最高地区}",
-    "{最高值}",
-    "{最低地区}",
-    "{最低值}"
-   ]
   },
   {
    "id": "U024",
@@ -403,12 +493,12 @@
    "en": "Survey method changed; not compared with the previous wave"
   },
   {
-   "id": "U043",
+   "id": "U203",
    "group": "interface",
    "where": "问题页 · 排名",
    "shown_to": "页面",
-   "zh": "{上一年份} 年未调查",
-   "en": "Not surveyed in {上一年份}",
+   "zh": "{上一年份} 年本版暂无数据",
+   "en": "No {上一年份} result in this edition",
    "placeholders": [
     "{上一年份}"
    ]
@@ -432,6 +522,22 @@
    "shown_to": "页面",
    "zh": "调查范围",
    "en": "Coverage"
+  },
+  {
+   "id": "U204",
+   "group": "interface",
+   "where": "问题页",
+   "shown_to": "页面",
+   "zh": "各地结果",
+   "en": "Every place"
+  },
+  {
+   "id": "U205",
+   "group": "interface",
+   "where": "问题页",
+   "shown_to": "页面",
+   "zh": "所有国家和地区的结果相同",
+   "en": "The same in all of them"
   },
   {
    "id": "U046",
@@ -731,14 +837,43 @@
    "en": "Results"
   },
   {
-   "id": "U079",
+   "id": "U206",
    "group": "interface",
-   "where": "比较页",
+   "where": "比较页 · 分组",
    "shown_to": "页面",
-   "zh": "{年份} 年未调查",
-   "en": "not surveyed in {年份}",
+   "zh": "每个问题单独选取年份：优先选所选地区有结果最多的一年，有结果的地区数相同时取最近一年。因此各问题的年份不一定相同。",
+   "en": "Each question uses its own year: the one with results for the most of your places, and the latest if several tie. So the questions can come from different years."
+  },
+  {
+   "id": "U207",
+   "group": "interface",
+   "where": "比较页 · 分组",
+   "shown_to": "页面",
+   "zh": "所选地区都有结果（{N 个问题}）",
+   "en": "Results for every place you chose ({N 个问题})",
    "placeholders": [
-    "{年份}"
+    "{N 个问题}"
+   ]
+  },
+  {
+   "id": "U208",
+   "group": "interface",
+   "where": "比较页 · 分组",
+   "shown_to": "页面",
+   "zh": "没有哪个问题在所选地区都有结果，下面已展开有结果的地区最多的一组。",
+   "en": "No question has results for every place you chose. The group with the most is open below."
+  },
+  {
+   "id": "U209",
+   "group": "interface",
+   "where": "比较页 · 分组",
+   "shown_to": "页面",
+   "zh": "所选 {所选地区数} 地中 {有结果的地区数} 地有结果（{N 个问题}）",
+   "en": "Results for {有结果的地区数} of the {所选地区数} places ({N 个问题})",
+   "placeholders": [
+    "{所选地区数}",
+    "{有结果的地区数}",
+    "{N 个问题}"
    ]
   },
   {
@@ -751,14 +886,6 @@
    "placeholders": [
     "{地区名}"
    ]
-  },
-  {
-   "id": "U081",
-   "group": "interface",
-   "where": "比较页",
-   "shown_to": "页面",
-   "zh": "尚未选择国家或地区。请在上方搜索并添加，最多 4 个。",
-   "en": "No places chosen yet. Search above to add up to four."
   },
   {
    "id": "U082",
@@ -775,6 +902,22 @@
    "shown_to": "页面",
    "zh": "灰线代表同一项调查中的其他国家和地区，虚线表示调查方式发生变化。",
    "en": "Grey lines are the other countries and areas in the same survey. A dashed line marks a change of survey method."
+  },
+  {
+   "id": "U210",
+   "group": "interface",
+   "where": "比较页",
+   "shown_to": "页面",
+   "zh": "某一轮没有结果时，线在该处断开。",
+   "en": "A line breaks where a wave has no result for that place."
+  },
+  {
+   "id": "U081",
+   "group": "interface",
+   "where": "比较页",
+   "shown_to": "页面",
+   "zh": "尚未选择国家或地区。请在上方搜索并添加，最多 4 个。",
+   "en": "No places chosen yet. Search above to add up to four."
   },
   {
    "id": "U084",

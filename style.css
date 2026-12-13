@@ -166,9 +166,6 @@ h1[tabindex="-1"]:focus, main:focus { outline: none; }
 .tag b { color: var(--ink); }
 .tag.above { bottom: calc(50% + 10px); }
 .tag.below { top: calc(50% + 10px); }
-.tag.flip { transform: translateX(-100%); }
-.tag:not(.flip) { transform: translateX(-4px); }
-.tag.flip { margin-left: 4px; }
 .axis { position: relative; height: 16px; margin: 2px 6px 0; font-size: .72rem; color: var(--muted); }
 .axis span { position: absolute; top: 0; transform: translateX(-50%); }
 .axis span:nth-child(1) { left: 0; transform: none; }
@@ -189,6 +186,14 @@ h1[tabindex="-1"]:focus, main:focus { outline: none; }
 .trend .hi { stroke: var(--c); stroke-width: 2.5; }
 .trend .brk { stroke-dasharray: 4 4; }
 .pt { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px #fff; transform: translate(-50%, -50%); z-index: 2; }
+/* A dot shows its value on hover, focus or tap; the wider ::before makes it easier to tap. */
+.pt { cursor: default; outline: none; }
+.pt::before { content: ""; position: absolute; inset: -9px; border-radius: 50%; }
+.pt:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--c); }
+.pt:is(:hover, :focus)::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 5; padding: 3px 8px; border-radius: 6px; background: var(--ink); color: #fff; font-size: .74rem; font-weight: 600; white-space: nowrap; pointer-events: none; }
+.pt.tip-left:is(:hover, :focus)::after { left: auto; right: -4px; transform: none; }
+.pt.tip-right:is(:hover, :focus)::after { left: -4px; transform: none; }
+.pt:is(:hover, :focus) { z-index: 4; }
 .pt-tag { position: absolute; transform: translate(-50%, calc(-100% - 9px)); font-size: .76rem; font-weight: 650; color: var(--ink); white-space: nowrap; background: rgba(255, 255, 255, .85); padding: 0 3px; border-radius: 3px; z-index: 3; }
 .pt-tag.first { transform: translate(-6px, calc(-100% - 9px)); }
 .pt-tag.last { transform: translate(calc(-100% + 6px), calc(-100% - 9px)); }
@@ -268,6 +273,19 @@ details summary { cursor: pointer; font-weight: 600; color: var(--link); }
 .mini-trend h4 { font-size: .8rem; color: var(--muted); font-weight: 600; margin-top: 4px; }
 .mini-trend .trend { padding-bottom: 22px; }
 .mini-trend .trend .plot { height: 110px; }
+.trend-values { list-style: none; margin: 0 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: .84rem; color: var(--muted); }
+.trend-values b { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+.trend-values .none span { font-size: .8rem; }
+.trend-table { margin-top: 8px; font-size: .84rem; }
+.trend-table summary { cursor: pointer; color: var(--link); font-size: .84rem; }
+.trend-table .table-scroll { overflow-x: auto; margin-top: 6px; }
+.trend-table table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.trend-table :is(th, td) { padding: 4px 12px 4px 0; text-align: left; border-bottom: 1px solid var(--rule-soft); white-space: nowrap; }
+.trend-table thead th { color: var(--muted); font-weight: 600; }
+.trend-table tbody th { font-weight: 600; color: var(--ink-2); }
+.ties { margin-top: 4px; font-size: .86rem; color: var(--ink-2); }
+.ties summary { cursor: pointer; color: var(--link); }
+.ties p { margin-top: 4px; }
 .more-info summary { font-size: .88rem; }
 .src-detail { display: flex; flex-direction: column; gap: 2px; font-size: .86rem; color: var(--ink-2); padding: 10px 0 2px; }
 .src-detail + .src-detail { border-top: 1px solid var(--rule-soft); margin-top: 8px; }
@@ -283,6 +301,16 @@ details summary { cursor: pointer; font-weight: 600; color: var(--link); }
 .chip-add { flex: 1 1 260px; max-width: 340px; }
 .chip-add .search input { height: 44px; }
 .cmp-panel { padding: 4px 22px; }
+.cmp-note { margin: 18px 0 0; max-width: 60em; }
+.cmp-group { padding: 22px 0 4px; }
+.cmp-group h2 { font-size: 1.2rem; margin-bottom: 14px; }
+details.cmp-group > summary { cursor: pointer; list-style: none; }
+details.cmp-group > summary::-webkit-details-marker { display: none; }
+details.cmp-group > summary h2 { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 0; }
+details.cmp-group > summary h2::before { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .15s; }
+details.cmp-group[open] > summary h2::before { transform: rotate(45deg); }
+details.cmp-group[open] > summary { margin-bottom: 14px; }
+.cmp-group + .cmp-group, .cmp-group + .theme-section { border-top: 1px solid var(--rule); margin-top: 18px; }
 .cmp-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.5fr) minmax(0, .9fr); gap: 12px 28px; align-items: center; padding: 18px 0; }
 .cmp-row + .cmp-row { border-top: 1px solid var(--rule-soft); }
 .cmp-q h3 { font-size: 1rem; margin-bottom: 4px; }
