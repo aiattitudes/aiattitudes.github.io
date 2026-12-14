@@ -13,7 +13,10 @@ function updatePageLanguage() {
   document.querySelector('.skip').textContent = tr('跳到正文', 'Skip to content');
   document.querySelector('.brand').setAttribute('aria-label', tr('全球 AI 态度图谱首页', 'AI Attitudes Atlas home'));
   document.querySelector('.brand b').textContent = tr('全球 AI 态度图谱', 'AI Attitudes Atlas');
-  document.querySelector('.brand small').textContent = tr('AI Attitudes Atlas', '全球 AI 态度图谱');
+  // The Chinese page shows the English name under its own; the English page shows its name alone.
+  const subtitle = document.querySelector('.brand small');
+  subtitle.textContent = 'AI Attitudes Atlas';
+  subtitle.hidden = language() === 'en';
   document.querySelector('#nav').setAttribute('aria-label', tr('网站导航', 'Main sections'));
 }
 let savedLanguage = null;
