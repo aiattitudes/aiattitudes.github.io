@@ -1,8 +1,8 @@
 {
  "about": "Every text a reader sees on the AI Attitudes Atlas (https://aiattitudes.github.io/). Read i18n/README.md before changing any of it.",
- "strings_version": "0aff7e7b3c1c",
+ "strings_version": "85e85ab8e873",
  "counts": {
-  "interface": 190,
+  "interface": 191,
   "theme": 6,
   "question": 15,
   "definition": 15,
@@ -1177,7 +1177,7 @@
    "en": "Years and waves"
   },
   {
-   "id": "U211",
+   "id": "U215",
    "group": "interface",
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
@@ -1185,21 +1185,20 @@
    "en": "Years refer to the end of fieldwork or to the reference period. Before reading a trend, check the original report for changes in sample coverage, survey method or wording. Charts mark a change of survey method with a dashed line. Small countries and areas appear on the map as dots. The UK page keeps each survey’s own geography, Great Britain or the United Kingdom."
   },
   {
-   "id": "U212",
+   "id": "U216",
    "group": "interface",
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
-   "zh": "OECD 正式报告",
+   "zh": "OECD 正式结果",
    "en": "OECD official results"
   },
   {
-   "id": "U213",
+   "id": "U217",
    "group": "interface",
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
-   "note": "OECD 数据的年份标签",
-   "zh": "OECD 数据来自 2026 年 12 月发布的“全球 AI 经济调查”（Global Economic Survey on AI）正式报告（OECD 人工智能文件第 71 号），图 10 的 A 部分。这些数值取代了 2026 年 11 月 18 日 PIIE 会议发布的初步结果，两者相差不超过 0.2 个百分点。",
-   "en": "The OECD figures come from the official paper on the Global Economic Survey on AI (OECD Artificial Intelligence Papers, No. 71, December 2026), figure 10, panel A. They replace preliminary results presented at PIIE on November 18, 2026, which differed by at most 0.2 points."
+   "zh": "OECD 数据来自 2026 年 12 月发布的“全球 AI 经济调查”（Global Economic Survey on AI）正式报告（OECD 人工智能文件第 71 号）图 10 的 A 部分。这些数值取代了 2026 年 11 月 18 日 Filiz Unsal 在 PIIE 会议上发布的初步结果，两者相差不超过 0.2 个百分点。",
+   "en": "The OECD figures come from the official report on the Global Economic Survey on AI (OECD Artificial Intelligence Papers, No. 71, December 2026), figure 10, panel A. They replace the preliminary results Filiz Unsal presented at PIIE on November 18, 2026, which differed by at most 0.2 points."
   },
   {
    "id": "U099",
@@ -1208,6 +1207,14 @@
    "shown_to": "页面",
    "zh": "查看原图",
    "en": "View the chart"
+  },
+  {
+   "id": "U218",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "PIIE 会议议程",
+   "en": "PIIE conference program"
   },
   {
    "id": "U101",
@@ -1473,7 +1480,7 @@
    "en": "How the figure was obtained; whether the method changed before this wave (1 = yes); other details."
   },
   {
-   "id": "U214",
+   "id": "U219",
    "group": "interface",
    "where": "方法与数据页 · 下载与引用",
    "shown_to": "页面",
@@ -2987,7 +2994,7 @@
    ]
   },
   {
-   "id": "D096",
+   "id": "D100",
    "group": "detail",
    "where": "调查细节 · 调查时间（OECD，7 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
@@ -3251,7 +3258,7 @@
    ]
   },
   {
-   "id": "D097",
+   "id": "D101",
    "group": "detail",
    "where": "调查细节 · 说明（OECD，7 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
