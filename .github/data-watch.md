@@ -55,7 +55,7 @@ After transcribing, have a second, independent reading made: start a subagent wi
    - the table that `add-rows.mjs` printed;
    - the summary from `validate.mjs --compare`;
    - anything the second reading disagreed on;
-   - what the reviewer should check, including the reuse terms of each new publication and that the private master file gets the same rows.
+   - what the reviewer should check, including the reuse terms of each new publication.
 10. For candidates, and for surveys that could not be checked, add one comment to the open "Data watch" issue, or open it if there is none, listing only candidates not already listed there.
 11. If every survey was checked and nothing is new, change nothing and open nothing.
 

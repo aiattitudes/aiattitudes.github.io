@@ -136,7 +136,7 @@ const keys = new Map(), sourcesOf = new Map(), projectsOf = new Map();
 for (const {line, r} of rows) {
   for (const c of COLUMNS) if (!OPTIONAL.has(c) && !r[c].trim()) error(`${c} is empty (${keyOf(r)}).`, 'observations.csv', line);
   for (const c of CODES) if (r[c] !== r[c].trim()) error(`${c} ${quote(r[c])} has spaces at its start or end.`, 'observations.csv', line);
-  if (r.public !== '1') error(`public is ${quote(r.public)} (${keyOf(r)}). This file holds the public edition only: every row must have public = 1. Keep withheld observations in the private master.`, 'observations.csv', line);
+  if (r.public !== '1') error(`public is ${quote(r.public)} (${keyOf(r)}). This file holds the public edition only: every row must have public = 1. Leave out observations that cannot be published.`, 'observations.csv', line);
   if (r.value.trim() && !(Number.isFinite(Number(r.value)) && Number(r.value) >= 0 && Number(r.value) <= 100)) error(`value ${quote(r.value)} is not a percentage from 0 to 100 (${keyOf(r)}).`, 'observations.csv', line);
   if (r.year.trim() && !/^(19|20)\d\d$/.test(r.year)) error(`year ${quote(r.year)} is not a four-digit year (${keyOf(r)}).`, 'observations.csv', line);
   if (!['0', '1'].includes(r.breakBefore)) error(`breakBefore must be 0 or 1, not ${quote(r.breakBefore)} (${keyOf(r)}).`, 'observations.csv', line);
@@ -272,33 +272,28 @@ else {
   const reviewRows = [], reviewed = new Set();
   let total = null, intro = null, asOf = null;
   review.forEach((l, n) => {
-    const row = l.match(/^\| ([^|*]+?) \| (\d+) \| (\d+) \|/);
-    if (row) reviewRows.push({name: row[1], master: Number(row[2]), pub: Number(row[3]), line: n + 1});
-    const t = l.match(/^\| \*\*Total\*\* \| \*\*(\d+)\*\* \| \*\*(\d+)\*\* \| \*\*(\d+) held/);
-    if (t) total = {master: Number(t[1]), pub: Number(t[2]), held: Number(t[3]), line: n + 1};
-    const i = l.match(/The research master contains (\d+) observations from (\w+) projects\. This release includes (\d+)\./);
-    if (i) intro = {master: Number(i[1]), projects: toNumber(i[2]), pub: Number(i[3]), line: n + 1};
+    const row = l.match(/^\| ([^|*]+?) \| (\d+) \|/);
+    if (row) reviewRows.push({name: row[1], rows: Number(row[2]), line: n + 1});
+    const t = l.match(/^\| \*\*Total\*\* \| \*\*(\d+)\*\* \|/);
+    if (t) total = {rows: Number(t[1]), line: n + 1};
+    const i = l.match(/The atlas contains (\d+) observations from (\w+) projects\./);
+    if (i) intro = {rows: Number(i[1]), projects: toNumber(i[2]), line: n + 1};
     const d = l.match(/as of (\d{1,2}\/\d{1,2}\/\d{4})/);
     if (d) asOf = {date: d[1], line: n + 1};
   });
-  for (const {name, master, pub, line} of reviewRows) {
+  for (const {name, rows, line} of reviewRows) {
     const source = REVIEW_NAMES[name];
     if (!source) { error(`Source_Reuse_Review.md table row ${quote(name)} matches no survey. Add the name to REVIEW_NAMES in validate.mjs.`, 'Source_Reuse_Review.md', line); continue; }
     reviewed.add(source);
     const rowCount = count(data, r => r.source === source);
-    if (pub !== rowCount) error(`Source_Reuse_Review.md gives ${pub} public rows for ${name}; observations.csv has ${rowCount}.`, 'Source_Reuse_Review.md', line);
-    if (master < pub) error(`Source_Reuse_Review.md gives ${name} fewer master rows (${master}) than public rows (${pub}).`, 'Source_Reuse_Review.md', line);
+    if (rows !== rowCount) error(`Source_Reuse_Review.md gives ${rows} rows for ${name}; observations.csv has ${rowCount}.`, 'Source_Reuse_Review.md', line);
   }
   for (const s of used('source')) if (reviewRows.length && !reviewed.has(s)) error(`Source_Reuse_Review.md table has no row for survey ${s}. Review the source's notice before publishing it.`, 'Source_Reuse_Review.md');
   if (total) {
-    const master = reviewRows.reduce((n, r) => n + r.master, 0);
-    if (total.pub !== stats.rows) error(`Source_Reuse_Review.md total gives ${total.pub} public rows; observations.csv has ${stats.rows}.`, 'Source_Reuse_Review.md', total.line);
-    if (total.master !== master) error(`Source_Reuse_Review.md total gives ${total.master} master rows; its table rows add up to ${master}.`, 'Source_Reuse_Review.md', total.line);
-    if (total.held !== total.master - total.pub) error(`Source_Reuse_Review.md says ${total.held} held; its totals differ by ${total.master - total.pub}.`, 'Source_Reuse_Review.md', total.line);
+    if (total.rows !== stats.rows) error(`Source_Reuse_Review.md total gives ${total.rows} rows; observations.csv has ${stats.rows}.`, 'Source_Reuse_Review.md', total.line);
   } else if (reviewRows.length) warn('Source_Reuse_Review.md has no **Total** row in the expected form, so its totals were not checked.', 'Source_Reuse_Review.md');
   if (intro && total) {
-    if (intro.master !== total.master) error(`Source_Reuse_Review.md introduction gives ${intro.master} master observations; the table total is ${total.master}.`, 'Source_Reuse_Review.md', intro.line);
-    if (intro.pub !== stats.rows) error(`Source_Reuse_Review.md introduction says this release includes ${intro.pub}; observations.csv has ${stats.rows}.`, 'Source_Reuse_Review.md', intro.line);
+    if (intro.rows !== stats.rows) error(`Source_Reuse_Review.md introduction gives ${intro.rows} observations; observations.csv has ${stats.rows}.`, 'Source_Reuse_Review.md', intro.line);
     if (intro.projects !== reviewRows.length) error(`Source_Reuse_Review.md introduction counts ${intro.projects < 0 ? 'an unreadable number of' : intro.projects} projects; its table has ${reviewRows.length}.`, 'Source_Reuse_Review.md', intro.line);
   }
   if (asOf && dataDate && asOf.date !== usDate(dataDate))
