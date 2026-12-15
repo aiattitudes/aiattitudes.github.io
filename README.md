@@ -12,14 +12,14 @@ To preview a checkout, run `python3 -m http.server 8000` and open `http://localh
 
 ### Updating the data
 
-1. Export the public rows from the private master to `observations.csv`. Keep the master and withheld rows out of this repository.
+1. Add or change rows in `observations.csv`, the only copy of the data; its git history and the releases keep every earlier edition. New rows are easiest to add with `add-rows.mjs` (below).
 2. Update `catalog.json`, `details.zh.json` and `geography.json` for new surveys, questions, notes and places, as described under [Comparability and updates](#comparability-and-updates). Give each new question a plain-language wording in Chinese and English under `questions` in `catalog.json`; `featured` lists the questions shown on the overview page. Set `updated` in `catalog.json` to the data date of the new edition. The website, the single-file edition and the release name all take the date from there.
 3. Run `node validate.mjs --compare origin/main`. It checks the files against one another, reports any count in this README or `Source_Reuse_Review.md` that no longer matches the CSV, and summarizes added, removed and changed rows.
 4. Commit to a branch and open a pull request. The **Data checks and build** workflow repeats the check, marks problems on the changed files and shows the change summary on its run page. Merge once it passes.
 
 Merging to `main` publishes the website. A push made directly to `main` is published at once, before any check runs, so make data changes through a pull request. After each push to `main`, the same workflow (`.github/workflows/site.yml`) rebuilds the [downloadable single-file edition](https://aiattitudes.github.io/standalone.html) with `node build.mjs` and commits `standalone.html` when it changes, together with `i18n/strings.json` (see [Wording and translation](#wording-and-translation)). When the data pass the check and their date has no release yet, it also publishes a `data-YYYY-MM-DD` [release](https://github.com/aiattitudes/aiattitudes.github.io/releases). The release attaches the CSV, the single-file edition and both documents, and its notes list the changes since the previous release.
 
-New rows can also be added without the master: `node add-rows.mjs new-rows.json` appends rows given as JSON, copies the stable fields from the survey's earlier rows and refuses duplicates. Add the same rows to the master afterwards.
+`node add-rows.mjs new-rows.json` appends rows given as JSON, copies the stable fields from the survey's earlier rows and refuses duplicates.
 
 ### Automatic data watch
 
@@ -53,20 +53,20 @@ Every text a reader sees, in Chinese and English, is listed in [`i18n/strings.js
 | `year`, `year_basis`, `period` | Comparison year, how it was assigned and the available fieldwork window or reference date. Some sources provide only a multi-country fieldwork window. |
 | `value`, `base` | Published percentage on a 0–100 scale and the population in its denominator. Retain source precision. |
 | `method`, `breakBefore`, `note` | Calculation or transcription method, flag for a comparability break before this wave (1 = yes), and source-specific details. Gallup adoption adds three published frequency categories rounded to one decimal place. Other public estimates are transcribed as reported. |
-| `source_type` | Identifies survey publications and figures compiled across surveys. The master additionally identifies one secondary report. |
-| `url`, `credit`, `reuse`, `terms_url`, `public` | Original evidence, attribution, reuse classification, applicable notice or license, and inclusion in this public edition (1). |
+| `source_type` | Identifies survey publications and figures compiled across surveys. |
+| `url`, `credit`, `reuse`, `terms_url`, `public` | Original evidence, attribution, reuse classification, applicable notice or license, and an inclusion flag, which is 1 for every row. |
 
 ## Comparability and updates
 
 The atlas displays 中国台湾 / Taiwan, China (TWN), following the English short name in the [World Bank WDI glossary](https://databank.worldbank.org/metadataglossary/world-development-indicators/country/TWN). Survey details and the CSV retain the geographic labels used by each source.
 
-Compare countries within the same survey item. The dashboard preserves the published percentages and weights implicit in them. It computes no pooled global average or composite acceptance score. The overview's map shows how many surveys cover each country or area, and each question has its own map for one survey year. Blank comparisons indicate unavailable observations, including figures withheld from this edition. A reported zero remains zero.
+Compare countries within the same survey item. The dashboard preserves the published percentages and weights implicit in them. It computes no pooled global average or composite acceptance score. The overview's map shows how many surveys cover each country or area, and each question has its own map for one survey year. Blank comparisons indicate unavailable observations. A reported zero remains zero.
 
-Ipsos fielded its earliest wave in late 2021 and published it in 2022. Its online samples in some markets represent a more urban and connected population. India changed survey mode in 2026. Great Britain and the United Kingdom share a dashboard profile but retain their survey-specific labels. The mainland China 2025 Ipsos cell is blank in the public edition.
+Ipsos fielded its earliest wave in late 2021 and published it in 2022. Its online samples in some markets represent a more urban and connected population. India changed survey mode in 2026. Great Britain and the United Kingdom share a dashboard profile but retain their survey-specific labels. Ipsos published no mainland China results for 2023 or 2025, so those cells are blank.
 
 The Melbourne study pools responses across four randomly assigned AI contexts and reports three distinct measures for each of 47 countries. Eurobarometer asks about robots and AI together and includes employed and non-employed respondents. The IDB figure combines 16 AmericasBarometer samples with a separate Barbados survey using the same module. CNNIC uses the total population as its denominator. Its later threshold estimate cannot be plotted as an exact percentage.
 
-To add a wave, preserve one row per project, question, geography and wave. Record the exact source, dates, denominator, precision and any change in method. Check the source notice for the new material. Update Chinese and English labels in `catalog.json` and add translated sample, period and calculation notes to `details.zh.json` for new questions or surveys and `geography.json` for newly covered places. Keep private master files outside the web root. The map uses [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) public-domain geography.
+To add a wave, preserve one row per project, question, geography and wave. Record the exact source, dates, denominator, precision and any change in method. Check the source notice for the new material. Update Chinese and English labels in `catalog.json` and add translated sample, period and calculation notes to `details.zh.json` for new questions or surveys and `geography.json` for newly covered places. The map uses [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) public-domain geography.
 
 Gallup is a single dated release. Ever-use percentages use all adults; help and trust use adults aware of AI. Only the selected countries reported in the original are available for help and trust.
 

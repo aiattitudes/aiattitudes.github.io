@@ -1,6 +1,6 @@
 {
  "about": "Every text a reader sees on the AI Attitudes Atlas (https://aiattitudes.github.io/). Read i18n/README.md before changing any of it.",
- "strings_version": "85e85ab8e873",
+ "strings_version": "2d79e6819b1c",
  "counts": {
   "interface": 191,
   "theme": 6,
@@ -1141,8 +1141,8 @@
    "group": "interface",
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
-   "zh": "每项数据来源收录前均须核对使用条款，据此确定收录的数据及署名方式。仅见于二手报告的数据不纳入公开版。",
-   "en": "Before a source is added, its terms are checked to decide which figures to include and how to credit them. Figures found only in secondary reports stay out of the public edition."
+   "zh": "每项数据来源收录前均须核对使用条款，据此确定收录的数据及署名方式。仅见于二手报告的数据不予收录。",
+   "en": "Before a source is added, its terms are checked to decide which figures to include and how to credit them. Figures found only in secondary reports are not included."
   },
   {
    "id": "U156",
@@ -1229,8 +1229,8 @@
    "group": "interface",
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
-   "zh": "公开版仅收录来源审核时选定的数据。CNNIC 后来根据平台数据测算，2026 年上半年生成式 AI 用户占总人口的比例“超过 50%”。该数值仅为下限，无法作为确切比例绘图。",
-   "en": "This edition shows only the figures selected in the source review. From platform data, CNNIC separately reported that generative AI users exceeded 50% of the population in the first half of 2026. That is a lower bound, which cannot be plotted as an exact share."
+   "zh": "图谱仅收录来源审核时选定的数据。CNNIC 后来根据平台数据测算，2026 年上半年生成式 AI 用户占总人口的比例“超过 50%”。该数值仅为下限，无法作为确切比例绘图。",
+   "en": "The atlas shows only the figures selected in the source review. From platform data, CNNIC separately reported that generative AI users exceeded 50% of the population in the first half of 2026. That is a lower bound, which cannot be plotted as an exact share."
   },
   {
    "id": "U103",
@@ -1492,8 +1492,8 @@
    "group": "interface",
    "where": "方法与数据页 · 下载与引用",
    "shown_to": "页面",
-   "zh": "原文链接、署名、使用条款类别、条款链接，以及是否纳入公开版（1 表示是）。",
-   "en": "Original link, credit, reuse category, terms link, and inclusion in this public edition (1 = yes)."
+   "zh": "原文链接、署名、使用条款类别、条款链接，以及收录标记（每一行均为 1）。",
+   "en": "Original link, credit, reuse category, terms link, and an inclusion flag, which is 1 for every row."
   },
   {
    "id": "U175",
