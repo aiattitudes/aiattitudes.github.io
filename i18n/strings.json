@@ -1,13 +1,13 @@
 {
  "about": "Every text a reader sees on the AI Attitudes Atlas (https://aiattitudes.github.io/). Read i18n/README.md before changing any of it.",
- "strings_version": "2d79e6819b1c",
+ "strings_version": "fce77b13ded6",
  "counts": {
   "interface": 191,
   "theme": 6,
   "question": 15,
   "definition": 15,
   "survey": 27,
-  "detail": 95,
+  "detail": 105,
   "place": 86
  },
  "items": [
@@ -1889,8 +1889,8 @@
    "key": "trustai",
    "where": "问题页大标题下方的一句说明",
    "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
-   "zh": "采用由七道题组成的信任意愿量表，统计一定程度上愿意、基本愿意或完全愿意信任 AI 系统的受访者比例。",
-   "en": "Share somewhat, mostly or completely willing to trust AI systems, on a seven-item scale."
+   "zh": "采用由多道题组成的信任意愿量表（2025 年七道题，2022 年八道题），统计一定程度上愿意、基本愿意或完全愿意信任 AI 系统的受访者比例。",
+   "en": "Share somewhat, mostly or completely willing to trust AI systems, on a multi-item scale (seven items in 2025, eight in 2022)."
   },
   {
    "id": "Q08a",
@@ -2109,8 +2109,8 @@
    "group": "survey",
    "key": "melbourne",
    "where": "Melbourne × KPMG · 介绍：方法与数据页的来源卡片",
-   "zh": "在线调查于 2024 年 11 月至 2025 年 1 月开展。每位受访者被随机分配至四种 AI 应用场景之一：一般意义上的 AI、生成式 AI、医疗和人力资源。图谱采用四种场景的合并结果。信任意愿和接受度分别采用不同的量表和判定标准。",
-   "en": "Online survey, November 2024 to January 2025. Each respondent was assigned one of four AI contexts at random: AI in general, generative AI, healthcare or human resources. The atlas uses the pooled results. Trust and acceptance each have their own scale and threshold."
+   "zh": "在线调查于 2024 年 11 月至 2025 年 1 月开展。每位受访者被随机分配至四种 AI 应用场景之一：一般意义上的 AI、生成式 AI、医疗和人力资源。图谱采用四种场景的合并结果。信任意愿和接受度分别采用不同的量表和判定标准。此前昆士兰大学与毕马威于 2022 年 9 月至 10 月在 17 个国家开展了同一系列的调查，采用五种应用场景和八道题的信任量表，图谱收录其中的信任意愿和接受度，并在这些国家 2025 年的数据前标注断点。",
+   "en": "Online survey, November 2024 to January 2025. Each respondent was assigned one of four AI contexts at random: AI in general, generative AI, healthcare or human resources. The atlas uses the pooled results. Trust and acceptance each have their own scale and threshold. An earlier study in the series, by the University of Queensland and KPMG, surveyed 17 countries in September and October 2022 with five AI applications and an eight-item trust scale; the atlas includes its trust and acceptance figures and marks a break before 2025 in those countries."
   },
   {
    "id": "S4a",
@@ -2205,8 +2205,8 @@
    "group": "survey",
    "key": "cnnic",
    "where": "CNNIC · 介绍：方法与数据页的来源卡片",
-   "zh": "采用第 57 次统计报告公布的 2025 年末生成式 AI 用户占总人口的比例。CNNIC 后续根据平台数据测算了 2026 年上半年的情况，但仅公布“超过 50%”这一下限，详见下方“补充说明”。",
-   "en": "The 57th report gives generative AI users at the end of 2025 as a share of the total population. A later platform-based estimate for the first half of 2026 gives only a lower bound."
+   "zh": "采用第 55 次和第 57 次统计报告公布的 2024 年末和 2025 年末生成式 AI 用户占总人口的比例。CNNIC 后续根据平台数据测算了 2026 年上半年的情况，但仅公布“超过 50%”这一下限，详见下方“补充说明”。",
+   "en": "The 55th and 57th reports give generative AI users at the end of 2024 and 2025 as a share of the total population. A later platform-based estimate for the first half of 2026 gives only a lower bound."
   },
   {
    "id": "S8a",
@@ -2259,7 +2259,7 @@
   {
    "id": "D001",
    "group": "detail",
-   "where": "调查细节 · 受访人群（CNNIC，1 条数据）",
+   "where": "调查细节 · 受访人群（CNNIC，2 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "中国大陆总人口",
    "en": "Users as a share of the total population of mainland China.",
@@ -2620,6 +2620,17 @@
    ]
   },
   {
+   "id": "D102",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（Melbourne × KPMG，34 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "成年人在线研究样本，每国约 1,000 人，按年龄、性别和地区与全国人口匹配；合并五种随机分配的 AI 应用场景的调查结果",
+   "en": "Adult online research panel, about 1,000 per country, representative by age, gender and region; five randomly assigned AI applications pooled.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
    "id": "D034",
    "group": "detail",
    "where": "调查细节 · 受访人群（OECD，7 条数据）",
@@ -2670,6 +2681,17 @@
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "18 岁及以上居民，采用固定电话和移动电话双抽样框开展电话调查（样本量 2,142）",
    "en": "Residents aged 18+; dual-frame telephone survey, N=2,142.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D103",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（CNNIC，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2024 年 12 月",
+   "en": "December 2024",
    "fixed": [
     "en"
    ]
@@ -2994,6 +3016,17 @@
    ]
   },
   {
+   "id": "D104",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（Melbourne × KPMG，34 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2022 年 9 月至 10 月",
+   "en": "September – October 2022",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
    "id": "D100",
    "group": "detail",
    "where": "调查细节 · 调查时间（OECD，7 条数据）",
@@ -3055,6 +3088,17 @@
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "2025 年 7 月 28 日至 9 月 1 日",
    "en": "Jul 28 – Sep 1, 2025",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D105",
+   "group": "detail",
+   "where": "调查细节 · 说明（CNNIC，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "第 55 次统计报告第 43 页（PDF 第 49 页）：用户规模 2.49 亿人，占整体人口的 17.7%。数据为年末人口口径的估算结果。",
+   "en": "55th Statistical Report, p. 43 (PDF p. 49): 249 million users, 17.7% of the total population. End-of-year population estimate.",
    "fixed": [
     "en"
    ]
@@ -3183,7 +3227,7 @@
   {
    "id": "D085",
    "group": "detail",
-   "where": "调查细节 · 说明（Melbourne × KPMG，43 条数据）",
+   "where": "调查细节 · 说明（Melbourne × KPMG，28 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "报告第 32 页图 13。“高度接受”指高度或完全接受或认可所分配场景中的 AI 应用，不包括中等程度的接受。",
    "en": "Figure 13, p. 32. High acceptance includes highly or completely accepting/approving use of the assigned AI application. Moderate acceptance is excluded.",
@@ -3192,12 +3236,23 @@
    ]
   },
   {
-   "id": "D086",
+   "id": "D106",
+   "group": "detail",
+   "where": "调查细节 · 说明（Melbourne × KPMG，15 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "报告第 32 页图 13。“高度接受”指高度或完全接受或认可所分配场景中的 AI 应用，不包括中等程度的接受。断点：2022 年那一轮合并了五种 AI 应用场景。",
+   "en": "Figure 13, p. 32. High acceptance includes highly or completely accepting/approving use of the assigned AI application. Moderate acceptance is excluded. Break: the 2022 wave pooled five AI applications.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D107",
    "group": "detail",
    "where": "调查细节 · 说明（Melbourne × KPMG，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "报告第 32 页图 13。“高度接受”指高度或完全接受或认可所分配场景中的 AI 应用，不包括中等程度的接受。样本不含约旦河西岸的定居点。",
-   "en": "Figure 13, p. 32. High acceptance includes highly or completely accepting/approving use of the assigned AI application. Moderate acceptance is excluded. The sample excluded West Bank settlements.",
+   "zh": "报告第 32 页图 13。“高度接受”指高度或完全接受或认可所分配场景中的 AI 应用，不包括中等程度的接受。样本不含约旦河西岸的定居点。断点：2022 年那一轮合并了五种 AI 应用场景。",
+   "en": "Figure 13, p. 32. High acceptance includes highly or completely accepting/approving use of the assigned AI application. Moderate acceptance is excluded. The sample excluded West Bank settlements. Break: the 2022 wave pooled five AI applications.",
    "fixed": [
     "en"
    ]
@@ -3205,7 +3260,7 @@
   {
    "id": "D087",
    "group": "detail",
-   "where": "调查细节 · 说明（Melbourne × KPMG，3 条数据）",
+   "where": "调查细节 · 说明（Melbourne × KPMG，2 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "报告第 32 页图 13。“高度接受”指高度或完全接受或认可所分配场景中的 AI 应用，不包括中等程度的接受。样本中城市居民占比高于全国水平。",
    "en": "Figure 13, p. 32. High acceptance includes highly or completely accepting/approving use of the assigned AI application. Moderate acceptance is excluded. The sample was more urban than the national population.",
@@ -3214,9 +3269,20 @@
    ]
   },
   {
+   "id": "D108",
+   "group": "detail",
+   "where": "调查细节 · 说明（Melbourne × KPMG，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "报告第 32 页图 13。“高度接受”指高度或完全接受或认可所分配场景中的 AI 应用，不包括中等程度的接受。样本中城市居民占比高于全国水平。断点：2022 年那一轮合并了五种 AI 应用场景。",
+   "en": "Figure 13, p. 32. High acceptance includes highly or completely accepting/approving use of the assigned AI application. Moderate acceptance is excluded. The sample was more urban than the national population. Break: the 2022 wave pooled five AI applications.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
    "id": "D088",
    "group": "detail",
-   "where": "调查细节 · 说明（Melbourne × KPMG，43 条数据）",
+   "where": "调查细节 · 说明（Melbourne × KPMG，28 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "报告第 32 页图 13。采用由七道题组成的信任意愿量表，数据为“一定程度上愿意”“基本愿意”和“完全愿意”信任 AI 系统的三档比例之和。",
    "en": "Figure 13, p. 32. Seven-item willingness-to-trust scale. Includes somewhat, mostly or completely willing.",
@@ -3225,12 +3291,23 @@
    ]
   },
   {
-   "id": "D089",
+   "id": "D109",
+   "group": "detail",
+   "where": "调查细节 · 说明（Melbourne × KPMG，15 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "报告第 32 页图 13。采用由七道题组成的信任意愿量表，数据为“一定程度上愿意”“基本愿意”和“完全愿意”信任 AI 系统的三档比例之和。断点：2022 年那一轮采用由八道题组成的量表，覆盖五种 AI 应用场景。",
+   "en": "Figure 13, p. 32. Seven-item willingness-to-trust scale. Includes somewhat, mostly or completely willing. Break: the 2022 wave used an eight-item scale across five AI applications.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D110",
    "group": "detail",
    "where": "调查细节 · 说明（Melbourne × KPMG，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "报告第 32 页图 13。采用由七道题组成的信任意愿量表，数据为“一定程度上愿意”“基本愿意”和“完全愿意”信任 AI 系统的三档比例之和。样本不含约旦河西岸的定居点。",
-   "en": "Figure 13, p. 32. Seven-item willingness-to-trust scale. Includes somewhat, mostly or completely willing. The sample excluded West Bank settlements.",
+   "zh": "报告第 32 页图 13。采用由七道题组成的信任意愿量表，数据为“一定程度上愿意”“基本愿意”和“完全愿意”信任 AI 系统的三档比例之和。样本不含约旦河西岸的定居点。断点：2022 年那一轮采用由八道题组成的量表，覆盖五种 AI 应用场景。",
+   "en": "Figure 13, p. 32. Seven-item willingness-to-trust scale. Includes somewhat, mostly or completely willing. The sample excluded West Bank settlements. Break: the 2022 wave used an eight-item scale across five AI applications.",
    "fixed": [
     "en"
    ]
@@ -3238,10 +3315,43 @@
   {
    "id": "D090",
    "group": "detail",
-   "where": "调查细节 · 说明（Melbourne × KPMG，3 条数据）",
+   "where": "调查细节 · 说明（Melbourne × KPMG，2 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "报告第 32 页图 13。采用由七道题组成的信任意愿量表，数据为“一定程度上愿意”“基本愿意”和“完全愿意”信任 AI 系统的三档比例之和。样本中城市居民占比高于全国水平。",
    "en": "Figure 13, p. 32. Seven-item willingness-to-trust scale. Includes somewhat, mostly or completely willing. The sample was more urban than the national population.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D111",
+   "group": "detail",
+   "where": "调查细节 · 说明（Melbourne × KPMG，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "报告第 32 页图 13。采用由七道题组成的信任意愿量表，数据为“一定程度上愿意”“基本愿意”和“完全愿意”信任 AI 系统的三档比例之和。样本中城市居民占比高于全国水平。断点：2022 年那一轮采用由八道题组成的量表，覆盖五种 AI 应用场景。",
+   "en": "Figure 13, p. 32. Seven-item willingness-to-trust scale. Includes somewhat, mostly or completely willing. The sample was more urban than the national population. Break: the 2022 wave used an eight-item scale across five AI applications.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D112",
+   "group": "detail",
+   "where": "调查细节 · 说明（Melbourne × KPMG，17 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "报告第 14 页图 2。采用由八道题组成的信任意愿量表，合并五种 AI 应用场景，数据为“一定程度上愿意”“基本愿意”和“完全愿意”信任 AI 系统的三档比例之和。该研究由昆士兰大学与毕马威此前开展。",
+   "en": "Figure 2, p. 14. Eight-item willingness-to-trust scale across five AI applications. Includes somewhat, mostly or completely willing. Earlier study by the University of Queensland and KPMG.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D113",
+   "group": "detail",
+   "where": "调查细节 · 说明（Melbourne × KPMG，17 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "报告第 14 页图 2。“高度接受”指高度或完全接受 AI，合并五种 AI 应用场景，不包括中等程度的接受。该研究由昆士兰大学与毕马威此前开展。",
+   "en": "Figure 2, p. 14. High acceptance includes highly or completely accepting AI across five AI applications. Moderate acceptance is excluded. Earlier study by the University of Queensland and KPMG.",
    "fixed": [
     "en"
    ]

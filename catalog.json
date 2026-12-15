@@ -29,7 +29,7 @@
       "墨尔本大学 × 毕马威 · 全球 AI 信任、态度与使用研究",
       "#765ca0",
       "triangle",
-      "在线调查于 2024 年 11 月至 2025 年 1 月开展。每位受访者被随机分配至四种 AI 应用场景之一：一般意义上的 AI、生成式 AI、医疗和人力资源。图谱采用四种场景的合并结果。信任意愿和接受度分别采用不同的量表和判定标准。",
+      "在线调查于 2024 年 11 月至 2025 年 1 月开展。每位受访者被随机分配至四种 AI 应用场景之一：一般意义上的 AI、生成式 AI、医疗和人力资源。图谱采用四种场景的合并结果。信任意愿和接受度分别采用不同的量表和判定标准。此前昆士兰大学与毕马威于 2022 年 9 月至 10 月在 17 个国家开展了同一系列的调查，采用五种应用场景和八道题的信任量表，图谱收录其中的信任意愿和接受度，并在这些国家 2025 年的数据前标注断点。",
       "https://www.mbs.edu/faculty-and-research/trust-and-ai"
     ],
     "euro": [
@@ -61,7 +61,7 @@
       "中国互联网络信息中心 · 《中国互联网络发展状况统计报告》",
       "#795f51",
       "square",
-      "采用第 57 次统计报告公布的 2025 年末生成式 AI 用户占总人口的比例。CNNIC 后续根据平台数据测算了 2026 年上半年的情况，但仅公布“超过 50%”这一下限，详见下方“补充说明”。",
+      "采用第 55 次和第 57 次统计报告公布的 2024 年末和 2025 年末生成式 AI 用户占总人口的比例。CNNIC 后续根据平台数据测算了 2026 年上半年的情况，但仅公布“超过 50%”这一下限，详见下方“补充说明”。",
       "https://cnnic.cn/NMediaFile/2026/0304/MAIN1772588317069TUXN3827X8.pdf"
     ],
     "gallup": [
@@ -121,8 +121,8 @@
     "trustai": [
       "信任",
       "愿意信任 AI 系统",
-      "采用由七道题组成的信任意愿量表，统计一定程度上愿意、基本愿意或完全愿意信任 AI 系统的受访者比例。",
-      "Somewhat, mostly or completely willing to trust AI systems on a seven-item measure."
+      "采用由多道题组成的信任意愿量表（2025 年七道题，2022 年八道题），统计一定程度上愿意、基本愿意或完全愿意信任 AI 系统的受访者比例。",
+      "Somewhat, mostly or completely willing to trust AI systems on a multi-item measure."
     ],
     "trustinfo": [
       "信任",
@@ -270,7 +270,7 @@
       "trustai": [
         "Trust",
         "Willing to trust AI systems",
-        "Share somewhat, mostly or completely willing to trust AI systems, on a seven-item scale."
+        "Share somewhat, mostly or completely willing to trust AI systems, on a multi-item scale (seven items in 2025, eight in 2022)."
       ],
       "trustinfo": [
         "Trust",
@@ -332,7 +332,7 @@
       "melbourne": [
         "Melbourne × KPMG",
         "University of Melbourne × KPMG",
-        "Online survey, November 2024 to January 2025. Each respondent was assigned one of four AI contexts at random: AI in general, generative AI, healthcare or human resources. The atlas uses the pooled results. Trust and acceptance each have their own scale and threshold."
+        "Online survey, November 2024 to January 2025. Each respondent was assigned one of four AI contexts at random: AI in general, generative AI, healthcare or human resources. The atlas uses the pooled results. Trust and acceptance each have their own scale and threshold. An earlier study in the series, by the University of Queensland and KPMG, surveyed 17 countries in September and October 2022 with five AI applications and an eight-item trust scale; the atlas includes its trust and acceptance figures and marks a break before 2025 in those countries."
       ],
       "euro": [
         "Eurobarometer",
@@ -357,7 +357,7 @@
       "cnnic": [
         "CNNIC",
         "China Internet Network Information Center · Statistical Report",
-        "The 57th report gives generative AI users at the end of 2025 as a share of the total population. A later platform-based estimate for the first half of 2026 gives only a lower bound."
+        "The 55th and 57th reports give generative AI users at the end of 2024 and 2025 as a share of the total population. A later platform-based estimate for the first half of 2026 gives only a lower bound."
       ]
     }
   }
