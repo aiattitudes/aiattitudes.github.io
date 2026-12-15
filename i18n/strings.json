@@ -1,6 +1,6 @@
 {
  "about": "Every text a reader sees on the AI Attitudes Atlas (https://aiattitudes.github.io/). Read i18n/README.md before changing any of it.",
- "strings_version": "c3ba3eba1f8e",
+ "strings_version": "3b3f6e986eb5",
  "counts": {
   "interface": 191,
   "theme": 6,
@@ -3379,34 +3379,34 @@
    ]
   },
   {
+   "id": "D126",
+   "group": "detail",
+   "where": "调查细节 · 说明（Melbourne × KPMG，17 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "报告第 14 页图 2。采用由八道题组成的信任意愿量表，合并五种 AI 应用场景，数据为“一定程度上愿意”“基本愿意”和“完全愿意”信任 AI 系统的三档比例之和。该研究由昆士兰大学与毕马威此前开展。",
+   "en": "Figure 2, p. 14. Eight-item willingness-to-trust scale across five AI applications. Includes somewhat, mostly or completely willing. Earlier study by the University of Queensland and KPMG.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D127",
+   "group": "detail",
+   "where": "调查细节 · 说明（Melbourne × KPMG，17 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "报告第 14 页图 2。“高度接受”指高度或完全接受 AI，合并五种 AI 应用场景，不包括中等程度的接受。该研究由昆士兰大学与毕马威此前开展。",
+   "en": "Figure 2, p. 14. High acceptance includes highly or completely accepting AI across five AI applications. Moderate acceptance is excluded. Earlier study by the University of Queensland and KPMG.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
    "id": "D091",
    "group": "detail",
    "where": "调查细节 · 说明（Melbourne × KPMG，47 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "报告第 45 页图 23。数据为认为所分配场景中的 AI 应用对个人的益处略大于、明显大于或远大于风险的三档受访者比例之和。",
    "en": "Figure 23, p. 45. Includes respondents who say the personal benefits of the assigned AI application outweigh its risks slightly, plainly or strongly.",
-   "fixed": [
-    "en"
-   ]
-  },
-  {
-   "id": "D122",
-   "group": "detail",
-   "where": "调查细节 · 说明（Melbourne × KPMG，17 条数据）",
-   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "引自报告第 14 页图 2。采用由八道题组成的信任意愿量表，合并五种 AI 应用场景，数据为“一定程度上愿意”“基本愿意”和“完全愿意”信任 AI 系统的三档比例之和。该研究由昆士兰大学与毕马威此前开展。",
-   "en": "Quoted from figure 2, p. 14. Eight-item willingness-to-trust scale across five AI applications. Includes somewhat, mostly or completely willing. Earlier study by the University of Queensland and KPMG.",
-   "fixed": [
-    "en"
-   ]
-  },
-  {
-   "id": "D123",
-   "group": "detail",
-   "where": "调查细节 · 说明（Melbourne × KPMG，17 条数据）",
-   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "引自报告第 14 页图 2。“高度接受”指高度或完全接受 AI，合并五种 AI 应用场景，不包括中等程度的接受。该研究由昆士兰大学与毕马威此前开展。",
-   "en": "Quoted from figure 2, p. 14. High acceptance includes highly or completely accepting AI across five AI applications. Moderate acceptance is excluded. Earlier study by the University of Queensland and KPMG.",
    "fixed": [
     "en"
    ]
