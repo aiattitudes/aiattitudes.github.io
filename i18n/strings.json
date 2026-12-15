@@ -1,8 +1,8 @@
 {
  "about": "Every text a reader sees on the AI Attitudes Atlas (https://aiattitudes.github.io/). Read i18n/README.md before changing any of it.",
- "strings_version": "494ec2974ed1",
+ "strings_version": "0aff7e7b3c1c",
  "counts": {
-  "interface": 191,
+  "interface": 190,
   "theme": 6,
   "question": 15,
   "definition": 15,
@@ -1177,30 +1177,29 @@
    "en": "Years and waves"
   },
   {
-   "id": "U096",
+   "id": "U211",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "年份通常指调查结束年份或数据统计时点所在年份。解读趋势时，需对照原报告，留意样本范围、调查方式或题目措辞的变化。图表中的虚线表示调查方式发生变化。面积较小的国家和地区在地图上以圆点表示。英国页面沿用各项调查原有的地理范围，即大不列颠（Great Britain）或联合王国（United Kingdom）。",
+   "en": "Years refer to the end of fieldwork or to the reference period. Before reading a trend, check the original report for changes in sample coverage, survey method or wording. Charts mark a change of survey method with a dashed line. Small countries and areas appear on the map as dots. The UK page keeps each survey’s own geography, Great Britain or the United Kingdom."
+  },
+  {
+   "id": "U212",
+   "group": "interface",
+   "where": "方法与数据页 · 方法",
+   "shown_to": "页面",
+   "zh": "OECD 正式报告",
+   "en": "OECD official results"
+  },
+  {
+   "id": "U213",
    "group": "interface",
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
    "note": "OECD 数据的年份标签",
-   "zh": "年份通常指调查结束年份或数据统计时点所在年份；OECD 数据采用会议发布年份。解读趋势时，需对照原报告，留意样本范围、调查方式或题目措辞的变化。图表中的虚线表示调查方式发生变化。面积较小的国家和地区在地图上以圆点表示。英国页面沿用各项调查原有的地理范围，即大不列颠（Great Britain）或联合王国（United Kingdom）。",
-   "en": "Years refer to the end of fieldwork or to the reference period; for the OECD, to the year of the conference. Before reading a trend, check the original report for changes in sample coverage, survey method or wording. Charts mark a change of survey method with a dashed line. Small countries and areas appear on the map as dots. The UK page keeps each survey’s own geography, Great Britain or the United Kingdom."
-  },
-  {
-   "id": "U097",
-   "group": "interface",
-   "where": "方法与数据页 · 方法",
-   "shown_to": "页面",
-   "note": "OECD 数据的年份标签",
-   "zh": "OECD 会议发布数据",
-   "en": "OECD conference results"
-  },
-  {
-   "id": "U098",
-   "group": "interface",
-   "where": "方法与数据页 · 方法",
-   "shown_to": "页面",
-   "zh": "2026 年 11 月 18 日，OECD 的 Filiz Unsal 在 PIIE 会议的第五场议程中介绍了“全球 AI 经济调查”（Global Economic Survey on AI）的初步结果。七国集团的对比数据见演示文稿第 10 页（PDF 第 11 页）。演示文稿标有“Restricted Use”（限制使用）字样。",
-   "en": "Filiz Unsal presented preliminary results from the Global Economic Survey on AI at PIIE on November 18, 2026, in session 5. The G7 comparison is on slide 10 (PDF p. 11). The deck is marked Restricted Use."
+   "zh": "OECD 数据来自 2026 年 12 月发布的“全球 AI 经济调查”（Global Economic Survey on AI）正式报告（OECD 人工智能文件第 71 号），图 10 的 A 部分。这些数值取代了 2026 年 11 月 18 日 PIIE 会议发布的初步结果，两者相差不超过 0.2 个百分点。",
+   "en": "The OECD figures come from the official paper on the Global Economic Survey on AI (OECD Artificial Intelligence Papers, No. 71, December 2026), figure 10, panel A. They replace preliminary results presented at PIIE on November 18, 2026, which differed by at most 0.2 points."
   },
   {
    "id": "U099",
@@ -1209,14 +1208,6 @@
    "shown_to": "页面",
    "zh": "查看原图",
    "en": "View the chart"
-  },
-  {
-   "id": "U100",
-   "group": "interface",
-   "where": "方法与数据页 · 方法",
-   "shown_to": "页面",
-   "zh": "PIIE 会议议程",
-   "en": "PIIE conference program"
   },
   {
    "id": "U101",
@@ -1482,13 +1473,12 @@
    "en": "How the figure was obtained; whether the method changed before this wave (1 = yes); other details."
   },
   {
-   "id": "U173",
+   "id": "U214",
    "group": "interface",
    "where": "方法与数据页 · 下载与引用",
    "shown_to": "页面",
-   "note": "OECD 数据的年份标签",
-   "zh": "来源类型：调查报告、跨调查汇编或会议发布的初步结果。",
-   "en": "Kind of source: survey publication, cross-survey compilation or preliminary presentation."
+   "zh": "来源类型：调查报告或跨调查汇编。",
+   "en": "Kind of source: survey publication or cross-survey compilation."
   },
   {
    "id": "U174",
@@ -1874,8 +1864,8 @@
    "key": "oecdexcite",
    "where": "问题页大标题下方的一句说明",
    "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
-   "zh": "在给出明确回答的受访者中，对 AI 的潜力感到兴奋或以兴奋为主的比例（不含“不确定”、拒答及缺失回答）。该数据为会议发布的初步结果，年份以会议发布年份为准。",
-   "en": "Share excited or mostly excited by the possibilities of AI, among people who gave a clear answer. A preliminary result presented at a conference; the year is the year of the presentation."
+   "zh": "在给出明确回答的受访者中，对 AI 的潜力感到兴奋或以兴奋为主的比例（不含“不确定”、拒答及缺失回答）。未听说过 AI 的人不回答此题。",
+   "en": "Share excited or mostly excited by the possibilities of AI, among people who gave a clear answer. People unaware of AI were not asked."
   },
   {
    "id": "Q07a",
@@ -2239,15 +2229,15 @@
    "id": "S9a",
    "group": "survey",
    "key": "oecd",
-   "where": "OECD (preliminary) · 简称：卡片和题目上方的小标签",
-   "zh": "OECD（初步结果）",
-   "en": "OECD (preliminary)"
+   "where": "OECD · 简称：卡片和题目上方的小标签",
+   "zh": "OECD",
+   "en": "OECD"
   },
   {
    "id": "S9b",
    "group": "survey",
    "key": "oecd",
-   "where": "OECD (preliminary) · 全称：问题页“来源”、方法与数据页",
+   "where": "OECD · 全称：问题页“来源”、方法与数据页",
    "zh": "OECD · 全球 AI 经济调查（Global Economic Survey on AI）",
    "en": "OECD · Global Economic Survey on AI"
   },
@@ -2255,9 +2245,9 @@
    "id": "S9c",
    "group": "survey",
    "key": "oecd",
-   "where": "OECD (preliminary) · 介绍：方法与数据页的来源卡片",
-   "zh": "OECD 与谷歌、益普索合作开展的调查。图谱仅收录 2026 年 11 月会议演示文稿中单独标注的 G7 七国数据。年份以会议发布年份为准，调查日期尚未公布。",
-   "en": "Seven G7 figures labeled in the authors’ preliminary presentation at a PIIE conference on November 18, 2026, session 5 (slide 10, PDF p. 11). The year is the year of the presentation; field dates were not reported."
+   "where": "OECD · 介绍：方法与数据页的来源卡片",
+   "zh": "OECD 与谷歌、益普索合作开展的调查，覆盖 62 个国家，2026 年 2 月底至 7 月初访问。图谱收录 2026 年 12 月正式报告（OECD 人工智能文件第 71 号）图 10 中单独标注的 G7 七国数据。",
+   "en": "Survey by the OECD with Google and Ipsos in 62 countries, fielded from the end of February to early July 2026. The atlas carries the seven G7 figures labeled in figure 10 of the official report (OECD Artificial Intelligence Papers, No. 71, December 2026)."
   },
   {
    "id": "D001",
@@ -2625,7 +2615,7 @@
   {
    "id": "D034",
    "group": "detail",
-   "where": "调查细节 · 受访人群（OECD (preliminary)，7 条数据）",
+   "where": "调查细节 · 受访人群（OECD，7 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "就 AI 态度问题给出明确回答的受访者，无论是否就业或使用 AI",
    "en": "Respondents with a substantive sentiment answer, regardless of employment or AI use",
@@ -2997,12 +2987,12 @@
    ]
   },
   {
-   "id": "D068",
+   "id": "D096",
    "group": "detail",
-   "where": "调查细节 · 调查时间（OECD (preliminary)，7 条数据）",
+   "where": "调查细节 · 调查时间（OECD，7 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "2026 年 11 月 18 日在会议上发布，调查日期未公布",
-   "en": "Presented Nov 18, 2026; field dates unreported",
+   "zh": "2026 年 2 月底至 7 月初",
+   "en": "End of February – early July 2026",
    "fixed": [
     "en"
    ]
@@ -3261,12 +3251,12 @@
    ]
   },
   {
-   "id": "D092",
+   "id": "D097",
    "group": "detail",
-   "where": "调查细节 · 说明（OECD (preliminary)，7 条数据）",
+   "where": "调查细节 · 说明（OECD，7 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "对 AI 的潜力感到兴奋或以兴奋为主的受访者比例，不含“不确定”、拒答和缺失回答。调查覆盖 62 个国家，图中单独标出了 G7 七国的数据。该数据为 2026 年 11 月 18 日 PIIE 会议第五场发布的初步结果，见演示文稿第 10 页（PDF 第 11 页）。",
-   "en": "Share reporting excitement or mostly excitement about AI's possibilities. Excludes unsure, refusals and missing responses. The 62-country presentation labels seven individual G7 estimates. Preliminary results presented at PIIE on November 18, 2026, session 5, slide 10 (PDF p. 11).",
+   "zh": "对 AI 的潜力感到兴奋或以兴奋为主的受访者比例，不含“不确定”、拒答和缺失回答；未听说过 AI 的人不回答此题。数据来自正式报告图 10 的 A 部分（PDF 第 25 页），取代 2026 年 11 月 18 日 PIIE 会议发布的初步结果。",
+   "en": "Share excited or mostly excited about AI's possibilities. Excludes not sure, refusals and non-responses; the question was not asked of people unaware of AI. Official results, figure 10, panel A (PDF p. 25). They replace the preliminary estimates presented at PIIE on November 18, 2026.",
    "fixed": [
     "en"
    ]
