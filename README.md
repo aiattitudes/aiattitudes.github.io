@@ -1,6 +1,6 @@
 # AI Attitudes Atlas (AAA) · 全球 AI 态度图谱
 
-An English–Chinese research dashboard of public attitudes toward AI. The noncommercial research edition contains **533 observations from nine survey projects, covering 86 countries and areas and fifteen indicators**. Each record identifies the survey, its geographic coverage, the question, the respondent base, the survey or reference period, the estimate and the source. Coverage varies by question and wave.
+An English–Chinese research dashboard of public attitudes toward AI. The noncommercial research edition contains **538 observations from nine survey projects, covering 86 countries and areas and fifteen indicators**. Each record identifies the survey, its geographic coverage, the question, the respondent base, the survey or reference period, the estimate and the source. Coverage varies by question and wave.
 
 ## Website and development
 
@@ -38,7 +38,7 @@ Every text a reader sees, in Chinese and English, is listed in [`i18n/strings.js
 | [European Commission, Special Eurobarometer 554](https://doi.org/10.2767/8591026) | `robots` — positive view of using robots and AI in the workplace | 2024 fieldwork, published 2025 | 27 |
 | [Inter-American Development Bank, figure 3.9](https://doi.org/10.18235/0014610) | `genuse` — used generative AI within the previous three months, ages 18–64 | 2025–26 cross-country fieldwork window | 17 |
 | CNNIC, [55th](https://cnnic.cn/NMediaFile/2025/0117/MAIN1737100758200NNZ5AVJ3C1.pdf) and [57th](https://www.cnnic.cn/NMediaFile/2026/0304/MAIN1772588317069TUXN3827X8.pdf) Statistical Reports | `cnuse` — generative AI users as a share of the total mainland Chinese population | Dec 2024 and Dec 2025 reference dates | 2 |
-| [Pew Research Center, Global Attitudes](https://www.pewresearch.org/global/2026/09/17/globally-more-people-expect-ai-to-cause-job-loss-than-growth/) | `concern` — more concerned than excited about AI in daily life; `jobs` — expect fewer domestic jobs over the next 20 years | 2025–26; U.S. figures from separate American Trends Panel waves | 99 |
+| [Pew Research Center, Global Attitudes](https://www.pewresearch.org/global/2026/09/17/globally-more-people-expect-ai-to-cause-job-loss-than-growth/) | `concern` — more concerned than excited about AI in daily life; `jobs` — expect fewer domestic jobs over the next 20 years | 2025–26; U.S. figures from separate American Trends Panel waves, concern since 2021 and jobs since 2024 | 104 |
 | [Taiwan Network Information Center](https://report.twnic.tw/2025/) | `twuse` — recent generative AI use (all adults); `regulate` — support legal regulation (adult internet users answering the question) | Jul–Sep 2025 | 2 |
 | [Gallup World Poll / Microsoft](https://news.gallup.com/poll/714593/optimism-globally-widespread-despite-uneven.aspx) | `use` — ever used AI (37 countries); `help` — expect AI to help people in the country (10 selected countries); `trustinfo` — high trust in AI-provided information (4 selected countries) | Single release, Sep 22, 2026 | 51 |
 | [OECD Global Economic Survey on AI](https://doi.org/10.1787/ab2795bf-en) | `oecdexcite` — excited or mostly excited about AI possibilities, among substantive responses | Feb–Jul 2026 fieldwork | 7 |

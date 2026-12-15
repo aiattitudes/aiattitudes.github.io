@@ -1,13 +1,13 @@
 {
  "about": "Every text a reader sees on the AI Attitudes Atlas (https://aiattitudes.github.io/). Read i18n/README.md before changing any of it.",
- "strings_version": "fce77b13ded6",
+ "strings_version": "05a804c2cfdf",
  "counts": {
   "interface": 191,
   "theme": 6,
   "question": 15,
   "definition": 15,
   "survey": 27,
-  "detail": 105,
+  "detail": 113,
   "place": 86
  },
  "items": [
@@ -2655,7 +2655,7 @@
   {
    "id": "D036",
    "group": "detail",
-   "where": "调查细节 · 受访人群（Pew，3 条数据）",
+   "where": "调查细节 · 受访人群（Pew，8 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "美国成年人，样本来自具有全国代表性的美国趋势调查小组（American Trends Panel）",
    "en": "U.S. adults, nationally representative American Trends Panel",
@@ -3038,6 +3038,39 @@
    ]
   },
   {
+   "id": "D114",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（Pew，2 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2024 年 8 月 12–18 日",
+   "en": "Aug 12–18, 2024",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D115",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（Pew，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2022 年 12 月 12–18 日",
+   "en": "Dec 12–18, 2022",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D116",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（Pew，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2023 年 7 月 31 日至 8 月 6 日",
+   "en": "Jul 31–Aug 6, 2023",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
    "id": "D069",
    "group": "detail",
    "where": "调查细节 · 调查时间（Pew，2 条数据）",
@@ -3055,6 +3088,17 @@
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "2025 年 6 月 9–15 日",
    "en": "Jun 9–15, 2025",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D117",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（Pew，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2021 年 11 月 1–7 日",
+   "en": "Nov 1–7, 2021",
    "fixed": [
     "en"
    ]
@@ -3379,12 +3423,56 @@
    ]
   },
   {
+   "id": "D118",
+   "group": "detail",
+   "where": "调查细节 · 说明（Pew，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "断点：从这一轮起，美国趋势调查小组增加了部分电话访问，此前各轮均为在线访问。调查日期见 2025 年美国调查结果汇总（topline）第 2 页。",
+   "en": "Break: from this wave the American Trends Panel added some live telephone interviews; earlier waves were fully online. Fieldwork dates from the 2025 U.S. topline, p. 2.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D119",
+   "group": "detail",
+   "where": "调查细节 · 说明（Pew，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "断点：2021 年那一轮问的是“人工智能计算机程序”。调查日期见 2025 年美国调查结果汇总（topline）第 2 页。",
+   "en": "Break: the 2021 wave asked about “artificial intelligence computer programs”. Fieldwork dates from the 2025 U.S. topline, p. 2.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
    "id": "D093",
    "group": "detail",
    "where": "调查细节 · 说明（Pew，2 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "调查范围为约旦河西岸和东耶路撒冷，不含加沙。",
    "en": "Fieldwork covers the West Bank and East Jerusalem. Gaza is outside the survey geography.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D120",
+   "group": "detail",
+   "where": "调查细节 · 说明（Pew，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "调查日期见 2025 年美国调查结果汇总（topline）第 2 页。",
+   "en": "Fieldwork dates from the 2025 U.S. topline, p. 2.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D121",
+   "group": "detail",
+   "where": "调查细节 · 说明（Pew，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "这一轮问的是日常生活中“人工智能计算机程序”的使用。调查日期见 2025 年美国调查结果汇总（topline）第 2 页。",
+   "en": "This wave asked about “artificial intelligence computer programs” in daily life. Fieldwork dates from the 2025 U.S. topline, p. 2.",
    "fixed": [
     "en"
    ]
