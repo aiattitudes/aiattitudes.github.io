@@ -41,7 +41,7 @@ Every text a reader sees, in Chinese and English, is listed in [`i18n/strings.js
 | [Pew Research Center, Global Attitudes](https://www.pewresearch.org/global/2026/09/17/globally-more-people-expect-ai-to-cause-job-loss-than-growth/) | `concern` — more concerned than excited about AI in daily life; `jobs` — expect fewer domestic jobs over the next 20 years | 2025–26; U.S. figures from separate American Trends Panel waves | 99 |
 | [Taiwan Network Information Center](https://report.twnic.tw/2025/) | `twuse` — recent generative AI use (all adults); `regulate` — support legal regulation (adult internet users answering the question) | Jul–Sep 2025 | 2 |
 | [Gallup World Poll / Microsoft](https://news.gallup.com/poll/714593/optimism-globally-widespread-despite-uneven.aspx) | `use` — ever used AI (37 countries); `help` — expect AI to help people in the country (10 selected countries); `trustinfo` — high trust in AI-provided information (4 selected countries) | Single release, Sep 22, 2026 | 51 |
-| [OECD Global Economic Survey on AI](https://www.piie.com/sites/default/files/2026-11/2026-11-18-session-5.pdf#page=11) | `oecdexcite` — excited or mostly excited about AI possibilities, among substantive responses | Nov 18, 2026 presentation; preliminary | 7 |
+| [OECD Global Economic Survey on AI](https://doi.org/10.1787/ab2795bf-en) | `oecdexcite` — excited or mostly excited about AI possibilities, among substantive responses | Feb–Jul 2026 fieldwork | 7 |
 
 ## Reading the CSV
 
@@ -53,7 +53,7 @@ Every text a reader sees, in Chinese and English, is listed in [`i18n/strings.js
 | `year`, `year_basis`, `period` | Comparison year, how it was assigned and the available fieldwork window or reference date. Some sources provide only a multi-country fieldwork window. |
 | `value`, `base` | Published percentage on a 0–100 scale and the population in its denominator. Retain source precision. |
 | `method`, `breakBefore`, `note` | Calculation or transcription method, flag for a comparability break before this wave (1 = yes), and source-specific details. Gallup adoption adds three published frequency categories rounded to one decimal place. Other public estimates are transcribed as reported. |
-| `source_type` | Identifies survey publications and figures compiled across surveys. The public file also identifies preliminary author presentations. The master additionally identifies one secondary report. |
+| `source_type` | Identifies survey publications and figures compiled across surveys. The master additionally identifies one secondary report. |
 | `url`, `credit`, `reuse`, `terms_url`, `public` | Original evidence, attribution, reuse classification, applicable notice or license, and inclusion in this public edition (1). |
 
 ## Comparability and updates
@@ -70,10 +70,10 @@ To add a wave, preserve one row per project, question, geography and wave. Recor
 
 Gallup is a single dated release. Ever-use percentages use all adults; help and trust use adults aware of AI. Only the selected countries reported in the original are available for help and trust.
 
-The [OECD authors’ conference presentation](https://www.piie.com/sites/default/files/2026-11/2026-11-18-session-5.pdf#page=11) gives preliminary G7 results from the Global Economic Survey on AI. Filiz Unsal presented them at [PIIE, November 18, 2026, session 5](https://www.piie.com/events/2026/labor-markets-and-structural-transformation-times-change-ai-and-demographic-shifts). The deck carries a restricted-use marking. The seven labeled percentages are cited as preliminary conference results. The CSV links directly to the chart. An official release will become the primary reference after the estimates are matched. PIAAC is a separate survey.
+The OECD figures come from the official paper on the Global Economic Survey on AI, [OECD Artificial Intelligence Papers, No. 71](https://doi.org/10.1787/ab2795bf-en) (December 2026), figure 10, panel A. The survey covers 62 countries; the atlas carries the seven G7 estimates labeled in that figure. They replace preliminary estimates that Filiz Unsal presented at [PIIE on November 18, 2026](https://www.piie.com/events/2026/labor-markets-and-structural-transformation-times-change-ai-and-demographic-shifts), which differed by at most 0.2 points. PIAAC is a separate survey.
 
 ## Attribution and reuse
 
-This release selects and reformats reported percentages, translates indicator labels and redraws charts. The Melbourne/KPMG adapted material is distributed under CC BY-NC-SA 4.0. The EU and IDB material is distributed under CC BY 4.0. Ipsos, CNNIC, Pew and TWNIC have source-specific notices. Pew Research Center has published the original content in English but has not reviewed or approved this translation. Retain row-level credits, original links and the [source reuse review](Source_Reuse_Review.md) with redistributed material.
+This release selects and reformats reported percentages, translates indicator labels and redraws charts. The Melbourne/KPMG adapted material is distributed under CC BY-NC-SA 4.0. The EU, IDB and OECD material is distributed under CC BY 4.0. Ipsos, CNNIC, Pew and TWNIC have source-specific notices. Pew Research Center has published the original content in English but has not reviewed or approved this translation. Retain row-level credits, original links and the [source reuse review](Source_Reuse_Review.md) with redistributed material.
 
 Author: Zhuowen Li · Contact: [zhuowenli.research@gmail.com](mailto:zhuowenli.research@gmail.com)

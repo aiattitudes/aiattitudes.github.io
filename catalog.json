@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-12-15",
   "featured": [
     "benefits",
     "concern",
@@ -73,12 +73,12 @@
       "https://news.gallup.com/poll/714593/optimism-globally-widespread-despite-uneven.aspx"
     ],
     "oecd": [
-      "OECD（初步结果）",
+      "OECD",
       "OECD · 全球 AI 经济调查（Global Economic Survey on AI）",
       "#95587c",
       "circle",
-      "OECD 与谷歌、益普索合作开展的调查。图谱仅收录 2026 年 11 月会议演示文稿中单独标注的 G7 七国数据。年份以会议发布年份为准，调查日期尚未公布。",
-      "https://www.piie.com/sites/default/files/2026-11/2026-11-18-session-5.pdf#page=11"
+      "OECD 与谷歌、益普索合作开展的调查，覆盖 62 个国家，2026 年 2 月底至 7 月初访问。图谱收录 2026 年 12 月正式报告（OECD 人工智能文件第 71 号）图 10 中单独标注的 G7 七国数据。",
+      "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/12/ai-adoption-is-widespread-but-still-shallow_f08abc32/ab2795bf-en.pdf#page=25"
     ]
   },
   "indicators": {
@@ -115,7 +115,7 @@
     "oecdexcite": [
       "兴奋与担忧",
       "对 AI 的可能性感到兴奋或以兴奋为主",
-      "在给出明确回答的受访者中，对 AI 的潜力感到兴奋或以兴奋为主的比例（不含“不确定”、拒答及缺失回答）。该数据为会议发布的初步结果，年份以会议发布年份为准。",
+      "在给出明确回答的受访者中，对 AI 的潜力感到兴奋或以兴奋为主的比例（不含“不确定”、拒答及缺失回答）。未听说过 AI 的人不回答此题。",
       "Excited or mostly excited by the possibilities of AI, among substantive answers."
     ],
     "trustai": [
@@ -265,7 +265,7 @@
       "oecdexcite": [
         "Excitement and concern",
         "Excited or mostly excited about AI",
-        "Share excited or mostly excited by the possibilities of AI, among people who gave a clear answer. A preliminary result presented at a conference; the year is the year of the presentation."
+        "Share excited or mostly excited by the possibilities of AI, among people who gave a clear answer. People unaware of AI were not asked."
       ],
       "trustai": [
         "Trust",
@@ -345,9 +345,9 @@
         "Compiled by the IDB from 16 AmericasBarometer samples and a separate survey in Barbados that used the same module. The measure is generative AI use in the past three months among residents aged 18–64."
       ],
       "oecd": [
-        "OECD (preliminary)",
+        "OECD",
         "OECD · Global Economic Survey on AI",
-        "Seven G7 figures labeled in the authors’ preliminary presentation at a PIIE conference on November 18, 2026, session 5 (slide 10, PDF p. 11). The year is the year of the presentation; field dates were not reported."
+        "Survey by the OECD with Google and Ipsos in 62 countries, fielded from the end of February to early July 2026. The atlas carries the seven G7 figures labeled in figure 10 of the official report (OECD Artificial Intelligence Papers, No. 71, December 2026)."
       ],
       "twnic": [
         "TWNIC",
