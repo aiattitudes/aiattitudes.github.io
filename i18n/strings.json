@@ -1,13 +1,13 @@
 {
  "about": "Every text a reader sees on the AI Attitudes Atlas (https://aiattitudes.github.io/). Read i18n/README.md before changing any of it.",
- "strings_version": "05a804c2cfdf",
+ "strings_version": "c3ba3eba1f8e",
  "counts": {
   "interface": 191,
   "theme": 6,
   "question": 15,
   "definition": 15,
   "survey": 27,
-  "detail": 113,
+  "detail": 114,
   "place": 86
  },
  "items": [
@@ -3379,34 +3379,34 @@
    ]
   },
   {
-   "id": "D112",
-   "group": "detail",
-   "where": "调查细节 · 说明（Melbourne × KPMG，17 条数据）",
-   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "报告第 14 页图 2。采用由八道题组成的信任意愿量表，合并五种 AI 应用场景，数据为“一定程度上愿意”“基本愿意”和“完全愿意”信任 AI 系统的三档比例之和。该研究由昆士兰大学与毕马威此前开展。",
-   "en": "Figure 2, p. 14. Eight-item willingness-to-trust scale across five AI applications. Includes somewhat, mostly or completely willing. Earlier study by the University of Queensland and KPMG.",
-   "fixed": [
-    "en"
-   ]
-  },
-  {
-   "id": "D113",
-   "group": "detail",
-   "where": "调查细节 · 说明（Melbourne × KPMG，17 条数据）",
-   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "报告第 14 页图 2。“高度接受”指高度或完全接受 AI，合并五种 AI 应用场景，不包括中等程度的接受。该研究由昆士兰大学与毕马威此前开展。",
-   "en": "Figure 2, p. 14. High acceptance includes highly or completely accepting AI across five AI applications. Moderate acceptance is excluded. Earlier study by the University of Queensland and KPMG.",
-   "fixed": [
-    "en"
-   ]
-  },
-  {
    "id": "D091",
    "group": "detail",
    "where": "调查细节 · 说明（Melbourne × KPMG，47 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "报告第 45 页图 23。数据为认为所分配场景中的 AI 应用对个人的益处略大于、明显大于或远大于风险的三档受访者比例之和。",
    "en": "Figure 23, p. 45. Includes respondents who say the personal benefits of the assigned AI application outweigh its risks slightly, plainly or strongly.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D122",
+   "group": "detail",
+   "where": "调查细节 · 说明（Melbourne × KPMG，17 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "引自报告第 14 页图 2。采用由八道题组成的信任意愿量表，合并五种 AI 应用场景，数据为“一定程度上愿意”“基本愿意”和“完全愿意”信任 AI 系统的三档比例之和。该研究由昆士兰大学与毕马威此前开展。",
+   "en": "Quoted from figure 2, p. 14. Eight-item willingness-to-trust scale across five AI applications. Includes somewhat, mostly or completely willing. Earlier study by the University of Queensland and KPMG.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D123",
+   "group": "detail",
+   "where": "调查细节 · 说明（Melbourne × KPMG，17 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "引自报告第 14 页图 2。“高度接受”指高度或完全接受 AI，合并五种 AI 应用场景，不包括中等程度的接受。该研究由昆士兰大学与毕马威此前开展。",
+   "en": "Quoted from figure 2, p. 14. High acceptance includes highly or completely accepting AI across five AI applications. Moderate acceptance is excluded. Earlier study by the University of Queensland and KPMG.",
    "fixed": [
     "en"
    ]
@@ -3423,17 +3423,6 @@
    ]
   },
   {
-   "id": "D118",
-   "group": "detail",
-   "where": "调查细节 · 说明（Pew，1 条数据）",
-   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
-   "zh": "断点：从这一轮起，美国趋势调查小组增加了部分电话访问，此前各轮均为在线访问。调查日期见 2025 年美国调查结果汇总（topline）第 2 页。",
-   "en": "Break: from this wave the American Trends Panel added some live telephone interviews; earlier waves were fully online. Fieldwork dates from the 2025 U.S. topline, p. 2.",
-   "fixed": [
-    "en"
-   ]
-  },
-  {
    "id": "D119",
    "group": "detail",
    "where": "调查细节 · 说明（Pew，1 条数据）",
@@ -3445,12 +3434,34 @@
    ]
   },
   {
+   "id": "D124",
+   "group": "detail",
+   "where": "调查细节 · 说明（Pew，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "断点：2024 年美国调查结果汇总（第 152 轮，第 1 页）说明，这一轮以在线访问为主，另有部分电话访问；2024 年 6 月及以前各轮均为在线访问。调查日期见 2025 年美国调查结果汇总（topline）第 2 页。",
+   "en": "Break: the 2024 U.S. topline (Wave 152, p. 1) says this wave was conducted primarily online with some live telephone interviews; panel waves through June 2024 were fully online. Fieldwork dates from the 2025 U.S. topline, p. 2.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
    "id": "D093",
    "group": "detail",
    "where": "调查细节 · 说明（Pew，2 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "调查范围为约旦河西岸和东耶路撒冷，不含加沙。",
    "en": "Fieldwork covers the West Bank and East Jerusalem. Gaza is outside the survey geography.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D125",
+   "group": "detail",
+   "where": "调查细节 · 说明（Pew，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "调查日期见 2024 年美国调查结果汇总（第 152 轮）第 6 页。",
+   "en": "Fieldwork dates from the 2024 U.S. topline (Wave 152), p. 6.",
    "fixed": [
     "en"
    ]
