@@ -1,6 +1,6 @@
 {
  "about": "Every text a reader sees on the AI Attitudes Atlas (https://aiattitudes.github.io/). Read i18n/README.md before changing any of it.",
- "strings_version": "3b3f6e986eb5",
+ "strings_version": "44060c6c6725",
  "counts": {
   "interface": 191,
   "theme": 6,
@@ -1011,6 +1011,22 @@
    ]
   },
   {
+   "id": "U102",
+   "group": "interface",
+   "where": "通用",
+   "shown_to": "页面",
+   "zh": "据媒体报道，CNNIC 于 2026 年 12 月 23 日发布的第 58 次统计报告显示，截至 2026 年 9 月，生成式 AI 用户达 7.11 亿人，普及率（占总人口的比例）为 50.6%。截至 12 月 24 日，CNNIC 官网尚未刊出报告全文，因此该数值暂未计入图表和 CSV 文件，待核对原文后再收录。",
+   "en": "According to press coverage, CNNIC’s 58th Statistical Report, released on December 23, 2026, puts generative AI users at 711 million in September 2026, or 50.6% of the population. As of December 24, the full report was not yet on CNNIC’s website, so the figure is not in the charts or the CSV. It will be added once it has been checked against the report."
+  },
+  {
+   "id": "U103",
+   "group": "interface",
+   "where": "通用",
+   "shown_to": "页面",
+   "zh": "新华网报道",
+   "en": "Xinhua report (in Chinese)"
+  },
+  {
    "id": "U087",
    "group": "interface",
    "where": "方法与数据页 · 方法",
@@ -1221,24 +1237,8 @@
    "group": "interface",
    "where": "方法与数据页 · 方法",
    "shown_to": "页面",
-   "zh": "CNNIC 后续发布的数据",
-   "en": "A later CNNIC figure"
-  },
-  {
-   "id": "U102",
-   "group": "interface",
-   "where": "方法与数据页 · 方法",
-   "shown_to": "页面",
-   "zh": "图谱仅收录来源审核时选定的数据。CNNIC 后来根据平台数据测算，2026 年上半年生成式 AI 用户占总人口的比例“超过 50%”。该数值仅为下限，无法作为确切比例绘图。",
-   "en": "The atlas shows only the figures selected in the source review. From platform data, CNNIC separately reported that generative AI users exceeded 50% of the population in the first half of 2026. That is a lower bound, which cannot be plotted as an exact share."
-  },
-  {
-   "id": "U103",
-   "group": "interface",
-   "where": "方法与数据页 · 方法",
-   "shown_to": "页面",
-   "zh": "CNNIC 原文",
-   "en": "CNNIC report"
+   "zh": "CNNIC 最新数据（待核对原文）",
+   "en": "Latest CNNIC figure, awaiting the report"
   },
   {
    "id": "U104",
@@ -2205,8 +2205,8 @@
    "group": "survey",
    "key": "cnnic",
    "where": "CNNIC · 介绍：方法与数据页的来源卡片",
-   "zh": "采用第 55 次和第 57 次统计报告公布的 2024 年末和 2025 年末生成式 AI 用户占总人口的比例。CNNIC 后续根据平台数据测算了 2026 年上半年的情况，但仅公布“超过 50%”这一下限，详见下方“补充说明”。",
-   "en": "The 55th and 57th reports give generative AI users at the end of 2024 and 2025 as a share of the total population. A later platform-based estimate for the first half of 2026 gives only a lower bound."
+   "zh": "采用第 55 次和第 57 次统计报告公布的 2024 年末和 2025 年末生成式 AI 用户占总人口的比例。第 58 次报告的最新数值目前仅见于媒体报道，暂未计入数据。",
+   "en": "The 55th and 57th reports give generative AI users at the end of 2024 and 2025 as a share of the total population. The latest figure, from the 58th report, is so far available only through press coverage and is not yet in the data."
   },
   {
    "id": "S8a",

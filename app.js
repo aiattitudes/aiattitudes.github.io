@@ -408,7 +408,7 @@ ${list.some(r => r.breakBefore) ? `<p class="warn">${tr('标有 ※ 的国家或
 </section>
 <section class="frame panel notes-panel">
 <h2>${tr('问题说明', 'About this question')}</h2>
-${notes.map(n => `<p>${esc(n)}</p>`).join('')}
+${notes.map(n => `<p>${esc(n)}</p>`).join('')}${k === 'cnuse' ? `<p>${cnnicPending()}</p>` : ''}
 <details><summary>${tr('各地的样本、调查时间与来源', 'Sample, fieldwork and source for each place')}</summary>
 <table class="detail-table"><thead><tr><th>${tr('国家或地区（原调查用名）', 'Place (as surveyed)')}</th><th>${tr('调查时间', 'Fieldwork')}</th><th>${tr('受访人群', 'Who was asked')}</th><th>${tr('来源', 'Source')}</th></tr></thead><tbody>
 ${[...list].sort((a, b) => byName(a.geo, b.geo)).map(r => `<tr><td><b>${esc(placeName(r.geo))}</b><small>${esc(r.place)}</small></td><td>${esc(detail(r.period))}</td><td>${esc(detail(r.base))}</td><td>${external(r.url, tr('原文', 'Original') + ' ↗')}</td></tr>`).join('')}
@@ -565,6 +565,10 @@ function viewAbout(route) {
 </div>
 ${parts[route.part](route)}`;
 }
+// CNNIC's 58th report gives a newer share, seen only in press coverage so far. Cited in words, not as data.
+// Remove this function and its two uses once the report is checked and the row is in observations.csv.
+const cnnicPending = () => tr('据媒体报道，CNNIC 于 2026 年 12 月 23 日发布的第 58 次统计报告显示，截至 2026 年 9 月，生成式 AI 用户达 7.11 亿人，普及率（占总人口的比例）为 50.6%。截至 12 月 24 日，CNNIC 官网尚未刊出报告全文，因此该数值暂未计入图表和 CSV 文件，待核对原文后再收录。', 'According to press coverage, CNNIC’s 58th Statistical Report, released on December 23, 2026, puts generative AI users at 711 million in September 2026, or 50.6% of the population. As of December 24, the full report was not yet on CNNIC’s website, so the figure is not in the charts or the CSV. It will be added once it has been checked against the report.')
+  + ' ' + external('https://www.news.cn/tech/20261224/a902cc15016b40d080dd01b19a87f1b1/c.html', tr('新华网报道', 'Xinhua report (in Chinese)'));
 function aboutMethods() {
   const rules = [
     [tr('所有数值均为百分比', 'Every number is a share'), tr('即某项调查中给出特定回答的受访者比例，例如同意“AI 利大于弊”的比例。各问题的具体统计口径见标题下方的说明。', 'It is the percentage of respondents in one survey who gave a particular answer, such as agreeing that AI offers more benefits than drawbacks. Each question’s exact definition appears beneath it.')],
@@ -585,8 +589,7 @@ function aboutMethods() {
     [tr('年份与调查轮次', 'Years and waves'), tr('年份通常指调查结束年份或数据统计时点所在年份。解读趋势时，需对照原报告，留意样本范围、调查方式或题目措辞的变化。图表中的虚线表示调查方式发生变化。面积较小的国家和地区在地图上以圆点表示。英国页面沿用各项调查原有的地理范围，即大不列颠（Great Britain）或联合王国（United Kingdom）。', 'Years refer to the end of fieldwork or to the reference period. Before reading a trend, check the original report for changes in sample coverage, survey method or wording. Charts mark a change of survey method with a dashed line. Small countries and areas appear on the map as dots. The UK page keeps each survey’s own geography, Great Britain or the United Kingdom.')],
     [tr('OECD 正式结果', 'OECD official results'), tr('OECD 数据来自 2026 年 12 月发布的“全球 AI 经济调查”（Global Economic Survey on AI）正式报告（OECD 人工智能文件第 71 号）图 10 的 A 部分。这些数值取代了 2026 年 11 月 18 日 Filiz Unsal 在 PIIE 会议上发布的初步结果，两者相差不超过 0.2 个百分点。', 'The OECD figures come from the official report on the Global Economic Survey on AI (OECD Artificial Intelligence Papers, No. 71, December 2026), figure 10, panel A. They replace the preliminary results Filiz Unsal presented at PIIE on November 18, 2026, which differed by at most 0.2 points.')
       + ' ' + external('https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/12/ai-adoption-is-widespread-but-still-shallow_f08abc32/ab2795bf-en.pdf#page=25', tr('查看原图', 'View the chart')) + ' · ' + external('https://www.piie.com/events/2026/labor-markets-and-structural-transformation-times-change-ai-and-demographic-shifts', tr('PIIE 会议议程', 'PIIE conference program'))],
-    [tr('CNNIC 后续发布的数据', 'A later CNNIC figure'), tr('图谱仅收录来源审核时选定的数据。CNNIC 后来根据平台数据测算，2026 年上半年生成式 AI 用户占总人口的比例“超过 50%”。该数值仅为下限，无法作为确切比例绘图。', 'The atlas shows only the figures selected in the source review. From platform data, CNNIC separately reported that generative AI users exceeded 50% of the population in the first half of 2026. That is a lower bound, which cannot be plotted as an exact share.')
-      + ' ' + external('https://www.cnnic.cn/n4/2026/1008/c88-11704.html', tr('CNNIC 原文', 'CNNIC report'))],
+    [tr('CNNIC 最新数据（待核对原文）', 'Latest CNNIC figure, awaiting the report'), cnnicPending()],
     [tr('地区名称', 'Geographic names'), tr('图谱采用“中国台湾”这一名称，英文 Taiwan, China 沿用世界银行 WDI 的写法。调查详情及 CSV 文件保留各来源使用的原始地区名称。', 'The atlas uses the World Bank WDI short name “Taiwan, China” (TWN). Survey details and the CSV retain each source’s geographic label.')
       + ' ' + external('https://databank.worldbank.org/metadataglossary/world-development-indicators/country/TWN', tr('世界银行 WDI 词条', 'World Bank WDI glossary'))]
   ];

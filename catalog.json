@@ -61,7 +61,7 @@
       "中国互联网络信息中心 · 《中国互联网络发展状况统计报告》",
       "#795f51",
       "square",
-      "采用第 55 次和第 57 次统计报告公布的 2024 年末和 2025 年末生成式 AI 用户占总人口的比例。CNNIC 后续根据平台数据测算了 2026 年上半年的情况，但仅公布“超过 50%”这一下限，详见下方“补充说明”。",
+      "采用第 55 次和第 57 次统计报告公布的 2024 年末和 2025 年末生成式 AI 用户占总人口的比例。第 58 次报告的最新数值目前仅见于媒体报道，暂未计入数据。",
       "https://cnnic.cn/NMediaFile/2026/0304/MAIN1772588317069TUXN3827X8.pdf"
     ],
     "gallup": [
@@ -357,7 +357,7 @@
       "cnnic": [
         "CNNIC",
         "China Internet Network Information Center · Statistical Report",
-        "The 55th and 57th reports give generative AI users at the end of 2024 and 2025 as a share of the total population. A later platform-based estimate for the first half of 2026 gives only a lower bound."
+        "The 55th and 57th reports give generative AI users at the end of 2024 and 2025 as a share of the total population. The latest figure, from the 58th report, is so far available only through press coverage and is not yet in the data."
       ]
     }
   }
