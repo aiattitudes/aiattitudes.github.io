@@ -40,6 +40,7 @@ const REVIEW_NAMES = {
   'Munich Security Conference': 'msc',
   'IE University': 'ie',
   'Japan Ministry of Internal Affairs and Communications': 'mic',
+  'Gallup U.S. surveys': 'gallupus',
   'Quinnipiac University Poll': 'quinnipiac',
   'Monmouth University Poll': 'monmouth',
   'Reuters/Ipsos': 'reutersipsos'
