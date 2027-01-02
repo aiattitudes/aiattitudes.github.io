@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "featured": [
     "benefits",
     "concern",
@@ -21,7 +21,7 @@
       "皮尤研究中心 · 全球态度调查",
       "#a2583a",
       "square",
-      "各地调查对象均为成年人。有关担忧的问题还设有“担忧与兴奋程度相当”的选项；就业问题关注未来 20 年本国就业岗位总数的变化。美国数据来自皮尤“美国趋势调查小组”（American Trends Panel）单独开展的调查。Pew Research Center has published the original content in English but has not reviewed or approved this translation.",
+      "各地调查对象均为成年人。有关担忧的问题还设有“担忧与兴奋程度相当”的选项；就业问题关注未来 20 年本国就业岗位总数的变化。美国数据来自皮尤“美国趋势调查小组”（American Trends Panel）单独开展的调查，其中四道题目仅在美国提出。Pew Research Center has published the original content in English but has not reviewed or approved this translation.",
       "https://www.pewresearch.org/global/2026/09/17/globally-more-people-expect-ai-to-cause-job-loss-than-growth/"
     ],
     "melbourne": [
@@ -29,7 +29,7 @@
       "墨尔本大学 × 毕马威 · 全球 AI 信任、态度与使用研究",
       "#765ca0",
       "triangle",
-      "在线调查于 2024 年 11 月至 2025 年 1 月开展。每位受访者被随机分配至四种 AI 应用场景之一：一般意义上的 AI、生成式 AI、医疗和人力资源。图谱采用四种场景的合并结果。信任意愿和接受度分别采用不同的量表和判定标准。此前昆士兰大学与毕马威于 2022 年 9 月至 10 月在 17 个国家开展了同一系列的调查，采用五种应用场景和八道题的信任量表，图谱收录其中的信任意愿和接受度，并在这些国家 2025 年的数据前标注断点。",
+      "在线调查于 2024 年 11 月至 2025 年 1 月开展。每位受访者被随机分配至四种 AI 应用场景之一：一般意义上的 AI、生成式 AI、医疗和人力资源。图谱采用四种场景的合并结果。信任意愿和接受度分别采用不同的量表和判定标准。此前昆士兰大学与毕马威于 2022 年 9 月至 10 月在 17 个国家开展了同一系列的调查，采用五种应用场景和八道题的信任量表，图谱收录其中的信任意愿、接受度以及 AI 对本国民众是否利大于弊三项；前两项在这些国家 2025 年的数据前标注断点。",
       "https://www.mbs.edu/faculty-and-research/trust-and-ai"
     ],
     "euro": [
@@ -79,6 +79,70 @@
       "circle",
       "OECD 与谷歌、益普索合作开展的调查，覆盖 62 个国家，2026 年 2 月底至 7 月初访问。图谱收录 2026 年 12 月正式报告（OECD 人工智能文件第 71 号）图 10 中单独标注的 G7 七国数据。",
       "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/12/ai-adoption-is-widespread-but-still-shallow_f08abc32/ab2795bf-en.pdf#page=25"
+    ],
+    "yougov": [
+      "YouGov",
+      "YouGov · 欧美 AI 态度调查",
+      "#b0413e",
+      "diamond",
+      "在线样本库调查，样本经加权，可代表各国成年人（美国为成年公民）。图谱收录两项多国调查的全部 AI 题目：2026 年 10 月至 12 月的七国调查（法国、德国、意大利、波兰、西班牙、美国和英国），以及 2026 年 11 月的六国 AI 监管调查（英国、法国、德国、丹麦、意大利和美国）；另收录美国自 2024 年以来关于“AI 对社会的影响”的历次结果。两项调查中的英国数据仅涵盖大不列颠。",
+      "https://yougov.com/en-gb/articles/56232-what-impact-do-americans-and-europeans-think-that-ai-will-have"
+    ],
+    "globescan": [
+      "GlobeScan",
+      "GlobeScan · 《探路 AI 的未来》（Navigating AI’s Future）",
+      "#3f7f8f",
+      "circle",
+      "2026 年 7 月至 8 月在 33 个市场开展的在线调查，各市场约 1,000 名成年人（中国和美国各 1,500 人，中国香港、肯尼亚、尼日利亚和新加坡各 500 人），共 32,106 人。样本代表上网人口，并按人口普查数据加权。有关 AI 危险程度的问题另有 2025 年数据。",
+      "https://globescan.com/2026/09/29/navigating-ais-future/"
+    ],
+    "msc": [
+      "慕尼黑安全会议",
+      "慕尼黑安全会议 · 慕尼黑安全指数（Munich Security Index 2026）",
+      "#4a5a8c",
+      "triangle",
+      "由 Kekst CNC 于 2025 年 11 月在七国集团及巴西、印度、中国和南非开展的在线配额调查，每国约 1,000 人，共 11,099 人。报告提示，中国的结果应谨慎解读，因为受访者可能无法自由表达看法。",
+      "https://doi.org/10.47342/AVMP4992"
+    ],
+    "ie": [
+      "IE 大学",
+      "IE 大学变革治理中心 · 欧洲科技洞察（European Tech Insights 2026）",
+      "#6b7a3a",
+      "triangle",
+      "2026 年 8 月在爱沙尼亚、法国、德国、意大利、荷兰、波兰、罗马尼亚、西班牙、瑞典和英国开展的在线样本库调查，共 3,705 名成年人；报告未公布各国样本量，各国结果未加权。图谱收录报告“AI 与人类认知”一节的全部六题，以及“AI 经济学”一节中有关风险、岗位替代和利润分享的三题。",
+      "https://www.ie.edu/cgc/research/european-tech-insights/"
+    ],
+    "mic": [
+      "日本总务省",
+      "日本总务省 · 《信息通信白皮书》（情報通信白書）",
+      "#8a6d3b",
+      "circle",
+      "在日本、美国、德国和中国开展的在线样本库调查，按年龄组等额抽样，不代表全国人口。图谱收录 2024 年至 2026 年每年 1–2 月的结果（日本 2023–2025 年度调查）。历次调查的年龄范围不同。",
+      "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/html/nd111120.html"
+    ],
+    "quinnipiac": [
+      "昆尼皮亚克大学",
+      "昆尼皮亚克大学民调（Quinnipiac University Poll）",
+      "#b58a2e",
+      "circle",
+      "面向美国成年人的电话调查，由访问员随机拨打固定电话和移动电话。图谱收录在 2025 年 4 月和 2026 年均提出的七个问题，2026 年数据取自 3 月或 9 月的调查。",
+      "https://poll.qu.edu/poll-release?releaseid=3955"
+    ],
+    "monmouth": [
+      "蒙茅斯大学",
+      "蒙茅斯大学民调（Monmouth University Poll）",
+      "#7d8591",
+      "square",
+      "面向美国成年人的电话调查，于 2015 年 4 月和 2023 年 1 月两次提出相同的问题，时间跨度涵盖 ChatGPT 问世前后。图谱收录两次均提出的八个态度问题。",
+      "https://www.monmouth.edu/polling-institute/documents/monmouthpoll_us_021523.pdf/"
+    ],
+    "reutersipsos": [
+      "路透社/益普索",
+      "路透社/益普索 · KnowledgePanel 大样本调查",
+      "#c26a3d",
+      "diamond",
+      "益普索受路透社委托，通过概率抽样的 KnowledgePanel 样本库对约 4,500 名美国成年人开展的在线调查。图谱收录 2025 年 8 月和 2026 年 10 月两轮均提出的五个 AI 问题。",
+      "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-10/Reuters%20Ipsos%20October%20Large%20Issue%20Topline%2010.9_0.pdf"
     ]
   },
   "indicators": {
@@ -106,6 +170,72 @@
       "每位受访者被随机分配至一种 AI 应用场景。指标为高度或完全接受或认可该场景中 AI 应用的受访者比例。",
       "High or complete acceptance or approval of the assigned AI application."
     ],
+    "ygpess": [
+      "总体看法",
+      "对 AI 的总体影响感到悲观",
+      "对 AI 最终产生的总体影响感到非常悲观或比较悲观的受访者比例。",
+      "Very or fairly pessimistic about the impact AI will have overall."
+    ],
+    "ygnegative": [
+      "总体看法",
+      "对 AI 持负面看法",
+      "对 AI 的总体感受为非常负面或比较负面的受访者比例。",
+      "Feel very or fairly negative about AI in general."
+    ],
+    "ygbenefit": [
+      "总体看法",
+      "AI 对社会利大于弊",
+      "认为 AI 对社会的好处大于坏处（大得多或略大）的受访者比例。",
+      "Say the benefits of AI for society somewhat or greatly outweigh the drawbacks."
+    ],
+    "ygussociety": [
+      "总体看法",
+      "AI 对社会的影响将是负面的（美国）",
+      "认为 AI 对社会的影响将非常负面或比较负面的美国成年公民比例。",
+      "Expect the effects of AI on society to be very or somewhat negative, U.S. adult citizens."
+    ],
+    "uqbenefit": [
+      "总体看法",
+      "AI 对本国民众利大于弊",
+      "每位受访者被随机分配至一种 AI 应用。指标为同意（含“略微同意”）该应用对本国民众的益处大于风险的受访者比例。",
+      "Agree that the benefits of the assigned AI application outweigh the risks for people in the country, including somewhat agree."
+    ],
+    "gsbenefit": [
+      "总体看法",
+      "AI 的益处大于风险",
+      "同意“AI 的益处大于风险”的受访者比例。",
+      "Agree that the benefits of AI outweigh the risks."
+    ],
+    "mscbenefit": [
+      "总体看法",
+      "AI 对人类的潜在益处多于风险",
+      "认为 AI 对人类的潜在益处多于潜在风险的受访者比例。",
+      "Say AI has more potential benefits than risks for humanity."
+    ],
+    "quharm": [
+      "总体看法",
+      "AI 对日常生活弊大于利（美国）",
+      "认为 AI 对自己日常生活弊大于利的美国成年人比例。",
+      "Think AI will do more harm than good in their day-to-day life, U.S. adults."
+    ],
+    "monharm": [
+      "总体看法",
+      "AI 对整个社会弊大于利（美国）",
+      "认为如果计算机科学家真能造出具有人工智能的计算机，将对整个社会弊大于利的美国成年人比例。",
+      "Think computers with artificial intelligence would do more harm than good to society as a whole, U.S. adults."
+    ],
+    "monlife": [
+      "总体看法",
+      "会思考的机器将降低生活质量（美国）",
+      "认为能自主思考的机器会损害人类生活质量的美国成年人比例。",
+      "Think machines with the ability to think for themselves will hurt human beings’ quality of life, U.S. adults."
+    ],
+    "ribadhum": [
+      "总体看法",
+      "AI 对人类有害（美国）",
+      "同意“AI 对人类有害”的美国成年人比例。",
+      "Agree that AI is bad for humanity, U.S. adults."
+    ],
     "concern": [
       "兴奋与担忧",
       "对日常使用 AI 更加担忧",
@@ -118,6 +248,12 @@
       "在给出明确回答的受访者中，对 AI 的潜力感到兴奋或以兴奋为主的比例（不含“不确定”、拒答及缺失回答）。未听说过 AI 的人不回答此题。",
       "Excited or mostly excited by the possibilities of AI, among substantive answers."
     ],
+    "gsdanger": [
+      "兴奋与担忧",
+      "认为 AI 的潜在危险非常严重",
+      "认为 AI 的潜在危险“非常严重”的受访者比例。",
+      "Say the potential dangers of AI are very serious."
+    ],
     "trustai": [
       "信任",
       "愿意信任 AI 系统",
@@ -129,6 +265,30 @@
       "高度信任 AI 提供准确信息",
       "听说过 AI 的受访者中，非常信任或完全信任 AI 能提供准确信息的比例。",
       "Trust AI a lot or completely to provide accurate information, among those aware of AI."
+    ],
+    "ygcotrust": [
+      "信任",
+      "相信科技公司会负责任地开发 AI",
+      "对科技公司会负责任地开发 AI 很有信心或比较有信心的受访者比例。",
+      "Great deal or fair amount of confidence that technology companies developing AI will do so responsibly."
+    ],
+    "qubiz": [
+      "信任",
+      "企业使用 AI 不够透明（美国）",
+      "认为企业在公开其 AI 使用情况方面做得不够的美国成年人比例。",
+      "Say businesses are not doing enough to be transparent about their use of AI, U.S. adults."
+    ],
+    "quinterest": [
+      "信任",
+      "AI 开发的主导者不代表自己的利益（美国）",
+      "认为主导 AI 开发的个人或机构不代表自己利益的美国成年人比例。",
+      "Say AI development is led by people or organizations that do not represent their interests, U.S. adults."
+    ],
+    "quhardly": [
+      "信任",
+      "几乎不信任 AI 生成的信息（美国）",
+      "认为 AI 生成的信息几乎从不可信的美国成年人比例。",
+      "Think they can hardly ever trust information generated by AI, U.S. adults."
     ],
     "use": [
       "使用情况",
@@ -154,6 +314,48 @@
       "年末生成式 AI 用户占总人口的比例。",
       "Generative AI users as a share of total population at year-end."
     ],
+    "ygtools": [
+      "使用情况",
+      "目前在使用 AI 工具",
+      "目前在个人生活或工作中使用 AI 工具或技术的受访者比例。",
+      "Currently use AI tools or technology in personal life or at work."
+    ],
+    "ygdaily": [
+      "使用情况",
+      "AI 用户中每天使用的比例",
+      "目前使用 AI 的人中，每天使用一次或更多次的比例。",
+      "Use AI tools at least once a day, among people who currently use them."
+    ],
+    "ygpersonal": [
+      "使用情况",
+      "目前在个人生活中使用 AI",
+      "目前在个人生活中使用 AI 的受访者比例。",
+      "Currently use AI in personal life."
+    ],
+    "ygjobuse": [
+      "使用情况",
+      "目前在工作中使用 AI",
+      "在职受访者中，目前在工作中使用 AI 的比例。",
+      "Currently use AI for their job, among people in work."
+    ],
+    "kpuse": [
+      "使用情况",
+      "经常使用 AI 工具",
+      "至少每隔几个月会在生活、工作或学习中主动使用 AI 工具（含生成式 AI）的受访者比例。",
+      "Intentionally use AI tools for personal, work or study purposes at least every few months."
+    ],
+    "micgenai": [
+      "使用情况",
+      "使用过生成式 AI",
+      "使用过生成式 AI 服务（包括过去用过）的受访者比例。",
+      "Have used generative AI services, now or in the past."
+    ],
+    "pewchatgpt": [
+      "使用情况",
+      "使用过 ChatGPT（美国）",
+      "使用过 ChatGPT 的美国成年人比例。2026 年改为询问是否会使用。",
+      "Have used ChatGPT, U.S. adults; the 2026 question asks whether they ever use it."
+    ],
     "jobs": [
       "工作与就业",
       "预计本国工作岗位将减少",
@@ -166,11 +368,401 @@
       "对在工作场所使用机器人和 AI 持“非常积极”或“比较积极”态度的受访者比例。调查将两者合并设问。",
       "Very or fairly positive about the use of robots and AI in the workplace."
     ],
+    "ygjobloss": [
+      "工作与就业",
+      "AI 减少的岗位多于创造的岗位",
+      "认为在本国，因 AI 自动化而减少的岗位将多于新创造岗位的受访者比例。",
+      "Expect more jobs in the country to be lost to automation by AI than created."
+    ],
+    "ygcurrentjob": [
+      "工作与就业",
+      "担心 AI 影响目前的工作",
+      "全职或兼职受访者中，非常担心或比较担心 AI 影响自己目前工作的比例。",
+      "Very or fairly worried about the impact of AI on their current job, among people in full- or part-time work."
+    ],
+    "ygcareer": [
+      "工作与就业",
+      "担心 AI 影响未来的职业",
+      "未退休受访者中，非常担心或比较担心 AI 影响自己未来职业的比例。",
+      "Very or fairly worried about the impact of AI on their future career, among people who are not retired."
+    ],
+    "iespend": [
+      "工作与就业",
+      "企业在 AI 上的投入超过人工不是好事",
+      "对于部分企业在 AI 系统上的支出开始超过员工支出，认为这是负面发展的受访者比例。",
+      "Say it is a negative development that some companies spend more on AI systems than on human workers."
+    ],
+    "qujobs": [
+      "工作与就业",
+      "AI 会减少就业机会（美国）",
+      "认为 AI 的进步可能会减少就业机会的美国成年人比例。",
+      "Think advances in AI are likely to decrease the number of job opportunities, U.S. adults."
+    ],
+    "monjobs": [
+      "工作与就业",
+      "会思考的机器将损害就业和经济（美国）",
+      "认为能自主思考的机器会损害就业和经济的美国成年人比例。",
+      "Think machines with the ability to think for themselves will hurt jobs and the economy, U.S. adults."
+    ],
+    "rijobs": [
+      "工作与就业",
+      "担心 AI 使太多人永久失业（美国）",
+      "非常担心或比较担心 AI 使太多人永久失业的美国成年人比例。",
+      "Very or somewhat concerned about AI putting too many people out of work permanently, U.S. adults."
+    ],
     "regulate": [
       "监管",
       "支持用法律规范生成式 AI",
       "网民中，支持或非常支持通过立法监管生成式 AI 产品和服务的比例。",
       "Support or strongly support legal regulation of generative AI products and services."
+    ],
+    "yggovtrust": [
+      "监管",
+      "相信政府能有效监管 AI",
+      "对本国现任和未来政府能有效监管 AI 的开发和使用很有信心或比较有信心的受访者比例。",
+      "Great deal or fair amount of confidence in the ability of current and future national governments to effectively regulate AI."
+    ],
+    "yglittle": [
+      "监管",
+      "对 AI 公司的监管太少",
+      "认为 AI 公司受到的监管太少（远远不够或有些不够）的受访者比例。",
+      "Say AI companies face somewhat or far too little regulation."
+    ],
+    "kpreg": [
+      "监管",
+      "AI 需要监管",
+      "每位受访者被随机分配至一种 AI 应用场景。指标为同意（含“略微同意”）该场景中的 AI 需要监管的受访者比例。",
+      "Agree that regulation of the assigned AI application is needed, including somewhat agree."
+    ],
+    "gsrules": [
+      "监管",
+      "需要更严格的 AI 规则",
+      "同意 AI 的开发和使用需要更严格的规则和监管的受访者比例。",
+      "Agree that stronger rules and regulations are needed for AI."
+    ],
+    "mscstrict": [
+      "监管",
+      "希望本国严格监管 AI",
+      "希望本国严格（而非宽松）监管 AI 的受访者比例。",
+      "Prefer that their country regulates AI strictly rather than lightly."
+    ],
+    "iegovfail": [
+      "监管",
+      "政府监管不力是 AI 快速发展的最大风险",
+      "认为 AI 快速发展的最大风险是政府跟不上步伐、未能有效监管的受访者比例。",
+      "Say the biggest risk of AI’s rapid development is governments failing to keep pace and regulate it effectively."
+    ],
+    "ieprofit": [
+      "监管",
+      "应要求 AI 公司与公众分享利润",
+      "认为应要求 AI 公司与公众分享部分利润的受访者比例。",
+      "Say AI companies should be required to share part of their profits with the public."
+    ],
+    "pewlax": [
+      "监管",
+      "更担心美国政府对 AI 监管不足",
+      "就美国政府监管 AI 而言，更担心监管力度不够（而非过度）的美国成年人比例。",
+      "More concerned that the U.S. government will not go far enough regulating AI than that it will go too far, U.S. adults."
+    ],
+    "pewcontrol": [
+      "监管",
+      "希望更多地掌控 AI 在自己生活中的使用",
+      "希望更多地掌控 AI 在自己生活中如何使用的美国成年人比例。",
+      "Would like more control over how AI is used in their life, U.S. adults."
+    ],
+    "qureg": [
+      "监管",
+      "政府对 AI 的监管力度不够（美国）",
+      "认为政府在监管 AI 使用方面做得不够的美国成年人比例。",
+      "Say the government is not doing enough to regulate the use of AI, U.S. adults."
+    ],
+    "ygspeed": [
+      "发展速度",
+      "支持加快 AI 发展",
+      "强烈支持或比较支持加快 AI 的发展速度的受访者比例。",
+      "Strongly or somewhat support speeding up the development of AI."
+    ],
+    "ygrate": [
+      "发展速度",
+      "支持 AI 维持现有发展速度",
+      "强烈支持或比较支持让 AI 按目前的速度继续发展的受访者比例。",
+      "Strongly or somewhat support letting AI development carry on at its current rate."
+    ],
+    "ygslow": [
+      "发展速度",
+      "支持放慢 AI 发展",
+      "强烈支持或比较支持放慢 AI 的发展速度，但允许其继续的受访者比例。",
+      "Strongly or somewhat support slowing down the development of AI while letting it continue."
+    ],
+    "ygpause": [
+      "发展速度",
+      "支持暂停 AI 开发",
+      "强烈支持或比较支持暂停 AI 开发，以后再允许其继续的受访者比例。",
+      "Strongly or somewhat support temporarily pausing the development of AI before letting it continue."
+    ],
+    "ygstop": [
+      "发展速度",
+      "支持永久停止 AI 开发",
+      "强烈支持或比较支持永久停止 AI 开发，只允许使用已有的 AI 技术的受访者比例。",
+      "Strongly or somewhat support permanently stopping the development of AI and only allowing the AI that exists today."
+    ],
+    "ygban": [
+      "发展速度",
+      "支持全面禁止 AI",
+      "强烈支持或比较支持永久停止 AI 开发，并禁止使用一切 AI 技术的受访者比例。",
+      "Strongly or somewhat support permanently stopping the development of AI and banning the use of all AI technology."
+    ],
+    "ygagree": [
+      "发展速度",
+      "西方应与非民主国家达成 AI 协议",
+      "认为西方国家应尝试就 AI 的开发速度和方式与非民主国家达成协议的受访者比例。",
+      "Say the West should try to reach an agreement with undemocratic countries on the speed and ways in which AI is developed."
+    ],
+    "ygwest": [
+      "发展速度",
+      "即使对手不减速，西方也应放慢 AI 开发",
+      "如果非民主国家表示无意放慢 AI 开发，认为西方国家仍应放慢或停止自身 AI 开发的受访者比例。",
+      "Say Western countries should slow or stop their own AI development even if undemocratic countries do not slow theirs."
+    ],
+    "iepace": [
+      "发展速度",
+      "不应为任何保护目标放慢 AI 发展",
+      "在被问及哪些方面应优先保护、即使因此放慢 AI 发展时，认为不应为其中任何一项放慢 AI 发展的受访者比例。",
+      "Say AI development should not be slowed down to protect online safety, personal data or creators’ rights."
+    ],
+    "ygextinct": [
+      "风险与前景",
+      "AI 是最可能导致人类灭绝的原因之一",
+      "从 11 种可能的原因中最多选三项时，把机器人或 AI 列为最可能导致人类灭绝的原因之一的受访者比例。",
+      "Name robots or artificial intelligence among up to three most likely causes of human extinction."
+    ],
+    "ygfirst": [
+      "风险与前景",
+      "提到 AI 先想到日常生活",
+      "谈到 AI 时，首先想到它对日常生活（如就业和社会）的影响，而非对人类存亡的影响的受访者比例。",
+      "First thought about AI is its impact on everyday life, such as jobs and society, rather than on humanity’s survival."
+    ],
+    "ygdisease": [
+      "风险与前景",
+      "AI 有望治愈多数重大疾病",
+      "认为 AI 有能力在未来 5–10 年内治愈大多数重大疾病，并且很可能或比较可能实现的受访者比例。",
+      "Think AI has the potential to cure most major diseases in the next 5–10 years and that this is very or fairly likely to happen."
+    ],
+    "yggrowth": [
+      "风险与前景",
+      "AI 有望大幅加快经济增长",
+      "认为 AI 有能力大幅加快经济增长，并且很可能或比较可能实现的受访者比例。",
+      "Think AI has the potential to greatly accelerate economic growth and that this is very or fairly likely to happen."
+    ],
+    "ygfreedom": [
+      "风险与前景",
+      "AI 有望大幅增进自由和民主",
+      "认为 AI 有能力大幅增进自由和民主，并且很可能或比较可能实现的受访者比例。",
+      "Think AI has the potential to dramatically improve freedom and democracy and that this is very or fairly likely to happen."
+    ],
+    "ygend": [
+      "风险与前景",
+      "AI 可能终结人类文明",
+      "认为 AI 有能力终结人类文明，并且很可能或比较可能实现的受访者比例。",
+      "Think AI has the potential to bring about the end of human civilization and that this is very or fairly likely to happen."
+    ],
+    "pewharm": [
+      "风险与前景",
+      "AI 很可能严重危害人类（美国）",
+      "认为未来 20 年内 AI 极有可能或很可能对人类造成重大危害的美国成年人比例。",
+      "Think it extremely or very likely that AI will cause major harm to humans in the next 20 years, U.S. adults."
+    ],
+    "riunpredict": [
+      "风险与前景",
+      "AI 的后果最终将无法控制（美国）",
+      "同意“AI 将带来人类最终无法控制的、难以预料的后果”的美国成年人比例。",
+      "Agree that AI will have unpredictable consequences that people will ultimately not be able to control, U.S. adults."
+    ],
+    "ririsk": [
+      "风险与前景",
+      "AI 失控可能危及人类的未来（美国）",
+      "同意“AI 失控的影响可能极其有害，以至危及人类未来”的美国成年人比例。",
+      "Agree that the uncontrollable effects of AI could be so harmful that they may risk the future of humankind, U.S. adults."
+    ],
+    "iethink": [
+      "AI 与人类思维",
+      "AI 已经能像人一样思考",
+      "认为 AI 已经能像人一样思考的受访者比例。",
+      "Say AI can already think like a human."
+    ],
+    "iecognition": [
+      "AI 与人类思维",
+      "AI 使人更依赖、更缺乏独立思考",
+      "认为 AI 正使人们越来越依赖它、独立思考能力下降的受访者比例。",
+      "Say AI is making people increasingly dependent and less capable of independent thought."
+    ],
+    "iehuman": [
+      "AI 与人类思维",
+      "即使 AI 更强，仍应由人类做主要决策",
+      "假设 AI 在几乎所有智力任务上都胜过人类，认为人类仍应是主要决策者的受访者比例。",
+      "Say humans should remain the main decision-makers even if AI could do almost every intellectual task better."
+    ],
+    "iemanip": [
+      "AI 与人类思维",
+      "AI 个性化内容使人更易被操纵",
+      "认为 AI 按个人偏好定制内容会使人更容易受到影响和操纵的受访者比例。",
+      "Say AI personalization makes people more susceptible to influence and manipulation."
+    ],
+    "ieskills": [
+      "AI 与人类思维",
+      "更担心因依赖 AI 而丧失技能和自主性",
+      "就 AI 对人类认知的影响而言，相比错失 AI 的好处，更担心因依赖 AI 而丧失技能和自主性的受访者比例。",
+      "More concerned about losing human skills and autonomy through dependence on AI than about missing out on its benefits."
+    ],
+    "yghealth": [
+      "各领域的影响与应用",
+      "AI 对医疗和医学的影响是正面的",
+      "认为 AI 迄今对医疗和医学产生了非常正面或比较正面影响的受访者比例。",
+      "Think AI has had a very or fairly positive impact on healthcare and medicine."
+    ],
+    "ygcrime": [
+      "各领域的影响与应用",
+      "AI 对打击犯罪的影响是正面的",
+      "认为 AI 迄今对打击犯罪产生了非常正面或比较正面影响的受访者比例。",
+      "Think AI has had a very or fairly positive impact on fighting crime."
+    ],
+    "ygeducation": [
+      "各领域的影响与应用",
+      "AI 对学校教育的影响是正面的",
+      "认为 AI 迄今对学校教育产生了非常正面或比较正面影响的受访者比例。",
+      "Think AI has had a very or fairly positive impact on schooling and education."
+    ],
+    "ygtransport": [
+      "各领域的影响与应用",
+      "AI 对交通运输的影响是正面的",
+      "认为 AI 迄今对交通运输产生了非常正面或比较正面影响的受访者比例。",
+      "Think AI has had a very or fairly positive impact on transportation."
+    ],
+    "ygculture": [
+      "各领域的影响与应用",
+      "AI 对创意文化的影响是正面的",
+      "认为 AI 迄今对时尚、艺术、音乐、影视和游戏等创意文化产生了非常正面或比较正面影响的受访者比例。",
+      "Think AI has had a very or fairly positive impact on creative culture such as fashion, art, music, film, TV and games."
+    ],
+    "ygconvenience": [
+      "各领域的影响与应用",
+      "AI 对日常生活便利的影响是正面的",
+      "认为 AI 迄今对日常生活的便利程度产生了非常正面或比较正面影响的受访者比例。",
+      "Think AI has had a very or fairly positive impact on the ease and convenience of daily life."
+    ],
+    "ygworkplace": [
+      "各领域的影响与应用",
+      "AI 对日常工作便利的影响是正面的",
+      "认为 AI 迄今对日常工作的便利程度产生了非常正面或比较正面影响的受访者比例。",
+      "Think AI has had a very or fairly positive impact on the ease and convenience of day-to-day work."
+    ],
+    "ygdating": [
+      "各领域的影响与应用",
+      "AI 对约会和恋爱的影响是正面的",
+      "认为 AI 迄今对约会和恋爱产生了非常正面或比较正面影响的受访者比例。",
+      "Think AI has had a very or fairly positive impact on dating and romance."
+    ],
+    "ygjobsecurity": [
+      "各领域的影响与应用",
+      "AI 对工作稳定性的影响是正面的",
+      "认为 AI 迄今对工作稳定性产生了非常正面或比较正面影响的受访者比例。",
+      "Think AI has had a very or fairly positive impact on job security."
+    ],
+    "ygsociety": [
+      "各领域的影响与应用",
+      "AI 对社会整体的影响是正面的",
+      "认为 AI 迄今对本国社会整体产生了非常正面或比较正面影响的受访者比例。",
+      "Think AI has had a very or fairly positive impact on society in the country in general."
+    ],
+    "ygyoung": [
+      "各领域的影响与应用",
+      "AI 对最年轻的几代人的影响是正面的",
+      "认为 AI 迄今对最年轻的几代人产生了非常正面或比较正面影响的受访者比例。",
+      "Think AI has had a very or fairly positive impact on the youngest generations."
+    ],
+    "ygpeace": [
+      "各领域的影响与应用",
+      "AI 对国际和平与安全的影响是正面的",
+      "认为 AI 迄今对国际和平与安全产生了非常正面或比较正面影响的受访者比例。",
+      "Think AI has had a very or fairly positive impact on international peace and security."
+    ],
+    "yggovernment": [
+      "各领域的影响与应用",
+      "AI 对政府运作的影响是正面的",
+      "认为 AI 迄今对地方和中央政府的运作产生了非常正面或比较正面影响的受访者比例。",
+      "Think AI has had a very or fairly positive impact on the running of local and national government."
+    ],
+    "ygdemocracy": [
+      "各领域的影响与应用",
+      "AI 对本国民主的影响是正面的",
+      "认为 AI 迄今对本国民主产生了非常正面或比较正面影响的受访者比例。",
+      "Think AI has had a very or fairly positive impact on democracy in the country."
+    ],
+    "ygservice": [
+      "各领域的影响与应用",
+      "AI 对客户服务的影响是正面的",
+      "认为 AI 迄今对客户服务产生了非常正面或比较正面影响的受访者比例。",
+      "Think AI has had a very or fairly positive impact on customer service."
+    ],
+    "ygnews": [
+      "各领域的影响与应用",
+      "AI 对新闻和媒体的影响是正面的",
+      "认为 AI 迄今对新闻和媒体产生了非常正面或比较正面影响的受访者比例。",
+      "Think AI has had a very or fairly positive impact on news and the media."
+    ],
+    "ygold": [
+      "各领域的影响与应用",
+      "AI 对最年长的几代人的影响是正面的",
+      "认为 AI 迄今对最年长的几代人产生了非常正面或比较正面影响的受访者比例。",
+      "Think AI has had a very or fairly positive impact on the oldest generations."
+    ],
+    "ygeconomy": [
+      "各领域的影响与应用",
+      "AI 对国民经济的影响是正面的",
+      "认为 AI 迄今对国民经济产生了非常正面或比较正面影响的受访者比例。",
+      "Think AI has had a very or fairly positive impact on the national economy."
+    ],
+    "quedu": [
+      "各领域的影响与应用",
+      "AI 对教育弊大于利（美国）",
+      "认为 AI 对教育弊大于利的美国成年人比例。",
+      "Think AI will do more harm than good in education, U.S. adults."
+    ],
+    "mondrone": [
+      "各领域的影响与应用",
+      "让 AI 无人机决定攻击目标是好主意（美国）",
+      "认为将 AI 用于能区分敌方战斗人员与平民、并决定攻击哪些建筑的武装军用无人机是好主意的美国成年人比例。",
+      "Say it is a good idea to use AI for armed military drones that tell enemy combatants from civilians and decide which buildings to attack, U.S. adults."
+    ],
+    "monnurse": [
+      "各领域的影响与应用",
+      "用 AI 机器人护理病人是好主意（美国）",
+      "认为将 AI 用于能诊断病情并决定何时给药的护理机器人是好主意的美国成年人比例。",
+      "Say it is a good idea to use AI for robotic nurses for bedridden patients that diagnose situations and decide when to administer medicine, U.S. adults."
+    ],
+    "montruck": [
+      "各领域的影响与应用",
+      "用自动驾驶卡车送货是好主意（美国）",
+      "认为将 AI 用于用于本地送货的自动驾驶卡车是好主意的美国成年人比例。",
+      "Say it is a good idea to use AI for self-driving local delivery trucks, U.S. adults."
+    ],
+    "monrisky": [
+      "各领域的影响与应用",
+      "让 AI 机器从事高危工作是好主意（美国）",
+      "认为将 AI 用于从事煤矿开采等高危工作的机器是好主意的美国成年人比例。",
+      "Say it is a good idea to use AI for machines that perform risky jobs such as coal mining, U.S. adults."
+    ],
+    "monnuclear": [
+      "各领域的影响与应用",
+      "让 AI 管理核电站安全是好主意（美国）",
+      "认为将 AI 用于监测核电站安全运行并作出决策的机器是好主意的美国成年人比例。",
+      "Say it is a good idea to use AI for machines that monitor and make decisions about the safety operations of a nuclear power plant, U.S. adults."
+    ],
+    "rimilitary": [
+      "各领域的影响与应用",
+      "政府不应让 AI 决定军事打击目标（美国）",
+      "同意“政府不应使用 AI 来确定军事打击目标”的美国成年人比例。",
+      "Agree that the government should not use AI to determine the target of a military strike, U.S. adults."
     ]
   },
   "questions": {
@@ -190,6 +782,50 @@
       "zh": "有多少人对 AI 的接受度很高？",
       "en": "How many people highly accept AI?"
     },
+    "ygpess": {
+      "zh": "人们对 AI 的总体影响感到悲观吗？",
+      "en": "Are people pessimistic about AI’s overall impact?"
+    },
+    "ygnegative": {
+      "zh": "人们对 AI 持负面看法吗？",
+      "en": "Do people feel negative about AI?"
+    },
+    "ygbenefit": {
+      "zh": "AI 对社会利大于弊吗？",
+      "en": "Do AI’s benefits for society outweigh its drawbacks?"
+    },
+    "ygussociety": {
+      "zh": "美国人认为 AI 会对社会产生负面影响吗？",
+      "en": "Do Americans expect AI to affect society negatively?"
+    },
+    "uqbenefit": {
+      "zh": "对本国民众而言，AI 的益处大于风险吗？",
+      "en": "Do AI’s benefits outweigh its risks for people in the country?"
+    },
+    "gsbenefit": {
+      "zh": "人们认为 AI 的益处大于风险吗？",
+      "en": "Do the benefits of AI outweigh the risks?"
+    },
+    "mscbenefit": {
+      "zh": "对人类而言，AI 的益处多于风险吗？",
+      "en": "Does AI bring humanity more benefits than risks?"
+    },
+    "quharm": {
+      "zh": "美国人认为 AI 对日常生活弊大于利吗？",
+      "en": "Do Americans think AI will do more harm than good in daily life?"
+    },
+    "monharm": {
+      "zh": "美国人认为 AI 对社会弊大于利吗？",
+      "en": "Do Americans think AI would do society more harm than good?"
+    },
+    "monlife": {
+      "zh": "美国人认为会思考的机器将降低生活质量吗？",
+      "en": "Do Americans think thinking machines will hurt quality of life?"
+    },
+    "ribadhum": {
+      "zh": "美国人认为 AI 对人类有害吗？",
+      "en": "Do Americans think AI is bad for humanity?"
+    },
     "concern": {
       "zh": "人们对 AI 的担忧是否多于兴奋？",
       "en": "Are people more concerned than excited about AI?"
@@ -198,6 +834,10 @@
       "zh": "人们对 AI 的潜力感到兴奋吗？",
       "en": "Are people excited about what AI can do?"
     },
+    "gsdanger": {
+      "zh": "人们认为 AI 的潜在危险非常严重吗？",
+      "en": "Do people see the dangers of AI as very serious?"
+    },
     "trustai": {
       "zh": "人们愿意信任 AI 系统吗？",
       "en": "Are people willing to trust AI systems?"
@@ -205,6 +845,22 @@
     "trustinfo": {
       "zh": "人们相信 AI 能提供准确信息吗？",
       "en": "Do people trust AI to give accurate information?"
+    },
+    "ygcotrust": {
+      "zh": "人们相信科技公司会负责任地开发 AI 吗？",
+      "en": "Do people trust technology companies to develop AI responsibly?"
+    },
+    "qubiz": {
+      "zh": "美国人认为企业使用 AI 足够透明吗？",
+      "en": "Do Americans think businesses are open enough about using AI?"
+    },
+    "quinterest": {
+      "zh": "美国人认为 AI 的主导者代表自己的利益吗？",
+      "en": "Do Americans feel represented by those leading AI?"
+    },
+    "quhardly": {
+      "zh": "有多少美国人几乎不信任 AI 生成的信息？",
+      "en": "How many Americans hardly ever trust AI information?"
     },
     "use": {
       "zh": "有多少人使用过 AI？",
@@ -222,6 +878,34 @@
       "zh": "生成式 AI 用户占总人口的比例是多少？",
       "en": "What share of the population uses generative AI?"
     },
+    "ygtools": {
+      "zh": "有多少人目前在使用 AI 工具？",
+      "en": "How many people currently use AI tools?"
+    },
+    "ygdaily": {
+      "zh": "AI 用户中有多少人每天都用？",
+      "en": "How many AI users use it every day?"
+    },
+    "ygpersonal": {
+      "zh": "有多少人在个人生活中使用 AI？",
+      "en": "How many people use AI in their personal life?"
+    },
+    "ygjobuse": {
+      "zh": "有多少在职者在工作中使用 AI？",
+      "en": "How many workers use AI for their job?"
+    },
+    "kpuse": {
+      "zh": "有多少人经常使用 AI 工具？",
+      "en": "How many people use AI tools regularly?"
+    },
+    "micgenai": {
+      "zh": "有多少人使用过生成式 AI？",
+      "en": "How many people have used generative AI?"
+    },
+    "pewchatgpt": {
+      "zh": "有多少美国人使用过 ChatGPT？",
+      "en": "How many Americans have used ChatGPT?"
+    },
     "jobs": {
       "zh": "AI 会减少本国的就业岗位吗？",
       "en": "Will AI mean fewer jobs in their country?"
@@ -230,9 +914,269 @@
       "zh": "人们对在工作场所使用机器人和 AI 持积极态度吗？",
       "en": "Do people feel positive about robots and AI at work?"
     },
+    "ygjobloss": {
+      "zh": "AI 减少的岗位会多于创造的岗位吗？",
+      "en": "Will AI cost more jobs than it creates?"
+    },
+    "ygcurrentjob": {
+      "zh": "在职者担心 AI 影响目前的工作吗？",
+      "en": "Are workers worried about AI and their current job?"
+    },
+    "ygcareer": {
+      "zh": "人们担心 AI 影响未来的职业吗？",
+      "en": "Are people worried about AI and their future career?"
+    },
+    "iespend": {
+      "zh": "企业在 AI 上的投入超过人工是坏事吗？",
+      "en": "Is it bad that companies spend more on AI than on workers?"
+    },
+    "qujobs": {
+      "zh": "美国人认为 AI 会减少就业机会吗？",
+      "en": "Do Americans think AI will reduce job opportunities?"
+    },
+    "monjobs": {
+      "zh": "美国人认为会思考的机器将损害就业吗？",
+      "en": "Do Americans think thinking machines will hurt jobs and the economy?"
+    },
+    "rijobs": {
+      "zh": "美国人担心 AI 使太多人永久失业吗？",
+      "en": "Do Americans worry that AI will permanently end too many jobs?"
+    },
     "regulate": {
       "zh": "人们支持通过立法监管生成式 AI 吗？",
       "en": "Do people support regulating generative AI by law?"
+    },
+    "yggovtrust": {
+      "zh": "人们相信政府能有效监管 AI 吗？",
+      "en": "Do people trust governments to regulate AI effectively?"
+    },
+    "yglittle": {
+      "zh": "对 AI 公司的监管是否太少？",
+      "en": "Do AI companies face too little regulation?"
+    },
+    "kpreg": {
+      "zh": "人们认为 AI 需要监管吗？",
+      "en": "Do people think AI needs regulation?"
+    },
+    "gsrules": {
+      "zh": "需要更严格的规则来监管 AI 吗？",
+      "en": "Are stronger rules needed for AI?"
+    },
+    "mscstrict": {
+      "zh": "人们希望本国严格监管 AI 吗？",
+      "en": "Do people want their country to regulate AI strictly?"
+    },
+    "iegovfail": {
+      "zh": "AI 快速发展的最大风险是政府监管不力吗？",
+      "en": "Is weak government regulation the biggest risk of AI?"
+    },
+    "ieprofit": {
+      "zh": "应要求 AI 公司与公众分享利润吗？",
+      "en": "Should AI companies have to share profits with the public?"
+    },
+    "pewlax": {
+      "zh": "美国人更担心政府对 AI 监管不足吗？",
+      "en": "Do Americans worry more about too little AI regulation?"
+    },
+    "pewcontrol": {
+      "zh": "美国人希望更多地掌控 AI 在生活中的使用吗？",
+      "en": "Do Americans want more control over AI in their lives?"
+    },
+    "qureg": {
+      "zh": "美国人认为政府对 AI 的监管够吗？",
+      "en": "Do Americans think the government does enough to regulate AI?"
+    },
+    "ygspeed": {
+      "zh": "人们支持加快 AI 的发展吗？",
+      "en": "Do people support speeding up AI development?"
+    },
+    "ygrate": {
+      "zh": "人们支持 AI 按目前的速度发展吗？",
+      "en": "Do people support AI development at its current pace?"
+    },
+    "ygslow": {
+      "zh": "人们支持放慢 AI 的发展吗？",
+      "en": "Do people support slowing down AI development?"
+    },
+    "ygpause": {
+      "zh": "人们支持暂停 AI 开发吗？",
+      "en": "Do people support a temporary pause in AI development?"
+    },
+    "ygstop": {
+      "zh": "人们支持永久停止 AI 开发吗？",
+      "en": "Do people support permanently stopping AI development?"
+    },
+    "ygban": {
+      "zh": "人们支持全面禁止 AI 吗？",
+      "en": "Do people support banning all AI?"
+    },
+    "ygagree": {
+      "zh": "西方应与非民主国家就 AI 达成协议吗？",
+      "en": "Should the West seek an AI agreement with undemocratic countries?"
+    },
+    "ygwest": {
+      "zh": "即使别国不减速，西方也应放慢 AI 开发吗？",
+      "en": "Should the West slow AI even if others do not?"
+    },
+    "iepace": {
+      "zh": "是否不应为任何保护目标放慢 AI 发展？",
+      "en": "Should AI development not be slowed for any safeguard?"
+    },
+    "ygextinct": {
+      "zh": "有多少人认为 AI 最可能导致人类灭绝？",
+      "en": "How many people see AI as a likely cause of human extinction?"
+    },
+    "ygfirst": {
+      "zh": "提到 AI，人们首先想到的是日常生活吗？",
+      "en": "Do people think first of everyday life when AI comes up?"
+    },
+    "ygdisease": {
+      "zh": "AI 有望在 5–10 年内治愈大多数重大疾病吗？",
+      "en": "Is AI likely to cure most major diseases within 5–10 years?"
+    },
+    "yggrowth": {
+      "zh": "AI 有望大幅加快经济增长吗？",
+      "en": "Is AI likely to greatly accelerate economic growth?"
+    },
+    "ygfreedom": {
+      "zh": "AI 有望大幅增进自由和民主吗？",
+      "en": "Is AI likely to dramatically improve freedom and democracy?"
+    },
+    "ygend": {
+      "zh": "AI 会终结人类文明吗？",
+      "en": "Is AI likely to bring about the end of human civilization?"
+    },
+    "pewharm": {
+      "zh": "美国人认为 AI 很可能严重危害人类吗？",
+      "en": "Do Americans expect AI to cause major harm to humans?"
+    },
+    "riunpredict": {
+      "zh": "美国人认为 AI 的后果最终会失控吗？",
+      "en": "Do Americans think AI’s consequences will be beyond our control?"
+    },
+    "ririsk": {
+      "zh": "美国人认为 AI 可能危及人类的未来吗？",
+      "en": "Do Americans think AI could put humankind’s future at risk?"
+    },
+    "iethink": {
+      "zh": "人们认为 AI 已经能像人一样思考吗？",
+      "en": "Do people think AI can already think like a human?"
+    },
+    "iecognition": {
+      "zh": "AI 正在削弱人们的独立思考能力吗？",
+      "en": "Is AI making people less able to think for themselves?"
+    },
+    "iehuman": {
+      "zh": "即使 AI 更强，仍应由人类做主要决策吗？",
+      "en": "Should humans stay the main decision-makers even if AI does better?"
+    },
+    "iemanip": {
+      "zh": "AI 个性化内容会使人更易被操纵吗？",
+      "en": "Does AI personalization make people easier to manipulate?"
+    },
+    "ieskills": {
+      "zh": "人们更担心因依赖 AI 而丧失技能吗？",
+      "en": "Do people worry more about losing skills to AI than missing out?"
+    },
+    "yghealth": {
+      "zh": "AI 对医疗和医学的影响是正面的吗？",
+      "en": "Has AI had a positive impact on healthcare and medicine?"
+    },
+    "ygcrime": {
+      "zh": "AI 对打击犯罪的影响是正面的吗？",
+      "en": "Has AI had a positive impact on fighting crime?"
+    },
+    "ygeducation": {
+      "zh": "AI 对学校教育的影响是正面的吗？",
+      "en": "Has AI had a positive impact on schooling and education?"
+    },
+    "ygtransport": {
+      "zh": "AI 对交通运输的影响是正面的吗？",
+      "en": "Has AI had a positive impact on transportation?"
+    },
+    "ygculture": {
+      "zh": "AI 对创意文化的影响是正面的吗？",
+      "en": "Has AI had a positive impact on creative culture?"
+    },
+    "ygconvenience": {
+      "zh": "AI 对日常生活的便利程度的影响是正面的吗？",
+      "en": "Has AI had a positive impact on the ease and convenience of daily life?"
+    },
+    "ygworkplace": {
+      "zh": "AI 对日常工作的便利程度的影响是正面的吗？",
+      "en": "Has AI had a positive impact on the ease and convenience of day-to-day work?"
+    },
+    "ygdating": {
+      "zh": "AI 对约会和恋爱的影响是正面的吗？",
+      "en": "Has AI had a positive impact on dating and romance?"
+    },
+    "ygjobsecurity": {
+      "zh": "AI 对工作稳定性的影响是正面的吗？",
+      "en": "Has AI had a positive impact on job security?"
+    },
+    "ygsociety": {
+      "zh": "AI 对本国社会的影响是正面的吗？",
+      "en": "Has AI had a positive impact on their country’s society?"
+    },
+    "ygyoung": {
+      "zh": "AI 对最年轻的几代人的影响是正面的吗？",
+      "en": "Has AI had a positive impact on the youngest generations?"
+    },
+    "ygpeace": {
+      "zh": "AI 对国际和平与安全的影响是正面的吗？",
+      "en": "Has AI had a positive impact on international peace and security?"
+    },
+    "yggovernment": {
+      "zh": "AI 对地方和中央政府的运作的影响是正面的吗？",
+      "en": "Has AI had a positive impact on the running of local and national government?"
+    },
+    "ygdemocracy": {
+      "zh": "AI 对本国民主的影响是正面的吗？",
+      "en": "Has AI had a positive impact on democracy in their country?"
+    },
+    "ygservice": {
+      "zh": "AI 对客户服务的影响是正面的吗？",
+      "en": "Has AI had a positive impact on customer service?"
+    },
+    "ygnews": {
+      "zh": "AI 对新闻和媒体的影响是正面的吗？",
+      "en": "Has AI had a positive impact on news and the media?"
+    },
+    "ygold": {
+      "zh": "AI 对最年长的几代人的影响是正面的吗？",
+      "en": "Has AI had a positive impact on the oldest generations?"
+    },
+    "ygeconomy": {
+      "zh": "AI 对国民经济的影响是正面的吗？",
+      "en": "Has AI had a positive impact on the national economy?"
+    },
+    "quedu": {
+      "zh": "美国人认为 AI 对教育弊大于利吗？",
+      "en": "Do Americans think AI will do more harm than good in education?"
+    },
+    "mondrone": {
+      "zh": "让 AI 无人机决定攻击目标是好主意吗？",
+      "en": "Is it a good idea to let AI drones choose what to attack?"
+    },
+    "monnurse": {
+      "zh": "用 AI 机器人护理病人是好主意吗？",
+      "en": "Are robotic nurses a good idea?"
+    },
+    "montruck": {
+      "zh": "用自动驾驶卡车送货是好主意吗？",
+      "en": "Are self-driving delivery trucks a good idea?"
+    },
+    "monrisky": {
+      "zh": "让 AI 机器从事高危工作是好主意吗？",
+      "en": "Is it a good idea for AI machines to do risky jobs?"
+    },
+    "monnuclear": {
+      "zh": "让 AI 管理核电站安全是好主意吗？",
+      "en": "Is it a good idea for AI to run nuclear plant safety?"
+    },
+    "rimilitary": {
+      "zh": "美国人反对由 AI 决定军事打击目标吗？",
+      "en": "Do Americans oppose letting AI choose military targets?"
     }
   },
   "en": {
@@ -257,6 +1201,61 @@
         "High acceptance of AI",
         "Each respondent was assigned one AI application. Share who highly or completely accept or approve of its use."
       ],
+      "ygpess": [
+        "Overall views",
+        "Pessimistic about AI’s overall impact",
+        "Share very or fairly pessimistic about the impact AI will have overall."
+      ],
+      "ygnegative": [
+        "Overall views",
+        "Negative about AI",
+        "Share who in general feel very or fairly negative about AI."
+      ],
+      "ygbenefit": [
+        "Overall views",
+        "AI’s benefits for society outweigh drawbacks",
+        "Share who say the benefits of AI for society outweigh the drawbacks, either somewhat or greatly."
+      ],
+      "ygussociety": [
+        "Overall views",
+        "AI’s effects on society will be negative (U.S.)",
+        "Share of U.S. adult citizens who expect the effects of AI on society to be very or somewhat negative."
+      ],
+      "uqbenefit": [
+        "Overall views",
+        "Benefits outweigh risks for people in the country",
+        "Each respondent was assigned one AI application. Share who agree that its benefits outweigh its risks for people in their country generally, including those who somewhat agree."
+      ],
+      "gsbenefit": [
+        "Overall views",
+        "Benefits of AI outweigh the risks",
+        "Share who agree that the benefits of AI outweigh the risks."
+      ],
+      "mscbenefit": [
+        "Overall views",
+        "More benefits than risks for humanity",
+        "Share who say AI has more potential benefits than risks for humanity."
+      ],
+      "quharm": [
+        "Overall views",
+        "AI will do more harm in daily life (U.S.)",
+        "Share of U.S. adults who think AI will do more harm than good in their day-to-day life."
+      ],
+      "monharm": [
+        "Overall views",
+        "AI would do society more harm than good (U.S.)",
+        "Share of U.S. adults who think that, if scientists really could develop computers with artificial intelligence, it would do society as a whole more harm than good."
+      ],
+      "monlife": [
+        "Overall views",
+        "Thinking machines will hurt quality of life (U.S.)",
+        "Share of U.S. adults who think machines with the ability to think for themselves will hurt human beings’ quality of life."
+      ],
+      "ribadhum": [
+        "Overall views",
+        "AI is bad for humanity (U.S.)",
+        "Share of U.S. adults who agree that AI is bad for humanity."
+      ],
       "concern": [
         "Excitement and concern",
         "More concerned than excited about AI",
@@ -267,6 +1266,11 @@
         "Excited or mostly excited about AI",
         "Share excited or mostly excited by the possibilities of AI, among people who gave a clear answer. People unaware of AI were not asked."
       ],
+      "gsdanger": [
+        "Excitement and concern",
+        "Dangers of AI are “very serious”",
+        "Share who say the potential dangers of AI are “very serious.”"
+      ],
       "trustai": [
         "Trust",
         "Willing to trust AI systems",
@@ -276,6 +1280,26 @@
         "Trust",
         "High trust in the accuracy of AI information",
         "Share of people who have heard of AI who trust it a lot or completely to provide accurate information."
+      ],
+      "ygcotrust": [
+        "Trust",
+        "Confidence in AI companies",
+        "Share with a great deal or a fair amount of confidence that the technology companies developing AI will do so responsibly."
+      ],
+      "qubiz": [
+        "Trust",
+        "Businesses are not open enough about AI (U.S.)",
+        "Share of U.S. adults who say businesses are not doing enough to be transparent about their use of AI."
+      ],
+      "quinterest": [
+        "Trust",
+        "AI’s developers do not represent them (U.S.)",
+        "Share of U.S. adults who say AI development is being led by people or organizations that do not represent their interests."
+      ],
+      "quhardly": [
+        "Trust",
+        "Hardly ever trust AI information (U.S.)",
+        "Share of U.S. adults who think they can hardly ever trust the information generated by AI."
       ],
       "use": [
         "Use",
@@ -297,6 +1321,41 @@
         "Generative AI users as a share of the population",
         "Generative AI users as a share of the total population, at the end of the year."
       ],
+      "ygtools": [
+        "Use",
+        "Currently use AI tools",
+        "Share who currently use AI tools or technology in their personal life or at work."
+      ],
+      "ygdaily": [
+        "Use",
+        "Daily use among AI users",
+        "Share of current AI users who use AI tools at least once a day, for any purpose."
+      ],
+      "ygpersonal": [
+        "Use",
+        "Use AI in personal life",
+        "Share who currently use AI in their personal life."
+      ],
+      "ygjobuse": [
+        "Use",
+        "Use AI for work",
+        "Share of people in work who currently use AI for their job."
+      ],
+      "kpuse": [
+        "Use",
+        "Regular use of AI tools",
+        "Share who intentionally use AI tools, including generative AI, for personal, work or study purposes at least every few months."
+      ],
+      "micgenai": [
+        "Use",
+        "Have used generative AI",
+        "Share who use generative AI services or have used them in the past."
+      ],
+      "pewchatgpt": [
+        "Use",
+        "Used ChatGPT (U.S.)",
+        "Share of U.S. adults who have used ChatGPT. In 2026 the question asked whether they ever use it."
+      ],
       "jobs": [
         "Work and jobs",
         "Expect AI to reduce jobs",
@@ -307,10 +1366,335 @@
         "Positive about robots and AI at work",
         "Share very or fairly positive about the use of robots and AI in the workplace. The question asks about both together."
       ],
+      "ygjobloss": [
+        "Work and jobs",
+        "More jobs lost than created",
+        "Share who expect more jobs in their country to be lost to automation by AI than created."
+      ],
+      "ygcurrentjob": [
+        "Work and jobs",
+        "Worried about their current job",
+        "Share of people in full- or part-time work who are very or fairly worried about the impact AI will have on their current job."
+      ],
+      "ygcareer": [
+        "Work and jobs",
+        "Worried about their future career",
+        "Share of people who are not retired who are very or fairly worried about the impact AI will have on their future career."
+      ],
+      "iespend": [
+        "Work and jobs",
+        "Spending more on AI than on workers is negative",
+        "Share who say it is a negative development that some companies are starting to spend more on AI systems than on human workers."
+      ],
+      "qujobs": [
+        "Work and jobs",
+        "AI will mean fewer job opportunities (U.S.)",
+        "Share of U.S. adults who think advances in AI are likely to lead to a decrease in the number of job opportunities."
+      ],
+      "monjobs": [
+        "Work and jobs",
+        "Thinking machines will hurt jobs (U.S.)",
+        "Share of U.S. adults who think machines with the ability to think for themselves will hurt jobs and the economy."
+      ],
+      "rijobs": [
+        "Work and jobs",
+        "Worry that AI will end too many jobs (U.S.)",
+        "Share of U.S. adults very or somewhat concerned about AI putting too many people out of work permanently."
+      ],
       "regulate": [
         "Regulation",
         "Support for regulating generative AI",
         "Share of internet users who support or strongly support regulating generative AI products and services by law."
+      ],
+      "yggovtrust": [
+        "Regulation",
+        "Confidence in governments to regulate AI",
+        "Share with a great deal or a fair amount of confidence that their country’s current and future governments can effectively regulate the development and use of AI."
+      ],
+      "yglittle": [
+        "Regulation",
+        "Too little regulation of AI companies",
+        "Share who say AI companies face too little regulation, either somewhat or far too little."
+      ],
+      "kpreg": [
+        "Regulation",
+        "AI regulation is needed",
+        "Each respondent was assigned one AI application. Share who agree that it needs regulation, including those who somewhat agree."
+      ],
+      "gsrules": [
+        "Regulation",
+        "Stronger AI rules are needed",
+        "Share who agree that stronger rules and regulations are needed for the development and use of AI."
+      ],
+      "mscstrict": [
+        "Regulation",
+        "Prefer strict AI regulation",
+        "Share who would prefer that their country regulates AI strictly rather than lightly."
+      ],
+      "iegovfail": [
+        "Regulation",
+        "Weak regulation is the biggest risk",
+        "Share who say the biggest risk of AI’s rapid development is governments failing to keep pace and regulate it effectively."
+      ],
+      "ieprofit": [
+        "Regulation",
+        "AI companies should share profits",
+        "Share who say AI companies should be required to share part of their profits with the public."
+      ],
+      "pewlax": [
+        "Regulation",
+        "Worry that the U.S. will regulate AI too little",
+        "Share of U.S. adults more concerned that the U.S. government will not go far enough in regulating AI than that it will go too far."
+      ],
+      "pewcontrol": [
+        "Regulation",
+        "Want more control over AI in their lives (U.S.)",
+        "Share of U.S. adults who would like more control over how AI is used in their life."
+      ],
+      "qureg": [
+        "Regulation",
+        "Government is not doing enough to regulate AI (U.S.)",
+        "Share of U.S. adults who say the government is not doing enough to regulate the use of AI."
+      ],
+      "ygspeed": [
+        "Pace of development",
+        "Support speeding AI up",
+        "Share who strongly or somewhat support speeding up the development of AI."
+      ],
+      "ygrate": [
+        "Pace of development",
+        "Support AI’s current pace",
+        "Share who strongly or somewhat support letting AI development carry on at its current rate."
+      ],
+      "ygslow": [
+        "Pace of development",
+        "Support slowing AI down",
+        "Share who strongly or somewhat support slowing down the development of AI while letting it continue."
+      ],
+      "ygpause": [
+        "Pace of development",
+        "Support pausing AI",
+        "Share who strongly or somewhat support temporarily pausing the development of AI before letting it continue."
+      ],
+      "ygstop": [
+        "Pace of development",
+        "Support stopping AI development",
+        "Share who strongly or somewhat support permanently stopping the development of AI and only allowing the AI that exists today."
+      ],
+      "ygban": [
+        "Pace of development",
+        "Support banning AI",
+        "Share who strongly or somewhat support permanently stopping the development of AI and banning the use of all AI technology."
+      ],
+      "ygagree": [
+        "Pace of development",
+        "Seek an AI agreement with undemocratic countries",
+        "Share who say the West should try to reach an agreement with undemocratic countries on the speed and ways in which AI is developed."
+      ],
+      "ygwest": [
+        "Pace of development",
+        "Slow down even if rivals do not",
+        "Share who say that, if undemocratic countries do not intend to slow down, Western countries should still slow or stop their own AI development to prevent serious harm."
+      ],
+      "iepace": [
+        "Pace of development",
+        "AI should not be slowed for any safeguard",
+        "Asked what Europe should prioritize protecting even if it slows down AI, the share who say AI development should not be slowed down for any of the options."
+      ],
+      "ygextinct": [
+        "Risks and prospects",
+        "AI among the likeliest causes of extinction",
+        "Share who pick robots or AI when asked to name up to three of the most likely causes of human extinction."
+      ],
+      "ygfirst": [
+        "Risks and prospects",
+        "Think first of AI’s impact on everyday life",
+        "Share whose first thought about AI is its impact on everyday life, such as jobs and society, rather than on humanity’s survival as a species."
+      ],
+      "ygdisease": [
+        "Risks and prospects",
+        "Expect AI to cure most major diseases",
+        "Share who think AI has the potential to cure most major diseases in the next 5–10 years and that this is very or fairly likely to happen."
+      ],
+      "yggrowth": [
+        "Risks and prospects",
+        "Expect AI to speed up economic growth",
+        "Share who think AI has the potential to greatly accelerate economic growth and that this is very or fairly likely to happen."
+      ],
+      "ygfreedom": [
+        "Risks and prospects",
+        "Expect AI to improve freedom and democracy",
+        "Share who think AI has the potential to dramatically improve freedom and democracy and that this is very or fairly likely to happen."
+      ],
+      "ygend": [
+        "Risks and prospects",
+        "Expect AI to end human civilization",
+        "Share who think AI has the potential to bring about the end of human civilization and that this is very or fairly likely to happen."
+      ],
+      "pewharm": [
+        "Risks and prospects",
+        "AI likely to cause major harm to humans (U.S.)",
+        "Share of U.S. adults who think it extremely or very likely that AI will cause major harm to humans in the next 20 years."
+      ],
+      "riunpredict": [
+        "Risks and prospects",
+        "AI’s consequences will be beyond control (U.S.)",
+        "Share of U.S. adults who agree that AI will have unpredictable consequences that people will ultimately not be able to control."
+      ],
+      "ririsk": [
+        "Risks and prospects",
+        "AI may put humankind’s future at risk (U.S.)",
+        "Share of U.S. adults who agree that the uncontrollable effects of AI could be so harmful that they may risk the future of humankind."
+      ],
+      "iethink": [
+        "AI and human thinking",
+        "AI can already think like a human",
+        "Share who say AI can already think like a human."
+      ],
+      "iecognition": [
+        "AI and human thinking",
+        "AI weakens independent thinking",
+        "Share who say AI is making people increasingly dependent and less capable of independent thought."
+      ],
+      "iehuman": [
+        "AI and human thinking",
+        "Humans should stay in charge of decisions",
+        "Share who say humans should remain the main decision-makers even if AI could perform almost every intellectual task better than humans."
+      ],
+      "iemanip": [
+        "AI and human thinking",
+        "AI personalization makes people easier to manipulate",
+        "Share who say that AI systems tailoring what people see, learn and decide makes them more susceptible to influence and manipulation."
+      ],
+      "ieskills": [
+        "AI and human thinking",
+        "More worried about losing skills than missing out",
+        "Share more concerned about losing human skills and autonomy through dependence on AI than about missing out on benefits that could enhance human capabilities."
+      ],
+      "yghealth": [
+        "Effects and uses by area",
+        "Positive impact on healthcare and medicine",
+        "Share who think AI has had a very or fairly positive impact on healthcare and medicine."
+      ],
+      "ygcrime": [
+        "Effects and uses by area",
+        "Positive impact on fighting crime",
+        "Share who think AI has had a very or fairly positive impact on fighting crime."
+      ],
+      "ygeducation": [
+        "Effects and uses by area",
+        "Positive impact on schooling and education",
+        "Share who think AI has had a very or fairly positive impact on schooling and education."
+      ],
+      "ygtransport": [
+        "Effects and uses by area",
+        "Positive impact on transportation",
+        "Share who think AI has had a very or fairly positive impact on transportation."
+      ],
+      "ygculture": [
+        "Effects and uses by area",
+        "Positive impact on creative culture",
+        "Share who think AI has had a very or fairly positive impact on creative culture such as fashion, art, music, film, TV and games."
+      ],
+      "ygconvenience": [
+        "Effects and uses by area",
+        "Positive impact on daily convenience",
+        "Share who think AI has had a very or fairly positive impact on the ease and convenience of daily life."
+      ],
+      "ygworkplace": [
+        "Effects and uses by area",
+        "Positive impact on convenience at work",
+        "Share who think AI has had a very or fairly positive impact on the ease and convenience of day-to-day work."
+      ],
+      "ygdating": [
+        "Effects and uses by area",
+        "Positive impact on dating and romance",
+        "Share who think AI has had a very or fairly positive impact on dating and romance."
+      ],
+      "ygjobsecurity": [
+        "Effects and uses by area",
+        "Positive impact on job security",
+        "Share who think AI has had a very or fairly positive impact on job security."
+      ],
+      "ygsociety": [
+        "Effects and uses by area",
+        "Positive impact on society in general",
+        "Share who think AI has had a very or fairly positive impact on society in the country in general."
+      ],
+      "ygyoung": [
+        "Effects and uses by area",
+        "Positive impact on the youngest generations",
+        "Share who think AI has had a very or fairly positive impact on the youngest generations."
+      ],
+      "ygpeace": [
+        "Effects and uses by area",
+        "Positive impact on international peace and security",
+        "Share who think AI has had a very or fairly positive impact on international peace and security."
+      ],
+      "yggovernment": [
+        "Effects and uses by area",
+        "Positive impact on running government",
+        "Share who think AI has had a very or fairly positive impact on the running of local and national government."
+      ],
+      "ygdemocracy": [
+        "Effects and uses by area",
+        "Positive impact on democracy",
+        "Share who think AI has had a very or fairly positive impact on democracy in the country."
+      ],
+      "ygservice": [
+        "Effects and uses by area",
+        "Positive impact on customer service",
+        "Share who think AI has had a very or fairly positive impact on customer service."
+      ],
+      "ygnews": [
+        "Effects and uses by area",
+        "Positive impact on news and the media",
+        "Share who think AI has had a very or fairly positive impact on news and the media."
+      ],
+      "ygold": [
+        "Effects and uses by area",
+        "Positive impact on the oldest generations",
+        "Share who think AI has had a very or fairly positive impact on the oldest generations."
+      ],
+      "ygeconomy": [
+        "Effects and uses by area",
+        "Positive impact on the national economy",
+        "Share who think AI has had a very or fairly positive impact on the national economy."
+      ],
+      "quedu": [
+        "Effects and uses by area",
+        "AI will do more harm in education (U.S.)",
+        "Share of U.S. adults who think AI will do more harm than good in education."
+      ],
+      "mondrone": [
+        "Effects and uses by area",
+        "AI military drones: a good idea (U.S.)",
+        "Share of U.S. adults who say it is a good idea to use AI for armed military drones that tell enemy combatants from civilians and decide which buildings to attack."
+      ],
+      "monnurse": [
+        "Effects and uses by area",
+        "Robotic nurses: a good idea (U.S.)",
+        "Share of U.S. adults who say it is a good idea to use AI for robotic nurses for bedridden patients that diagnose situations and decide when to administer medicine."
+      ],
+      "montruck": [
+        "Effects and uses by area",
+        "Self-driving delivery trucks: a good idea (U.S.)",
+        "Share of U.S. adults who say it is a good idea to use AI for self-driving local delivery trucks."
+      ],
+      "monrisky": [
+        "Effects and uses by area",
+        "AI machines for risky jobs: a good idea (U.S.)",
+        "Share of U.S. adults who say it is a good idea to use AI for machines that perform risky jobs such as coal mining."
+      ],
+      "monnuclear": [
+        "Effects and uses by area",
+        "AI for nuclear plant safety: a good idea (U.S.)",
+        "Share of U.S. adults who say it is a good idea to use AI for machines that monitor and make decisions about the safety operations of a nuclear power plant."
+      ],
+      "rimilitary": [
+        "Effects and uses by area",
+        "Government should not let AI pick military targets (U.S.)",
+        "Share of U.S. adults who agree that the government should not use AI to determine the target of a military strike."
       ]
     },
     "sources": {
@@ -322,7 +1706,7 @@
       "pew": [
         "Pew",
         "Pew Research Center · Global Attitudes",
-        "The concern question also offers “equally concerned and excited.” The jobs question asks about the total number of jobs in the country over the next 20 years. U.S. figures come from separate waves of Pew’s American Trends Panel. Pew Research Center has published the original content in English but has not reviewed or approved this translation."
+        "The concern question also offers “equally concerned and excited.” The jobs question asks about the total number of jobs in the country over the next 20 years. U.S. figures come from separate waves of Pew’s American Trends Panel; four questions were asked only there. Pew Research Center has published the original content in English but has not reviewed or approved this translation."
       ],
       "gallup": [
         "Gallup",
@@ -332,7 +1716,7 @@
       "melbourne": [
         "Melbourne × KPMG",
         "University of Melbourne × KPMG",
-        "Online survey, November 2024 to January 2025. Each respondent was assigned one of four AI contexts at random: AI in general, generative AI, healthcare or human resources. The atlas uses the pooled results. Trust and acceptance each have their own scale and threshold. An earlier study in the series, by the University of Queensland and KPMG, surveyed 17 countries in September and October 2022 with five AI applications and an eight-item trust scale; the atlas includes its trust and acceptance figures and marks a break before 2025 in those countries."
+        "Online survey, November 2024 to January 2025. Each respondent was assigned one of four AI contexts at random: AI in general, generative AI, healthcare or human resources. The atlas uses the pooled results. Trust and acceptance each have their own scale and threshold. An earlier study in the series, by the University of Queensland and KPMG, surveyed 17 countries in September and October 2022 with five AI applications and an eight-item trust scale; the atlas includes its figures on trust, acceptance and whether benefits outweigh risks for people in the country, and marks a break in trust and acceptance before 2025."
       ],
       "euro": [
         "Eurobarometer",
@@ -358,6 +1742,46 @@
         "CNNIC",
         "China Internet Network Information Center · Statistical Report",
         "The 55th and 57th reports give generative AI users at the end of 2024 and 2025 as a share of the total population. The latest figure, from the 58th report, is so far available only through press coverage and is not yet in the data."
+      ],
+      "yougov": [
+        "YouGov",
+        "YouGov · AI surveys in Europe and the United States",
+        "Online panel surveys, weighted to represent adults in each country (adult citizens in the United States). The atlas carries every AI question from two cross-country surveys: a seven-country survey of October to December 2026 (France, Germany, Italy, Poland, Spain, the United States and Great Britain) and a six-country survey on AI regulation of November 2026 (Great Britain, France, Germany, Denmark, Italy and the United States). It also carries U.S. results since 2024 on the effects of AI on society."
+      ],
+      "globescan": [
+        "GlobeScan",
+        "GlobeScan · Navigating AI’s Future",
+        "Online survey in 33 markets, July and August 2026: about 1,000 adults in each (1,500 in China and the United States; 500 in Hong Kong, Kenya, Nigeria and Singapore), 32,106 in all. Samples represent the online population and are weighted to census data. The question on the dangers of AI also has 2025 results."
+      ],
+      "msc": [
+        "Munich Security Conference",
+        "Munich Security Conference · Munich Security Index 2026",
+        "Online quota survey by Kekst CNC in the G7 countries, Brazil, India, China and South Africa, November 2025: about 1,000 people per country, 11,099 in all. The report advises reading the results from China with caution, because respondents may not feel free to express their views."
+      ],
+      "ie": [
+        "IE University",
+        "IE University, Center for the Governance of Change · European Tech Insights 2026",
+        "Online panel survey of 3,705 adults in Estonia, France, Germany, Italy, the Netherlands, Poland, Romania, Spain, Sweden and the United Kingdom, August 2026. The report does not give country sample sizes, and country results are unweighted. The atlas carries all six questions of its section on AI and human cognition and three from its section on the economics of AI: risks, replacing workers and sharing profits."
+      ],
+      "mic": [
+        "Japan MIC",
+        "Japan Ministry of Internal Affairs and Communications · Information and Communications White Paper",
+        "Online panel survey in Japan, the United States, Germany and China with equal numbers in each age group, so it does not represent the national population. The atlas carries results from January–February of 2024, 2025 and 2026 (Japan’s fiscal years 2023 to 2025). The age range differs between waves."
+      ],
+      "quinnipiac": [
+        "Quinnipiac",
+        "Quinnipiac University Poll",
+        "Live telephone polls of U.S. adults, with landline and mobile numbers dialed at random. The atlas carries seven questions asked in both April 2025 and 2026; the 2026 figures come from the March or September poll."
+      ],
+      "monmouth": [
+        "Monmouth",
+        "Monmouth University Poll",
+        "Live telephone polls of U.S. adults that asked the same questions in April 2015 and January 2023, before and after the arrival of ChatGPT. The atlas carries the eight attitude questions asked in both years."
+      ],
+      "reutersipsos": [
+        "Reuters/Ipsos",
+        "Reuters/Ipsos · KnowledgePanel Large Sample Survey",
+        "Online surveys of about 4,500 U.S. adults by Ipsos for Reuters, using the probability-based KnowledgePanel. The atlas carries the five AI questions asked in both August 2025 and October 2026."
       ]
     }
   }

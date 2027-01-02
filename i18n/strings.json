@@ -1,14 +1,14 @@
 {
  "about": "Every text a reader sees on the AI Attitudes Atlas (https://aiattitudes.github.io/). Read i18n/README.md before changing any of it.",
- "strings_version": "8efb19740845",
+ "strings_version": "d92322ef8baa",
  "counts": {
   "interface": 191,
-  "theme": 6,
-  "question": 15,
-  "definition": 15,
-  "survey": 27,
-  "detail": 117,
-  "place": 86
+  "theme": 10,
+  "question": 103,
+  "definition": 103,
+  "survey": 51,
+  "detail": 266,
+  "place": 87
  },
  "items": [
   {
@@ -426,8 +426,8 @@
    "group": "interface",
    "where": "首页",
    "shown_to": "页面",
-   "zh": "汇集 {调查数} 项国际调查结果，覆盖 {地区数} 个国家和地区，呈现各地民众对 AI 的总体看法、信任程度、担忧及使用情况。",
-   "en": "Results from {调查数} international surveys in {地区数} countries and areas: how people judge AI, whether they trust it, what worries them and how much they use it.",
+   "zh": "汇集 {调查数} 项调查结果，覆盖 {地区数} 个国家和地区，呈现各地民众对 AI 的总体看法、信任程度、担忧及使用情况。",
+   "en": "Results from {调查数} surveys in {地区数} countries and areas: how people judge AI, whether they trust it, what worries them and how much they use it.",
    "placeholders": [
     "{调查数}",
     "{地区数}"
@@ -616,6 +616,14 @@
    "en": "Choose another question"
   },
   {
+   "id": "U071",
+   "group": "interface",
+   "where": "问题页；国家/地区页 · 结果卡片",
+   "shown_to": "页面",
+   "zh": "历年结果",
+   "en": "Over the years"
+  },
+  {
    "id": "U055",
    "group": "interface",
    "where": "问题页",
@@ -754,14 +762,6 @@
     "{数值}",
     "{排名说明}"
    ]
-  },
-  {
-   "id": "U071",
-   "group": "interface",
-   "where": "国家/地区页 · 结果卡片",
-   "shown_to": "页面",
-   "zh": "历年结果",
-   "en": "Over the years"
   },
   {
    "id": "U072",
@@ -980,8 +980,8 @@
    "group": "interface",
    "where": "方法与数据页",
    "shown_to": "页面",
-   "zh": "图谱对部分数据重新制表和绘图，并翻译指标名称。其中，改编自墨尔本大学和毕马威（KPMG）研究的内容按 CC BY-NC-SA 4.0 许可发布；欧盟和美洲开发银行的数据按 CC BY 4.0 许可发布；其他来源按各自条款使用。底图采用 Natural Earth 1:110m 公共领域数据。",
-   "en": "The atlas reformats selected figures, redraws charts and translates indicator labels. Adapted Melbourne/KPMG material is shared under CC BY-NC-SA 4.0; EU and IDB material under CC BY 4.0; other sources keep their own terms. The basemap is Natural Earth 1:110m public-domain data."
+   "zh": "图谱对部分数据重新制表和绘图，并翻译指标名称。其中，改编自墨尔本大学和毕马威（KPMG）研究的内容按 CC BY-NC-SA 4.0 许可发布；YouGov 的数据按 CC BY-NC 4.0 许可发布；欧盟和美洲开发银行的数据按 CC BY 4.0 许可发布；其他来源按各自条款使用。底图采用 Natural Earth 1:110m 公共领域数据。",
+   "en": "The atlas reformats selected figures, redraws charts and translates indicator labels. Adapted Melbourne/KPMG material is shared under CC BY-NC-SA 4.0; YouGov material under CC BY-NC 4.0; EU and IDB material under CC BY 4.0; other sources keep their own terms. The basemap is Natural Earth 1:110m public-domain data."
   },
   {
    "id": "U145",
@@ -1767,6 +1767,34 @@
    "en": "Regulation"
   },
   {
+   "id": "T07",
+   "group": "theme",
+   "where": "主题名：首页分组、题目上方的小标签",
+   "zh": "发展速度",
+   "en": "Pace of development"
+  },
+  {
+   "id": "T08",
+   "group": "theme",
+   "where": "主题名：首页分组、题目上方的小标签",
+   "zh": "风险与前景",
+   "en": "Risks and prospects"
+  },
+  {
+   "id": "T09",
+   "group": "theme",
+   "where": "主题名：首页分组、题目上方的小标签",
+   "zh": "AI 与人类思维",
+   "en": "AI and human thinking"
+  },
+  {
+   "id": "T10",
+   "group": "theme",
+   "where": "主题名：首页分组、题目上方的小标签",
+   "zh": "各领域的影响与应用",
+   "en": "Effects and uses by area"
+  },
+  {
    "id": "Q01a",
    "group": "question",
    "key": "benefits",
@@ -1839,6 +1867,204 @@
    "en": "Each respondent was assigned one AI application. Share who highly or completely accept or approve of its use."
   },
   {
+   "id": "Q16a",
+   "group": "question",
+   "key": "ygpess",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "人们对 AI 的总体影响感到悲观吗？",
+   "en": "Are people pessimistic about AI’s overall impact?"
+  },
+  {
+   "id": "Q16b",
+   "group": "definition",
+   "key": "ygpess",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "对 AI 最终产生的总体影响感到非常悲观或比较悲观的受访者比例。",
+   "en": "Share very or fairly pessimistic about the impact AI will have overall."
+  },
+  {
+   "id": "Q17a",
+   "group": "question",
+   "key": "ygnegative",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "人们对 AI 持负面看法吗？",
+   "en": "Do people feel negative about AI?"
+  },
+  {
+   "id": "Q17b",
+   "group": "definition",
+   "key": "ygnegative",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "对 AI 的总体感受为非常负面或比较负面的受访者比例。",
+   "en": "Share who in general feel very or fairly negative about AI."
+  },
+  {
+   "id": "Q18a",
+   "group": "question",
+   "key": "ygbenefit",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 对社会利大于弊吗？",
+   "en": "Do AI’s benefits for society outweigh its drawbacks?"
+  },
+  {
+   "id": "Q18b",
+   "group": "definition",
+   "key": "ygbenefit",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 对社会的好处大于坏处（大得多或略大）的受访者比例。",
+   "en": "Share who say the benefits of AI for society outweigh the drawbacks, either somewhat or greatly."
+  },
+  {
+   "id": "Q19a",
+   "group": "question",
+   "key": "ygussociety",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "美国人认为 AI 会对社会产生负面影响吗？",
+   "en": "Do Americans expect AI to affect society negatively?"
+  },
+  {
+   "id": "Q19b",
+   "group": "definition",
+   "key": "ygussociety",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 对社会的影响将非常负面或比较负面的美国成年公民比例。",
+   "en": "Share of U.S. adult citizens who expect the effects of AI on society to be very or somewhat negative."
+  },
+  {
+   "id": "Q20a",
+   "group": "question",
+   "key": "uqbenefit",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "对本国民众而言，AI 的益处大于风险吗？",
+   "en": "Do AI’s benefits outweigh its risks for people in the country?"
+  },
+  {
+   "id": "Q20b",
+   "group": "definition",
+   "key": "uqbenefit",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "每位受访者被随机分配至一种 AI 应用。指标为同意（含“略微同意”）该应用对本国民众的益处大于风险的受访者比例。",
+   "en": "Each respondent was assigned one AI application. Share who agree that its benefits outweigh its risks for people in their country generally, including those who somewhat agree."
+  },
+  {
+   "id": "Q21a",
+   "group": "question",
+   "key": "gsbenefit",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "人们认为 AI 的益处大于风险吗？",
+   "en": "Do the benefits of AI outweigh the risks?"
+  },
+  {
+   "id": "Q21b",
+   "group": "definition",
+   "key": "gsbenefit",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "同意“AI 的益处大于风险”的受访者比例。",
+   "en": "Share who agree that the benefits of AI outweigh the risks."
+  },
+  {
+   "id": "Q22a",
+   "group": "question",
+   "key": "mscbenefit",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "对人类而言，AI 的益处多于风险吗？",
+   "en": "Does AI bring humanity more benefits than risks?"
+  },
+  {
+   "id": "Q22b",
+   "group": "definition",
+   "key": "mscbenefit",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 对人类的潜在益处多于潜在风险的受访者比例。",
+   "en": "Share who say AI has more potential benefits than risks for humanity."
+  },
+  {
+   "id": "Q23a",
+   "group": "question",
+   "key": "quharm",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "美国人认为 AI 对日常生活弊大于利吗？",
+   "en": "Do Americans think AI will do more harm than good in daily life?"
+  },
+  {
+   "id": "Q23b",
+   "group": "definition",
+   "key": "quharm",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 对自己日常生活弊大于利的美国成年人比例。",
+   "en": "Share of U.S. adults who think AI will do more harm than good in their day-to-day life."
+  },
+  {
+   "id": "Q24a",
+   "group": "question",
+   "key": "monharm",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "美国人认为 AI 对社会弊大于利吗？",
+   "en": "Do Americans think AI would do society more harm than good?"
+  },
+  {
+   "id": "Q24b",
+   "group": "definition",
+   "key": "monharm",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为如果计算机科学家真能造出具有人工智能的计算机，将对整个社会弊大于利的美国成年人比例。",
+   "en": "Share of U.S. adults who think that, if scientists really could develop computers with artificial intelligence, it would do society as a whole more harm than good."
+  },
+  {
+   "id": "Q25a",
+   "group": "question",
+   "key": "monlife",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "美国人认为会思考的机器将降低生活质量吗？",
+   "en": "Do Americans think thinking machines will hurt quality of life?"
+  },
+  {
+   "id": "Q25b",
+   "group": "definition",
+   "key": "monlife",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为能自主思考的机器会损害人类生活质量的美国成年人比例。",
+   "en": "Share of U.S. adults who think machines with the ability to think for themselves will hurt human beings’ quality of life."
+  },
+  {
+   "id": "Q26a",
+   "group": "question",
+   "key": "ribadhum",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "美国人认为 AI 对人类有害吗？",
+   "en": "Do Americans think AI is bad for humanity?"
+  },
+  {
+   "id": "Q26b",
+   "group": "definition",
+   "key": "ribadhum",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "同意“AI 对人类有害”的美国成年人比例。",
+   "en": "Share of U.S. adults who agree that AI is bad for humanity."
+  },
+  {
    "id": "Q05a",
    "group": "question",
    "key": "concern",
@@ -1875,6 +2101,24 @@
    "en": "Share excited or mostly excited by the possibilities of AI, among people who gave a clear answer. People unaware of AI were not asked."
   },
   {
+   "id": "Q27a",
+   "group": "question",
+   "key": "gsdanger",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "人们认为 AI 的潜在危险非常严重吗？",
+   "en": "Do people see the dangers of AI as very serious?"
+  },
+  {
+   "id": "Q27b",
+   "group": "definition",
+   "key": "gsdanger",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 的潜在危险“非常严重”的受访者比例。",
+   "en": "Share who say the potential dangers of AI are “very serious.”"
+  },
+  {
    "id": "Q07a",
    "group": "question",
    "key": "trustai",
@@ -1909,6 +2153,78 @@
    "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
    "zh": "听说过 AI 的受访者中，非常信任或完全信任 AI 能提供准确信息的比例。",
    "en": "Share of people who have heard of AI who trust it a lot or completely to provide accurate information."
+  },
+  {
+   "id": "Q28a",
+   "group": "question",
+   "key": "ygcotrust",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "人们相信科技公司会负责任地开发 AI 吗？",
+   "en": "Do people trust technology companies to develop AI responsibly?"
+  },
+  {
+   "id": "Q28b",
+   "group": "definition",
+   "key": "ygcotrust",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "对科技公司会负责任地开发 AI 很有信心或比较有信心的受访者比例。",
+   "en": "Share with a great deal or a fair amount of confidence that the technology companies developing AI will do so responsibly."
+  },
+  {
+   "id": "Q29a",
+   "group": "question",
+   "key": "qubiz",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "美国人认为企业使用 AI 足够透明吗？",
+   "en": "Do Americans think businesses are open enough about using AI?"
+  },
+  {
+   "id": "Q29b",
+   "group": "definition",
+   "key": "qubiz",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为企业在公开其 AI 使用情况方面做得不够的美国成年人比例。",
+   "en": "Share of U.S. adults who say businesses are not doing enough to be transparent about their use of AI."
+  },
+  {
+   "id": "Q30a",
+   "group": "question",
+   "key": "quinterest",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "美国人认为 AI 的主导者代表自己的利益吗？",
+   "en": "Do Americans feel represented by those leading AI?"
+  },
+  {
+   "id": "Q30b",
+   "group": "definition",
+   "key": "quinterest",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为主导 AI 开发的个人或机构不代表自己利益的美国成年人比例。",
+   "en": "Share of U.S. adults who say AI development is being led by people or organizations that do not represent their interests."
+  },
+  {
+   "id": "Q31a",
+   "group": "question",
+   "key": "quhardly",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "有多少美国人几乎不信任 AI 生成的信息？",
+   "en": "How many Americans hardly ever trust AI information?"
+  },
+  {
+   "id": "Q31b",
+   "group": "definition",
+   "key": "quhardly",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 生成的信息几乎从不可信的美国成年人比例。",
+   "en": "Share of U.S. adults who think they can hardly ever trust the information generated by AI."
   },
   {
    "id": "Q09a",
@@ -1983,6 +2299,132 @@
    "en": "Generative AI users as a share of the total population, at the end of the year."
   },
   {
+   "id": "Q32a",
+   "group": "question",
+   "key": "ygtools",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "有多少人目前在使用 AI 工具？",
+   "en": "How many people currently use AI tools?"
+  },
+  {
+   "id": "Q32b",
+   "group": "definition",
+   "key": "ygtools",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "目前在个人生活或工作中使用 AI 工具或技术的受访者比例。",
+   "en": "Share who currently use AI tools or technology in their personal life or at work."
+  },
+  {
+   "id": "Q33a",
+   "group": "question",
+   "key": "ygdaily",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 用户中有多少人每天都用？",
+   "en": "How many AI users use it every day?"
+  },
+  {
+   "id": "Q33b",
+   "group": "definition",
+   "key": "ygdaily",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "目前使用 AI 的人中，每天使用一次或更多次的比例。",
+   "en": "Share of current AI users who use AI tools at least once a day, for any purpose."
+  },
+  {
+   "id": "Q34a",
+   "group": "question",
+   "key": "ygpersonal",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "有多少人在个人生活中使用 AI？",
+   "en": "How many people use AI in their personal life?"
+  },
+  {
+   "id": "Q34b",
+   "group": "definition",
+   "key": "ygpersonal",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "目前在个人生活中使用 AI 的受访者比例。",
+   "en": "Share who currently use AI in their personal life."
+  },
+  {
+   "id": "Q35a",
+   "group": "question",
+   "key": "ygjobuse",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "有多少在职者在工作中使用 AI？",
+   "en": "How many workers use AI for their job?"
+  },
+  {
+   "id": "Q35b",
+   "group": "definition",
+   "key": "ygjobuse",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "在职受访者中，目前在工作中使用 AI 的比例。",
+   "en": "Share of people in work who currently use AI for their job."
+  },
+  {
+   "id": "Q36a",
+   "group": "question",
+   "key": "kpuse",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "有多少人经常使用 AI 工具？",
+   "en": "How many people use AI tools regularly?"
+  },
+  {
+   "id": "Q36b",
+   "group": "definition",
+   "key": "kpuse",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "至少每隔几个月会在生活、工作或学习中主动使用 AI 工具（含生成式 AI）的受访者比例。",
+   "en": "Share who intentionally use AI tools, including generative AI, for personal, work or study purposes at least every few months."
+  },
+  {
+   "id": "Q37a",
+   "group": "question",
+   "key": "micgenai",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "有多少人使用过生成式 AI？",
+   "en": "How many people have used generative AI?"
+  },
+  {
+   "id": "Q37b",
+   "group": "definition",
+   "key": "micgenai",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "使用过生成式 AI 服务（包括过去用过）的受访者比例。",
+   "en": "Share who use generative AI services or have used them in the past."
+  },
+  {
+   "id": "Q38a",
+   "group": "question",
+   "key": "pewchatgpt",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "有多少美国人使用过 ChatGPT？",
+   "en": "How many Americans have used ChatGPT?"
+  },
+  {
+   "id": "Q38b",
+   "group": "definition",
+   "key": "pewchatgpt",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "使用过 ChatGPT 的美国成年人比例。2026 年改为询问是否会使用。",
+   "en": "Share of U.S. adults who have used ChatGPT. In 2026 the question asked whether they ever use it."
+  },
+  {
    "id": "Q13a",
    "group": "question",
    "key": "jobs",
@@ -2019,6 +2461,132 @@
    "en": "Share very or fairly positive about the use of robots and AI in the workplace. The question asks about both together."
   },
   {
+   "id": "Q39a",
+   "group": "question",
+   "key": "ygjobloss",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 减少的岗位会多于创造的岗位吗？",
+   "en": "Will AI cost more jobs than it creates?"
+  },
+  {
+   "id": "Q39b",
+   "group": "definition",
+   "key": "ygjobloss",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为在本国，因 AI 自动化而减少的岗位将多于新创造岗位的受访者比例。",
+   "en": "Share who expect more jobs in their country to be lost to automation by AI than created."
+  },
+  {
+   "id": "Q40a",
+   "group": "question",
+   "key": "ygcurrentjob",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "在职者担心 AI 影响目前的工作吗？",
+   "en": "Are workers worried about AI and their current job?"
+  },
+  {
+   "id": "Q40b",
+   "group": "definition",
+   "key": "ygcurrentjob",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "全职或兼职受访者中，非常担心或比较担心 AI 影响自己目前工作的比例。",
+   "en": "Share of people in full- or part-time work who are very or fairly worried about the impact AI will have on their current job."
+  },
+  {
+   "id": "Q41a",
+   "group": "question",
+   "key": "ygcareer",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "人们担心 AI 影响未来的职业吗？",
+   "en": "Are people worried about AI and their future career?"
+  },
+  {
+   "id": "Q41b",
+   "group": "definition",
+   "key": "ygcareer",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "未退休受访者中，非常担心或比较担心 AI 影响自己未来职业的比例。",
+   "en": "Share of people who are not retired who are very or fairly worried about the impact AI will have on their future career."
+  },
+  {
+   "id": "Q42a",
+   "group": "question",
+   "key": "iespend",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "企业在 AI 上的投入超过人工是坏事吗？",
+   "en": "Is it bad that companies spend more on AI than on workers?"
+  },
+  {
+   "id": "Q42b",
+   "group": "definition",
+   "key": "iespend",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "对于部分企业在 AI 系统上的支出开始超过员工支出，认为这是负面发展的受访者比例。",
+   "en": "Share who say it is a negative development that some companies are starting to spend more on AI systems than on human workers."
+  },
+  {
+   "id": "Q43a",
+   "group": "question",
+   "key": "qujobs",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "美国人认为 AI 会减少就业机会吗？",
+   "en": "Do Americans think AI will reduce job opportunities?"
+  },
+  {
+   "id": "Q43b",
+   "group": "definition",
+   "key": "qujobs",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 的进步可能会减少就业机会的美国成年人比例。",
+   "en": "Share of U.S. adults who think advances in AI are likely to lead to a decrease in the number of job opportunities."
+  },
+  {
+   "id": "Q44a",
+   "group": "question",
+   "key": "monjobs",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "美国人认为会思考的机器将损害就业吗？",
+   "en": "Do Americans think thinking machines will hurt jobs and the economy?"
+  },
+  {
+   "id": "Q44b",
+   "group": "definition",
+   "key": "monjobs",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为能自主思考的机器会损害就业和经济的美国成年人比例。",
+   "en": "Share of U.S. adults who think machines with the ability to think for themselves will hurt jobs and the economy."
+  },
+  {
+   "id": "Q45a",
+   "group": "question",
+   "key": "rijobs",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "美国人担心 AI 使太多人永久失业吗？",
+   "en": "Do Americans worry that AI will permanently end too many jobs?"
+  },
+  {
+   "id": "Q45b",
+   "group": "definition",
+   "key": "rijobs",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "非常担心或比较担心 AI 使太多人永久失业的美国成年人比例。",
+   "en": "Share of U.S. adults very or somewhat concerned about AI putting too many people out of work permanently."
+  },
+  {
    "id": "Q15a",
    "group": "question",
    "key": "regulate",
@@ -2035,6 +2603,1050 @@
    "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
    "zh": "网民中，支持或非常支持通过立法监管生成式 AI 产品和服务的比例。",
    "en": "Share of internet users who support or strongly support regulating generative AI products and services by law."
+  },
+  {
+   "id": "Q46a",
+   "group": "question",
+   "key": "yggovtrust",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "人们相信政府能有效监管 AI 吗？",
+   "en": "Do people trust governments to regulate AI effectively?"
+  },
+  {
+   "id": "Q46b",
+   "group": "definition",
+   "key": "yggovtrust",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "对本国现任和未来政府能有效监管 AI 的开发和使用很有信心或比较有信心的受访者比例。",
+   "en": "Share with a great deal or a fair amount of confidence that their country’s current and future governments can effectively regulate the development and use of AI."
+  },
+  {
+   "id": "Q47a",
+   "group": "question",
+   "key": "yglittle",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "对 AI 公司的监管是否太少？",
+   "en": "Do AI companies face too little regulation?"
+  },
+  {
+   "id": "Q47b",
+   "group": "definition",
+   "key": "yglittle",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 公司受到的监管太少（远远不够或有些不够）的受访者比例。",
+   "en": "Share who say AI companies face too little regulation, either somewhat or far too little."
+  },
+  {
+   "id": "Q48a",
+   "group": "question",
+   "key": "kpreg",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "人们认为 AI 需要监管吗？",
+   "en": "Do people think AI needs regulation?"
+  },
+  {
+   "id": "Q48b",
+   "group": "definition",
+   "key": "kpreg",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "每位受访者被随机分配至一种 AI 应用场景。指标为同意（含“略微同意”）该场景中的 AI 需要监管的受访者比例。",
+   "en": "Each respondent was assigned one AI application. Share who agree that it needs regulation, including those who somewhat agree."
+  },
+  {
+   "id": "Q49a",
+   "group": "question",
+   "key": "gsrules",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "需要更严格的规则来监管 AI 吗？",
+   "en": "Are stronger rules needed for AI?"
+  },
+  {
+   "id": "Q49b",
+   "group": "definition",
+   "key": "gsrules",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "同意 AI 的开发和使用需要更严格的规则和监管的受访者比例。",
+   "en": "Share who agree that stronger rules and regulations are needed for the development and use of AI."
+  },
+  {
+   "id": "Q50a",
+   "group": "question",
+   "key": "mscstrict",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "人们希望本国严格监管 AI 吗？",
+   "en": "Do people want their country to regulate AI strictly?"
+  },
+  {
+   "id": "Q50b",
+   "group": "definition",
+   "key": "mscstrict",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "希望本国严格（而非宽松）监管 AI 的受访者比例。",
+   "en": "Share who would prefer that their country regulates AI strictly rather than lightly."
+  },
+  {
+   "id": "Q51a",
+   "group": "question",
+   "key": "iegovfail",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 快速发展的最大风险是政府监管不力吗？",
+   "en": "Is weak government regulation the biggest risk of AI?"
+  },
+  {
+   "id": "Q51b",
+   "group": "definition",
+   "key": "iegovfail",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 快速发展的最大风险是政府跟不上步伐、未能有效监管的受访者比例。",
+   "en": "Share who say the biggest risk of AI’s rapid development is governments failing to keep pace and regulate it effectively."
+  },
+  {
+   "id": "Q52a",
+   "group": "question",
+   "key": "ieprofit",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "应要求 AI 公司与公众分享利润吗？",
+   "en": "Should AI companies have to share profits with the public?"
+  },
+  {
+   "id": "Q52b",
+   "group": "definition",
+   "key": "ieprofit",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为应要求 AI 公司与公众分享部分利润的受访者比例。",
+   "en": "Share who say AI companies should be required to share part of their profits with the public."
+  },
+  {
+   "id": "Q53a",
+   "group": "question",
+   "key": "pewlax",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "美国人更担心政府对 AI 监管不足吗？",
+   "en": "Do Americans worry more about too little AI regulation?"
+  },
+  {
+   "id": "Q53b",
+   "group": "definition",
+   "key": "pewlax",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "就美国政府监管 AI 而言，更担心监管力度不够（而非过度）的美国成年人比例。",
+   "en": "Share of U.S. adults more concerned that the U.S. government will not go far enough in regulating AI than that it will go too far."
+  },
+  {
+   "id": "Q54a",
+   "group": "question",
+   "key": "pewcontrol",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "美国人希望更多地掌控 AI 在生活中的使用吗？",
+   "en": "Do Americans want more control over AI in their lives?"
+  },
+  {
+   "id": "Q54b",
+   "group": "definition",
+   "key": "pewcontrol",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "希望更多地掌控 AI 在自己生活中如何使用的美国成年人比例。",
+   "en": "Share of U.S. adults who would like more control over how AI is used in their life."
+  },
+  {
+   "id": "Q55a",
+   "group": "question",
+   "key": "qureg",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "美国人认为政府对 AI 的监管够吗？",
+   "en": "Do Americans think the government does enough to regulate AI?"
+  },
+  {
+   "id": "Q55b",
+   "group": "definition",
+   "key": "qureg",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为政府在监管 AI 使用方面做得不够的美国成年人比例。",
+   "en": "Share of U.S. adults who say the government is not doing enough to regulate the use of AI."
+  },
+  {
+   "id": "Q56a",
+   "group": "question",
+   "key": "ygspeed",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "人们支持加快 AI 的发展吗？",
+   "en": "Do people support speeding up AI development?"
+  },
+  {
+   "id": "Q56b",
+   "group": "definition",
+   "key": "ygspeed",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "强烈支持或比较支持加快 AI 的发展速度的受访者比例。",
+   "en": "Share who strongly or somewhat support speeding up the development of AI."
+  },
+  {
+   "id": "Q57a",
+   "group": "question",
+   "key": "ygrate",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "人们支持 AI 按目前的速度发展吗？",
+   "en": "Do people support AI development at its current pace?"
+  },
+  {
+   "id": "Q57b",
+   "group": "definition",
+   "key": "ygrate",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "强烈支持或比较支持让 AI 按目前的速度继续发展的受访者比例。",
+   "en": "Share who strongly or somewhat support letting AI development carry on at its current rate."
+  },
+  {
+   "id": "Q58a",
+   "group": "question",
+   "key": "ygslow",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "人们支持放慢 AI 的发展吗？",
+   "en": "Do people support slowing down AI development?"
+  },
+  {
+   "id": "Q58b",
+   "group": "definition",
+   "key": "ygslow",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "强烈支持或比较支持放慢 AI 的发展速度，但允许其继续的受访者比例。",
+   "en": "Share who strongly or somewhat support slowing down the development of AI while letting it continue."
+  },
+  {
+   "id": "Q59a",
+   "group": "question",
+   "key": "ygpause",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "人们支持暂停 AI 开发吗？",
+   "en": "Do people support a temporary pause in AI development?"
+  },
+  {
+   "id": "Q59b",
+   "group": "definition",
+   "key": "ygpause",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "强烈支持或比较支持暂停 AI 开发，以后再允许其继续的受访者比例。",
+   "en": "Share who strongly or somewhat support temporarily pausing the development of AI before letting it continue."
+  },
+  {
+   "id": "Q60a",
+   "group": "question",
+   "key": "ygstop",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "人们支持永久停止 AI 开发吗？",
+   "en": "Do people support permanently stopping AI development?"
+  },
+  {
+   "id": "Q60b",
+   "group": "definition",
+   "key": "ygstop",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "强烈支持或比较支持永久停止 AI 开发，只允许使用已有的 AI 技术的受访者比例。",
+   "en": "Share who strongly or somewhat support permanently stopping the development of AI and only allowing the AI that exists today."
+  },
+  {
+   "id": "Q61a",
+   "group": "question",
+   "key": "ygban",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "人们支持全面禁止 AI 吗？",
+   "en": "Do people support banning all AI?"
+  },
+  {
+   "id": "Q61b",
+   "group": "definition",
+   "key": "ygban",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "强烈支持或比较支持永久停止 AI 开发，并禁止使用一切 AI 技术的受访者比例。",
+   "en": "Share who strongly or somewhat support permanently stopping the development of AI and banning the use of all AI technology."
+  },
+  {
+   "id": "Q62a",
+   "group": "question",
+   "key": "ygagree",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "西方应与非民主国家就 AI 达成协议吗？",
+   "en": "Should the West seek an AI agreement with undemocratic countries?"
+  },
+  {
+   "id": "Q62b",
+   "group": "definition",
+   "key": "ygagree",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为西方国家应尝试就 AI 的开发速度和方式与非民主国家达成协议的受访者比例。",
+   "en": "Share who say the West should try to reach an agreement with undemocratic countries on the speed and ways in which AI is developed."
+  },
+  {
+   "id": "Q63a",
+   "group": "question",
+   "key": "ygwest",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "即使别国不减速，西方也应放慢 AI 开发吗？",
+   "en": "Should the West slow AI even if others do not?"
+  },
+  {
+   "id": "Q63b",
+   "group": "definition",
+   "key": "ygwest",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "如果非民主国家表示无意放慢 AI 开发，认为西方国家仍应放慢或停止自身 AI 开发的受访者比例。",
+   "en": "Share who say that, if undemocratic countries do not intend to slow down, Western countries should still slow or stop their own AI development to prevent serious harm."
+  },
+  {
+   "id": "Q64a",
+   "group": "question",
+   "key": "iepace",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "是否不应为任何保护目标放慢 AI 发展？",
+   "en": "Should AI development not be slowed for any safeguard?"
+  },
+  {
+   "id": "Q64b",
+   "group": "definition",
+   "key": "iepace",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "在被问及哪些方面应优先保护、即使因此放慢 AI 发展时，认为不应为其中任何一项放慢 AI 发展的受访者比例。",
+   "en": "Asked what Europe should prioritize protecting even if it slows down AI, the share who say AI development should not be slowed down for any of the options."
+  },
+  {
+   "id": "Q65a",
+   "group": "question",
+   "key": "ygextinct",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "有多少人认为 AI 最可能导致人类灭绝？",
+   "en": "How many people see AI as a likely cause of human extinction?"
+  },
+  {
+   "id": "Q65b",
+   "group": "definition",
+   "key": "ygextinct",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "从 11 种可能的原因中最多选三项时，把机器人或 AI 列为最可能导致人类灭绝的原因之一的受访者比例。",
+   "en": "Share who pick robots or AI when asked to name up to three of the most likely causes of human extinction."
+  },
+  {
+   "id": "Q66a",
+   "group": "question",
+   "key": "ygfirst",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "提到 AI，人们首先想到的是日常生活吗？",
+   "en": "Do people think first of everyday life when AI comes up?"
+  },
+  {
+   "id": "Q66b",
+   "group": "definition",
+   "key": "ygfirst",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "谈到 AI 时，首先想到它对日常生活（如就业和社会）的影响，而非对人类存亡的影响的受访者比例。",
+   "en": "Share whose first thought about AI is its impact on everyday life, such as jobs and society, rather than on humanity’s survival as a species."
+  },
+  {
+   "id": "Q67a",
+   "group": "question",
+   "key": "ygdisease",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 有望在 5–10 年内治愈大多数重大疾病吗？",
+   "en": "Is AI likely to cure most major diseases within 5–10 years?"
+  },
+  {
+   "id": "Q67b",
+   "group": "definition",
+   "key": "ygdisease",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 有能力在未来 5–10 年内治愈大多数重大疾病，并且很可能或比较可能实现的受访者比例。",
+   "en": "Share who think AI has the potential to cure most major diseases in the next 5–10 years and that this is very or fairly likely to happen."
+  },
+  {
+   "id": "Q68a",
+   "group": "question",
+   "key": "yggrowth",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 有望大幅加快经济增长吗？",
+   "en": "Is AI likely to greatly accelerate economic growth?"
+  },
+  {
+   "id": "Q68b",
+   "group": "definition",
+   "key": "yggrowth",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 有能力大幅加快经济增长，并且很可能或比较可能实现的受访者比例。",
+   "en": "Share who think AI has the potential to greatly accelerate economic growth and that this is very or fairly likely to happen."
+  },
+  {
+   "id": "Q69a",
+   "group": "question",
+   "key": "ygfreedom",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 有望大幅增进自由和民主吗？",
+   "en": "Is AI likely to dramatically improve freedom and democracy?"
+  },
+  {
+   "id": "Q69b",
+   "group": "definition",
+   "key": "ygfreedom",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 有能力大幅增进自由和民主，并且很可能或比较可能实现的受访者比例。",
+   "en": "Share who think AI has the potential to dramatically improve freedom and democracy and that this is very or fairly likely to happen."
+  },
+  {
+   "id": "Q70a",
+   "group": "question",
+   "key": "ygend",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 会终结人类文明吗？",
+   "en": "Is AI likely to bring about the end of human civilization?"
+  },
+  {
+   "id": "Q70b",
+   "group": "definition",
+   "key": "ygend",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 有能力终结人类文明，并且很可能或比较可能实现的受访者比例。",
+   "en": "Share who think AI has the potential to bring about the end of human civilization and that this is very or fairly likely to happen."
+  },
+  {
+   "id": "Q71a",
+   "group": "question",
+   "key": "pewharm",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "美国人认为 AI 很可能严重危害人类吗？",
+   "en": "Do Americans expect AI to cause major harm to humans?"
+  },
+  {
+   "id": "Q71b",
+   "group": "definition",
+   "key": "pewharm",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为未来 20 年内 AI 极有可能或很可能对人类造成重大危害的美国成年人比例。",
+   "en": "Share of U.S. adults who think it extremely or very likely that AI will cause major harm to humans in the next 20 years."
+  },
+  {
+   "id": "Q72a",
+   "group": "question",
+   "key": "riunpredict",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "美国人认为 AI 的后果最终会失控吗？",
+   "en": "Do Americans think AI’s consequences will be beyond our control?"
+  },
+  {
+   "id": "Q72b",
+   "group": "definition",
+   "key": "riunpredict",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "同意“AI 将带来人类最终无法控制的、难以预料的后果”的美国成年人比例。",
+   "en": "Share of U.S. adults who agree that AI will have unpredictable consequences that people will ultimately not be able to control."
+  },
+  {
+   "id": "Q73a",
+   "group": "question",
+   "key": "ririsk",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "美国人认为 AI 可能危及人类的未来吗？",
+   "en": "Do Americans think AI could put humankind’s future at risk?"
+  },
+  {
+   "id": "Q73b",
+   "group": "definition",
+   "key": "ririsk",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "同意“AI 失控的影响可能极其有害，以至危及人类未来”的美国成年人比例。",
+   "en": "Share of U.S. adults who agree that the uncontrollable effects of AI could be so harmful that they may risk the future of humankind."
+  },
+  {
+   "id": "Q74a",
+   "group": "question",
+   "key": "iethink",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "人们认为 AI 已经能像人一样思考吗？",
+   "en": "Do people think AI can already think like a human?"
+  },
+  {
+   "id": "Q74b",
+   "group": "definition",
+   "key": "iethink",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 已经能像人一样思考的受访者比例。",
+   "en": "Share who say AI can already think like a human."
+  },
+  {
+   "id": "Q75a",
+   "group": "question",
+   "key": "iecognition",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 正在削弱人们的独立思考能力吗？",
+   "en": "Is AI making people less able to think for themselves?"
+  },
+  {
+   "id": "Q75b",
+   "group": "definition",
+   "key": "iecognition",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 正使人们越来越依赖它、独立思考能力下降的受访者比例。",
+   "en": "Share who say AI is making people increasingly dependent and less capable of independent thought."
+  },
+  {
+   "id": "Q76a",
+   "group": "question",
+   "key": "iehuman",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "即使 AI 更强，仍应由人类做主要决策吗？",
+   "en": "Should humans stay the main decision-makers even if AI does better?"
+  },
+  {
+   "id": "Q76b",
+   "group": "definition",
+   "key": "iehuman",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "假设 AI 在几乎所有智力任务上都胜过人类，认为人类仍应是主要决策者的受访者比例。",
+   "en": "Share who say humans should remain the main decision-makers even if AI could perform almost every intellectual task better than humans."
+  },
+  {
+   "id": "Q77a",
+   "group": "question",
+   "key": "iemanip",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 个性化内容会使人更易被操纵吗？",
+   "en": "Does AI personalization make people easier to manipulate?"
+  },
+  {
+   "id": "Q77b",
+   "group": "definition",
+   "key": "iemanip",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 按个人偏好定制内容会使人更容易受到影响和操纵的受访者比例。",
+   "en": "Share who say that AI systems tailoring what people see, learn and decide makes them more susceptible to influence and manipulation."
+  },
+  {
+   "id": "Q78a",
+   "group": "question",
+   "key": "ieskills",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "人们更担心因依赖 AI 而丧失技能吗？",
+   "en": "Do people worry more about losing skills to AI than missing out?"
+  },
+  {
+   "id": "Q78b",
+   "group": "definition",
+   "key": "ieskills",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "就 AI 对人类认知的影响而言，相比错失 AI 的好处，更担心因依赖 AI 而丧失技能和自主性的受访者比例。",
+   "en": "Share more concerned about losing human skills and autonomy through dependence on AI than about missing out on benefits that could enhance human capabilities."
+  },
+  {
+   "id": "Q79a",
+   "group": "question",
+   "key": "yghealth",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 对医疗和医学的影响是正面的吗？",
+   "en": "Has AI had a positive impact on healthcare and medicine?"
+  },
+  {
+   "id": "Q79b",
+   "group": "definition",
+   "key": "yghealth",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 迄今对医疗和医学产生了非常正面或比较正面影响的受访者比例。",
+   "en": "Share who think AI has had a very or fairly positive impact on healthcare and medicine."
+  },
+  {
+   "id": "Q80a",
+   "group": "question",
+   "key": "ygcrime",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 对打击犯罪的影响是正面的吗？",
+   "en": "Has AI had a positive impact on fighting crime?"
+  },
+  {
+   "id": "Q80b",
+   "group": "definition",
+   "key": "ygcrime",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 迄今对打击犯罪产生了非常正面或比较正面影响的受访者比例。",
+   "en": "Share who think AI has had a very or fairly positive impact on fighting crime."
+  },
+  {
+   "id": "Q81a",
+   "group": "question",
+   "key": "ygeducation",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 对学校教育的影响是正面的吗？",
+   "en": "Has AI had a positive impact on schooling and education?"
+  },
+  {
+   "id": "Q81b",
+   "group": "definition",
+   "key": "ygeducation",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 迄今对学校教育产生了非常正面或比较正面影响的受访者比例。",
+   "en": "Share who think AI has had a very or fairly positive impact on schooling and education."
+  },
+  {
+   "id": "Q82a",
+   "group": "question",
+   "key": "ygtransport",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 对交通运输的影响是正面的吗？",
+   "en": "Has AI had a positive impact on transportation?"
+  },
+  {
+   "id": "Q82b",
+   "group": "definition",
+   "key": "ygtransport",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 迄今对交通运输产生了非常正面或比较正面影响的受访者比例。",
+   "en": "Share who think AI has had a very or fairly positive impact on transportation."
+  },
+  {
+   "id": "Q83a",
+   "group": "question",
+   "key": "ygculture",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 对创意文化的影响是正面的吗？",
+   "en": "Has AI had a positive impact on creative culture?"
+  },
+  {
+   "id": "Q83b",
+   "group": "definition",
+   "key": "ygculture",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 迄今对时尚、艺术、音乐、影视和游戏等创意文化产生了非常正面或比较正面影响的受访者比例。",
+   "en": "Share who think AI has had a very or fairly positive impact on creative culture such as fashion, art, music, film, TV and games."
+  },
+  {
+   "id": "Q84a",
+   "group": "question",
+   "key": "ygconvenience",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 对日常生活的便利程度的影响是正面的吗？",
+   "en": "Has AI had a positive impact on the ease and convenience of daily life?"
+  },
+  {
+   "id": "Q84b",
+   "group": "definition",
+   "key": "ygconvenience",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 迄今对日常生活的便利程度产生了非常正面或比较正面影响的受访者比例。",
+   "en": "Share who think AI has had a very or fairly positive impact on the ease and convenience of daily life."
+  },
+  {
+   "id": "Q85a",
+   "group": "question",
+   "key": "ygworkplace",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 对日常工作的便利程度的影响是正面的吗？",
+   "en": "Has AI had a positive impact on the ease and convenience of day-to-day work?"
+  },
+  {
+   "id": "Q85b",
+   "group": "definition",
+   "key": "ygworkplace",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 迄今对日常工作的便利程度产生了非常正面或比较正面影响的受访者比例。",
+   "en": "Share who think AI has had a very or fairly positive impact on the ease and convenience of day-to-day work."
+  },
+  {
+   "id": "Q86a",
+   "group": "question",
+   "key": "ygdating",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 对约会和恋爱的影响是正面的吗？",
+   "en": "Has AI had a positive impact on dating and romance?"
+  },
+  {
+   "id": "Q86b",
+   "group": "definition",
+   "key": "ygdating",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 迄今对约会和恋爱产生了非常正面或比较正面影响的受访者比例。",
+   "en": "Share who think AI has had a very or fairly positive impact on dating and romance."
+  },
+  {
+   "id": "Q87a",
+   "group": "question",
+   "key": "ygjobsecurity",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 对工作稳定性的影响是正面的吗？",
+   "en": "Has AI had a positive impact on job security?"
+  },
+  {
+   "id": "Q87b",
+   "group": "definition",
+   "key": "ygjobsecurity",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 迄今对工作稳定性产生了非常正面或比较正面影响的受访者比例。",
+   "en": "Share who think AI has had a very or fairly positive impact on job security."
+  },
+  {
+   "id": "Q88a",
+   "group": "question",
+   "key": "ygsociety",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 对本国社会的影响是正面的吗？",
+   "en": "Has AI had a positive impact on their country’s society?"
+  },
+  {
+   "id": "Q88b",
+   "group": "definition",
+   "key": "ygsociety",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 迄今对本国社会整体产生了非常正面或比较正面影响的受访者比例。",
+   "en": "Share who think AI has had a very or fairly positive impact on society in the country in general."
+  },
+  {
+   "id": "Q89a",
+   "group": "question",
+   "key": "ygyoung",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 对最年轻的几代人的影响是正面的吗？",
+   "en": "Has AI had a positive impact on the youngest generations?"
+  },
+  {
+   "id": "Q89b",
+   "group": "definition",
+   "key": "ygyoung",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 迄今对最年轻的几代人产生了非常正面或比较正面影响的受访者比例。",
+   "en": "Share who think AI has had a very or fairly positive impact on the youngest generations."
+  },
+  {
+   "id": "Q90a",
+   "group": "question",
+   "key": "ygpeace",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 对国际和平与安全的影响是正面的吗？",
+   "en": "Has AI had a positive impact on international peace and security?"
+  },
+  {
+   "id": "Q90b",
+   "group": "definition",
+   "key": "ygpeace",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 迄今对国际和平与安全产生了非常正面或比较正面影响的受访者比例。",
+   "en": "Share who think AI has had a very or fairly positive impact on international peace and security."
+  },
+  {
+   "id": "Q91a",
+   "group": "question",
+   "key": "yggovernment",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 对地方和中央政府的运作的影响是正面的吗？",
+   "en": "Has AI had a positive impact on the running of local and national government?"
+  },
+  {
+   "id": "Q91b",
+   "group": "definition",
+   "key": "yggovernment",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 迄今对地方和中央政府的运作产生了非常正面或比较正面影响的受访者比例。",
+   "en": "Share who think AI has had a very or fairly positive impact on the running of local and national government."
+  },
+  {
+   "id": "Q92a",
+   "group": "question",
+   "key": "ygdemocracy",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 对本国民主的影响是正面的吗？",
+   "en": "Has AI had a positive impact on democracy in their country?"
+  },
+  {
+   "id": "Q92b",
+   "group": "definition",
+   "key": "ygdemocracy",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 迄今对本国民主产生了非常正面或比较正面影响的受访者比例。",
+   "en": "Share who think AI has had a very or fairly positive impact on democracy in the country."
+  },
+  {
+   "id": "Q93a",
+   "group": "question",
+   "key": "ygservice",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 对客户服务的影响是正面的吗？",
+   "en": "Has AI had a positive impact on customer service?"
+  },
+  {
+   "id": "Q93b",
+   "group": "definition",
+   "key": "ygservice",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 迄今对客户服务产生了非常正面或比较正面影响的受访者比例。",
+   "en": "Share who think AI has had a very or fairly positive impact on customer service."
+  },
+  {
+   "id": "Q94a",
+   "group": "question",
+   "key": "ygnews",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 对新闻和媒体的影响是正面的吗？",
+   "en": "Has AI had a positive impact on news and the media?"
+  },
+  {
+   "id": "Q94b",
+   "group": "definition",
+   "key": "ygnews",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 迄今对新闻和媒体产生了非常正面或比较正面影响的受访者比例。",
+   "en": "Share who think AI has had a very or fairly positive impact on news and the media."
+  },
+  {
+   "id": "Q95a",
+   "group": "question",
+   "key": "ygold",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 对最年长的几代人的影响是正面的吗？",
+   "en": "Has AI had a positive impact on the oldest generations?"
+  },
+  {
+   "id": "Q95b",
+   "group": "definition",
+   "key": "ygold",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 迄今对最年长的几代人产生了非常正面或比较正面影响的受访者比例。",
+   "en": "Share who think AI has had a very or fairly positive impact on the oldest generations."
+  },
+  {
+   "id": "Q96a",
+   "group": "question",
+   "key": "ygeconomy",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "AI 对国民经济的影响是正面的吗？",
+   "en": "Has AI had a positive impact on the national economy?"
+  },
+  {
+   "id": "Q96b",
+   "group": "definition",
+   "key": "ygeconomy",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 迄今对国民经济产生了非常正面或比较正面影响的受访者比例。",
+   "en": "Share who think AI has had a very or fairly positive impact on the national economy."
+  },
+  {
+   "id": "Q97a",
+   "group": "question",
+   "key": "quedu",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "美国人认为 AI 对教育弊大于利吗？",
+   "en": "Do Americans think AI will do more harm than good in education?"
+  },
+  {
+   "id": "Q97b",
+   "group": "definition",
+   "key": "quedu",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为 AI 对教育弊大于利的美国成年人比例。",
+   "en": "Share of U.S. adults who think AI will do more harm than good in education."
+  },
+  {
+   "id": "Q98a",
+   "group": "question",
+   "key": "mondrone",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "让 AI 无人机决定攻击目标是好主意吗？",
+   "en": "Is it a good idea to let AI drones choose what to attack?"
+  },
+  {
+   "id": "Q98b",
+   "group": "definition",
+   "key": "mondrone",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为将 AI 用于能区分敌方战斗人员与平民、并决定攻击哪些建筑的武装军用无人机是好主意的美国成年人比例。",
+   "en": "Share of U.S. adults who say it is a good idea to use AI for armed military drones that tell enemy combatants from civilians and decide which buildings to attack."
+  },
+  {
+   "id": "Q99a",
+   "group": "question",
+   "key": "monnurse",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "用 AI 机器人护理病人是好主意吗？",
+   "en": "Are robotic nurses a good idea?"
+  },
+  {
+   "id": "Q99b",
+   "group": "definition",
+   "key": "monnurse",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为将 AI 用于能诊断病情并决定何时给药的护理机器人是好主意的美国成年人比例。",
+   "en": "Share of U.S. adults who say it is a good idea to use AI for robotic nurses for bedridden patients that diagnose situations and decide when to administer medicine."
+  },
+  {
+   "id": "Q100a",
+   "group": "question",
+   "key": "montruck",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "用自动驾驶卡车送货是好主意吗？",
+   "en": "Are self-driving delivery trucks a good idea?"
+  },
+  {
+   "id": "Q100b",
+   "group": "definition",
+   "key": "montruck",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为将 AI 用于用于本地送货的自动驾驶卡车是好主意的美国成年人比例。",
+   "en": "Share of U.S. adults who say it is a good idea to use AI for self-driving local delivery trucks."
+  },
+  {
+   "id": "Q101a",
+   "group": "question",
+   "key": "monrisky",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "让 AI 机器从事高危工作是好主意吗？",
+   "en": "Is it a good idea for AI machines to do risky jobs?"
+  },
+  {
+   "id": "Q101b",
+   "group": "definition",
+   "key": "monrisky",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为将 AI 用于从事煤矿开采等高危工作的机器是好主意的美国成年人比例。",
+   "en": "Share of U.S. adults who say it is a good idea to use AI for machines that perform risky jobs such as coal mining."
+  },
+  {
+   "id": "Q102a",
+   "group": "question",
+   "key": "monnuclear",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "让 AI 管理核电站安全是好主意吗？",
+   "en": "Is it a good idea for AI to run nuclear plant safety?"
+  },
+  {
+   "id": "Q102b",
+   "group": "definition",
+   "key": "monnuclear",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "认为将 AI 用于监测核电站安全运行并作出决策的机器是好主意的美国成年人比例。",
+   "en": "Share of U.S. adults who say it is a good idea to use AI for machines that monitor and make decisions about the safety operations of a nuclear power plant."
+  },
+  {
+   "id": "Q103a",
+   "group": "question",
+   "key": "rimilitary",
+   "where": "题目大标题：卡片、问题页、下拉菜单",
+   "note": "页面上的数字是给出这一回答的人所占的比例",
+   "zh": "美国人反对由 AI 决定军事打击目标吗？",
+   "en": "Do Americans oppose letting AI choose military targets?"
+  },
+  {
+   "id": "Q103b",
+   "group": "definition",
+   "key": "rimilitary",
+   "where": "问题页大标题下方的一句说明",
+   "note": "说明数字的统计口径：谁被问到、哪些回答算进比例、分母是什么。改写不能改变含义",
+   "zh": "同意“政府不应使用 AI 来确定军事打击目标”的美国成年人比例。",
+   "en": "Share of U.S. adults who agree that the government should not use AI to determine the target of a military strike."
   },
   {
    "id": "S1a",
@@ -2082,8 +3694,8 @@
    "key": "pew",
    "where": "Pew · 介绍：方法与数据页的来源卡片",
    "note": "末尾的英文声明是皮尤研究中心要求附上的原文，中英两栏都必须原样保留",
-   "zh": "各地调查对象均为成年人。有关担忧的问题还设有“担忧与兴奋程度相当”的选项；就业问题关注未来 20 年本国就业岗位总数的变化。美国数据来自皮尤“美国趋势调查小组”（American Trends Panel）单独开展的调查。Pew Research Center has published the original content in English but has not reviewed or approved this translation.",
-   "en": "The concern question also offers “equally concerned and excited.” The jobs question asks about the total number of jobs in the country over the next 20 years. U.S. figures come from separate waves of Pew’s American Trends Panel. Pew Research Center has published the original content in English but has not reviewed or approved this translation.",
+   "zh": "各地调查对象均为成年人。有关担忧的问题还设有“担忧与兴奋程度相当”的选项；就业问题关注未来 20 年本国就业岗位总数的变化。美国数据来自皮尤“美国趋势调查小组”（American Trends Panel）单独开展的调查，其中四道题目仅在美国提出。Pew Research Center has published the original content in English but has not reviewed or approved this translation.",
+   "en": "The concern question also offers “equally concerned and excited.” The jobs question asks about the total number of jobs in the country over the next 20 years. U.S. figures come from separate waves of Pew’s American Trends Panel; four questions were asked only there. Pew Research Center has published the original content in English but has not reviewed or approved this translation.",
    "keep": [
     "Pew Research Center has published the original content in English but has not reviewed or approved this translation."
    ]
@@ -2109,8 +3721,8 @@
    "group": "survey",
    "key": "melbourne",
    "where": "Melbourne × KPMG · 介绍：方法与数据页的来源卡片",
-   "zh": "在线调查于 2024 年 11 月至 2025 年 1 月开展。每位受访者被随机分配至四种 AI 应用场景之一：一般意义上的 AI、生成式 AI、医疗和人力资源。图谱采用四种场景的合并结果。信任意愿和接受度分别采用不同的量表和判定标准。此前昆士兰大学与毕马威于 2022 年 9 月至 10 月在 17 个国家开展了同一系列的调查，采用五种应用场景和八道题的信任量表，图谱收录其中的信任意愿和接受度，并在这些国家 2025 年的数据前标注断点。",
-   "en": "Online survey, November 2024 to January 2025. Each respondent was assigned one of four AI contexts at random: AI in general, generative AI, healthcare or human resources. The atlas uses the pooled results. Trust and acceptance each have their own scale and threshold. An earlier study in the series, by the University of Queensland and KPMG, surveyed 17 countries in September and October 2022 with five AI applications and an eight-item trust scale; the atlas includes its trust and acceptance figures and marks a break before 2025 in those countries."
+   "zh": "在线调查于 2024 年 11 月至 2025 年 1 月开展。每位受访者被随机分配至四种 AI 应用场景之一：一般意义上的 AI、生成式 AI、医疗和人力资源。图谱采用四种场景的合并结果。信任意愿和接受度分别采用不同的量表和判定标准。此前昆士兰大学与毕马威于 2022 年 9 月至 10 月在 17 个国家开展了同一系列的调查，采用五种应用场景和八道题的信任量表，图谱收录其中的信任意愿、接受度以及 AI 对本国民众是否利大于弊三项；前两项在这些国家 2025 年的数据前标注断点。",
+   "en": "Online survey, November 2024 to January 2025. Each respondent was assigned one of four AI contexts at random: AI in general, generative AI, healthcare or human resources. The atlas uses the pooled results. Trust and acceptance each have their own scale and threshold. An earlier study in the series, by the University of Queensland and KPMG, surveyed 17 countries in September and October 2022 with five AI applications and an eight-item trust scale; the atlas includes its figures on trust, acceptance and whether benefits outweigh risks for people in the country, and marks a break in trust and acceptance before 2025."
   },
   {
    "id": "S4a",
@@ -2255,6 +3867,198 @@
    "where": "OECD · 介绍：方法与数据页的来源卡片",
    "zh": "OECD 与谷歌、益普索合作开展的调查，覆盖 62 个国家，2026 年 2 月底至 7 月初访问。图谱收录 2026 年 12 月正式报告（OECD 人工智能文件第 71 号）图 10 中单独标注的 G7 七国数据。",
    "en": "Survey by the OECD with Google and Ipsos in 62 countries, fielded from the end of February to early July 2026. The atlas carries the seven G7 figures labeled in figure 10 of the official report (OECD Artificial Intelligence Papers, No. 71, December 2026)."
+  },
+  {
+   "id": "S10a",
+   "group": "survey",
+   "key": "yougov",
+   "where": "YouGov · 简称：卡片和题目上方的小标签",
+   "zh": "YouGov",
+   "en": "YouGov"
+  },
+  {
+   "id": "S10b",
+   "group": "survey",
+   "key": "yougov",
+   "where": "YouGov · 全称：问题页“来源”、方法与数据页",
+   "zh": "YouGov · 欧美 AI 态度调查",
+   "en": "YouGov · AI surveys in Europe and the United States"
+  },
+  {
+   "id": "S10c",
+   "group": "survey",
+   "key": "yougov",
+   "where": "YouGov · 介绍：方法与数据页的来源卡片",
+   "zh": "在线样本库调查，样本经加权，可代表各国成年人（美国为成年公民）。图谱收录两项多国调查的全部 AI 题目：2026 年 10 月至 12 月的七国调查（法国、德国、意大利、波兰、西班牙、美国和英国），以及 2026 年 11 月的六国 AI 监管调查（英国、法国、德国、丹麦、意大利和美国）；另收录美国自 2024 年以来关于“AI 对社会的影响”的历次结果。两项调查中的英国数据仅涵盖大不列颠。",
+   "en": "Online panel surveys, weighted to represent adults in each country (adult citizens in the United States). The atlas carries every AI question from two cross-country surveys: a seven-country survey of October to December 2026 (France, Germany, Italy, Poland, Spain, the United States and Great Britain) and a six-country survey on AI regulation of November 2026 (Great Britain, France, Germany, Denmark, Italy and the United States). It also carries U.S. results since 2024 on the effects of AI on society."
+  },
+  {
+   "id": "S11a",
+   "group": "survey",
+   "key": "globescan",
+   "where": "GlobeScan · 简称：卡片和题目上方的小标签",
+   "zh": "GlobeScan",
+   "en": "GlobeScan"
+  },
+  {
+   "id": "S11b",
+   "group": "survey",
+   "key": "globescan",
+   "where": "GlobeScan · 全称：问题页“来源”、方法与数据页",
+   "zh": "GlobeScan · 《探路 AI 的未来》（Navigating AI’s Future）",
+   "en": "GlobeScan · Navigating AI’s Future"
+  },
+  {
+   "id": "S11c",
+   "group": "survey",
+   "key": "globescan",
+   "where": "GlobeScan · 介绍：方法与数据页的来源卡片",
+   "zh": "2026 年 7 月至 8 月在 33 个市场开展的在线调查，各市场约 1,000 名成年人（中国和美国各 1,500 人，中国香港、肯尼亚、尼日利亚和新加坡各 500 人），共 32,106 人。样本代表上网人口，并按人口普查数据加权。有关 AI 危险程度的问题另有 2025 年数据。",
+   "en": "Online survey in 33 markets, July and August 2026: about 1,000 adults in each (1,500 in China and the United States; 500 in Hong Kong, Kenya, Nigeria and Singapore), 32,106 in all. Samples represent the online population and are weighted to census data. The question on the dangers of AI also has 2025 results."
+  },
+  {
+   "id": "S12a",
+   "group": "survey",
+   "key": "msc",
+   "where": "Munich Security Conference · 简称：卡片和题目上方的小标签",
+   "zh": "慕尼黑安全会议",
+   "en": "Munich Security Conference"
+  },
+  {
+   "id": "S12b",
+   "group": "survey",
+   "key": "msc",
+   "where": "Munich Security Conference · 全称：问题页“来源”、方法与数据页",
+   "zh": "慕尼黑安全会议 · 慕尼黑安全指数（Munich Security Index 2026）",
+   "en": "Munich Security Conference · Munich Security Index 2026"
+  },
+  {
+   "id": "S12c",
+   "group": "survey",
+   "key": "msc",
+   "where": "Munich Security Conference · 介绍：方法与数据页的来源卡片",
+   "zh": "由 Kekst CNC 于 2025 年 11 月在七国集团及巴西、印度、中国和南非开展的在线配额调查，每国约 1,000 人，共 11,099 人。报告提示，中国的结果应谨慎解读，因为受访者可能无法自由表达看法。",
+   "en": "Online quota survey by Kekst CNC in the G7 countries, Brazil, India, China and South Africa, November 2025: about 1,000 people per country, 11,099 in all. The report advises reading the results from China with caution, because respondents may not feel free to express their views."
+  },
+  {
+   "id": "S13a",
+   "group": "survey",
+   "key": "ie",
+   "where": "IE University · 简称：卡片和题目上方的小标签",
+   "zh": "IE 大学",
+   "en": "IE University"
+  },
+  {
+   "id": "S13b",
+   "group": "survey",
+   "key": "ie",
+   "where": "IE University · 全称：问题页“来源”、方法与数据页",
+   "zh": "IE 大学变革治理中心 · 欧洲科技洞察（European Tech Insights 2026）",
+   "en": "IE University, Center for the Governance of Change · European Tech Insights 2026"
+  },
+  {
+   "id": "S13c",
+   "group": "survey",
+   "key": "ie",
+   "where": "IE University · 介绍：方法与数据页的来源卡片",
+   "zh": "2026 年 8 月在爱沙尼亚、法国、德国、意大利、荷兰、波兰、罗马尼亚、西班牙、瑞典和英国开展的在线样本库调查，共 3,705 名成年人；报告未公布各国样本量，各国结果未加权。图谱收录报告“AI 与人类认知”一节的全部六题，以及“AI 经济学”一节中有关风险、岗位替代和利润分享的三题。",
+   "en": "Online panel survey of 3,705 adults in Estonia, France, Germany, Italy, the Netherlands, Poland, Romania, Spain, Sweden and the United Kingdom, August 2026. The report does not give country sample sizes, and country results are unweighted. The atlas carries all six questions of its section on AI and human cognition and three from its section on the economics of AI: risks, replacing workers and sharing profits."
+  },
+  {
+   "id": "S14a",
+   "group": "survey",
+   "key": "mic",
+   "where": "Japan MIC · 简称：卡片和题目上方的小标签",
+   "zh": "日本总务省",
+   "en": "Japan MIC"
+  },
+  {
+   "id": "S14b",
+   "group": "survey",
+   "key": "mic",
+   "where": "Japan MIC · 全称：问题页“来源”、方法与数据页",
+   "zh": "日本总务省 · 《信息通信白皮书》（情報通信白書）",
+   "en": "Japan Ministry of Internal Affairs and Communications · Information and Communications White Paper"
+  },
+  {
+   "id": "S14c",
+   "group": "survey",
+   "key": "mic",
+   "where": "Japan MIC · 介绍：方法与数据页的来源卡片",
+   "zh": "在日本、美国、德国和中国开展的在线样本库调查，按年龄组等额抽样，不代表全国人口。图谱收录 2024 年至 2026 年每年 1–2 月的结果（日本 2023–2025 年度调查）。历次调查的年龄范围不同。",
+   "en": "Online panel survey in Japan, the United States, Germany and China with equal numbers in each age group, so it does not represent the national population. The atlas carries results from January–February of 2024, 2025 and 2026 (Japan’s fiscal years 2023 to 2025). The age range differs between waves."
+  },
+  {
+   "id": "S15a",
+   "group": "survey",
+   "key": "quinnipiac",
+   "where": "Quinnipiac · 简称：卡片和题目上方的小标签",
+   "zh": "昆尼皮亚克大学",
+   "en": "Quinnipiac"
+  },
+  {
+   "id": "S15b",
+   "group": "survey",
+   "key": "quinnipiac",
+   "where": "Quinnipiac · 全称：问题页“来源”、方法与数据页",
+   "zh": "昆尼皮亚克大学民调（Quinnipiac University Poll）",
+   "en": "Quinnipiac University Poll"
+  },
+  {
+   "id": "S15c",
+   "group": "survey",
+   "key": "quinnipiac",
+   "where": "Quinnipiac · 介绍：方法与数据页的来源卡片",
+   "zh": "面向美国成年人的电话调查，由访问员随机拨打固定电话和移动电话。图谱收录在 2025 年 4 月和 2026 年均提出的七个问题，2026 年数据取自 3 月或 9 月的调查。",
+   "en": "Live telephone polls of U.S. adults, with landline and mobile numbers dialed at random. The atlas carries seven questions asked in both April 2025 and 2026; the 2026 figures come from the March or September poll."
+  },
+  {
+   "id": "S16a",
+   "group": "survey",
+   "key": "monmouth",
+   "where": "Monmouth · 简称：卡片和题目上方的小标签",
+   "zh": "蒙茅斯大学",
+   "en": "Monmouth"
+  },
+  {
+   "id": "S16b",
+   "group": "survey",
+   "key": "monmouth",
+   "where": "Monmouth · 全称：问题页“来源”、方法与数据页",
+   "zh": "蒙茅斯大学民调（Monmouth University Poll）",
+   "en": "Monmouth University Poll"
+  },
+  {
+   "id": "S16c",
+   "group": "survey",
+   "key": "monmouth",
+   "where": "Monmouth · 介绍：方法与数据页的来源卡片",
+   "zh": "面向美国成年人的电话调查，于 2015 年 4 月和 2023 年 1 月两次提出相同的问题，时间跨度涵盖 ChatGPT 问世前后。图谱收录两次均提出的八个态度问题。",
+   "en": "Live telephone polls of U.S. adults that asked the same questions in April 2015 and January 2023, before and after the arrival of ChatGPT. The atlas carries the eight attitude questions asked in both years."
+  },
+  {
+   "id": "S17a",
+   "group": "survey",
+   "key": "reutersipsos",
+   "where": "Reuters/Ipsos · 简称：卡片和题目上方的小标签",
+   "zh": "路透社/益普索",
+   "en": "Reuters/Ipsos"
+  },
+  {
+   "id": "S17b",
+   "group": "survey",
+   "key": "reutersipsos",
+   "where": "Reuters/Ipsos · 全称：问题页“来源”、方法与数据页",
+   "zh": "路透社/益普索 · KnowledgePanel 大样本调查",
+   "en": "Reuters/Ipsos · KnowledgePanel Large Sample Survey"
+  },
+  {
+   "id": "S17c",
+   "group": "survey",
+   "key": "reutersipsos",
+   "where": "Reuters/Ipsos · 介绍：方法与数据页的来源卡片",
+   "zh": "益普索受路透社委托，通过概率抽样的 KnowledgePanel 样本库对约 4,500 名美国成年人开展的在线调查。图谱收录 2025 年 8 月和 2026 年 10 月两轮均提出的五个 AI 问题。",
+   "en": "Online surveys of about 4,500 U.S. adults by Ipsos for Reuters, using the probability-based KnowledgePanel. The atlas carries the five AI questions asked in both August 2025 and October 2026."
   },
   {
    "id": "D001",
@@ -2510,12 +4314,67 @@
    ]
   },
   {
+   "id": "D131",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（GlobeScan，81 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "约 1,000 名成年人，在线样本",
+   "en": "About 1,000 adults, online sample",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D132",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（GlobeScan，6 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "约 1,500 名成年人，在线样本",
+   "en": "About 1,500 adults, online sample",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D133",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（GlobeScan，12 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "约 500 名成年人，在线样本",
+   "en": "About 500 adults, online sample",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D134",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（GlobeScan，31 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "成年人在线样本；报告未注明 2025 年样本量",
+   "en": "Online adult sample; 2025 sample size not given in the report",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
    "id": "D024",
    "group": "detail",
    "where": "调查细节 · 受访人群（IDB，17 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "18–64 岁成年人，住户样本，按全国人口加权",
    "en": "Adults aged 18–64, nationally weighted household sample.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D135",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（IE University，90 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "成年人，在线样本库，未加权；十国共 3,705 人，未注明各国样本量",
+   "en": "Adults, online panel, unweighted; 3,705 across ten countries, country sample sizes not given",
    "fixed": [
     "en"
    ]
@@ -2609,9 +4468,86 @@
    ]
   },
   {
+   "id": "D136",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（Japan MIC，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "1,030 名20 岁及以上的在线样本库成员",
+   "en": "1,030 online panel members aged 20 and over",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D137",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（Japan MIC，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "1,030 名20–69 岁的在线样本库成员",
+   "en": "1,030 online panel members aged 20–69",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D138",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（Japan MIC，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "1,236 名15–69 岁的在线样本库成员",
+   "en": "1,236 online panel members aged 15–69",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D139",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（Japan MIC，3 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "520 名20 岁及以上的在线样本库成员",
+   "en": "520 online panel members aged 20 and over",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D140",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（Japan MIC，3 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "520 名20–69 岁的在线样本库成员",
+   "en": "520 online panel members aged 20–69",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D141",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（Japan MIC，3 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "624 名15–69 岁的在线样本库成员",
+   "en": "624 online panel members aged 15–69",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D142",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（Melbourne × KPMG，47 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "成年人在线样本库，按年龄、性别和地区抽样。",
+   "en": "Adult online panel, sampled by age, gender and region.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
    "id": "D033",
    "group": "detail",
-   "where": "调查细节 · 受访人群（Melbourne × KPMG，141 条数据）",
+   "where": "调查细节 · 受访人群（Melbourne × KPMG，188 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "成年人在线调查样本；合并四种随机分配的 AI 应用场景（一般意义上的 AI、生成式 AI、医疗、人力资源）的调查结果",
    "en": "Adult online panel; four randomly assigned AI contexts pooled (general, generative, healthcare, human resources).",
@@ -2622,10 +4558,43 @@
   {
    "id": "D102",
    "group": "detail",
-   "where": "调查细节 · 受访人群（Melbourne × KPMG，34 条数据）",
+   "where": "调查细节 · 受访人群（Melbourne × KPMG，51 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "成年人在线研究样本，每国约 1,000 人，按年龄、性别和地区与全国人口匹配；合并五种随机分配的 AI 应用场景的调查结果",
    "en": "Adult online research panel, about 1,000 per country, representative by age, gender and region; five randomly assigned AI applications pooled.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D143",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（Monmouth，8 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "1,005 名美国成年人，电话调查",
+   "en": "1,005 U.S. adults, telephone poll",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D144",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（Monmouth，8 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "805 名美国成年人，电话调查",
+   "en": "805 U.S. adults, telephone poll",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D145",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（Munich Security Conference，22 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "约 1,000 名成年人，在线样本库，采用配额抽样",
+   "en": "About 1,000 adults, online panel with quotas",
    "fixed": [
     "en"
    ]
@@ -2655,10 +4624,65 @@
   {
    "id": "D036",
    "group": "detail",
-   "where": "调查细节 · 受访人群（Pew，8 条数据）",
+   "where": "调查细节 · 受访人群（Pew，19 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "美国成年人，样本来自具有全国代表性的美国趋势调查小组（American Trends Panel）",
    "en": "U.S. adults, nationally representative American Trends Panel",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D146",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（Quinnipiac，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "1,202 名美国成年人，随机拨号电话调查",
+   "en": "1,202 U.S. adults, random-digit-dial telephone poll",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D147",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（Quinnipiac，6 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "1,397 名美国成年人，随机拨号电话调查",
+   "en": "1,397 U.S. adults, random-digit-dial telephone poll",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D148",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（Quinnipiac，7 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "1,562 名美国成年人，随机拨号电话调查",
+   "en": "1,562 U.S. adults, random-digit-dial telephone poll",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D149",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（Reuters/Ipsos，5 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "4,446 名美国成年人，概率抽样在线样本库（KnowledgePanel）",
+   "en": "4,446 U.S. adults, probability-based online panel (KnowledgePanel)",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D150",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（Reuters/Ipsos，5 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "4,506 名美国成年人，概率抽样在线样本库（KnowledgePanel）",
+   "en": "4,506 U.S. adults, probability-based online panel (KnowledgePanel)",
    "fixed": [
     "en"
    ]
@@ -2692,6 +4716,281 @@
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "18 岁及以上居民，采用固定电话和移动电话双抽样框开展电话调查（样本量 2,152）",
    "en": "Residents aged 18+; dual-frame telephone survey, N=2,152.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D151",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，22 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "西班牙 1,000 名成年人，YouGov 在线样本库",
+   "en": "1,000 adults in Spain, YouGov online panel",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D152",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，19 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "法国 1,004 名成年人，YouGov 在线样本库",
+   "en": "1,004 adults in France, YouGov online panel",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D153",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，22 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "德国 1,014 名成年人，YouGov 在线样本库",
+   "en": "1,014 adults in Germany, YouGov online panel",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D154",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，22 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "意大利 1,053 名成年人，YouGov 在线样本库",
+   "en": "1,053 adults in Italy, YouGov online panel",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D155",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，22 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "美国 1,081 名成年公民，YouGov 在线样本库",
+   "en": "1,081 adult citizens in the United States, YouGov online panel",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D156",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，19 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "意大利 1,089 名成年人，YouGov 在线样本库",
+   "en": "1,089 adults in Italy, YouGov online panel",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D157",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，19 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "波兰 1,090 名成年人，YouGov 在线样本库",
+   "en": "1,090 adults in Poland, YouGov online panel",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D158",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，19 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "美国 1,096 名成年公民，YouGov 在线样本库",
+   "en": "1,096 adult citizens in the United States, YouGov online panel",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D159",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，22 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "法国 1,101 名成年人，YouGov 在线样本库",
+   "en": "1,101 adults in France, YouGov online panel",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D160",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "1,110 名美国成年公民，YouGov 在线样本库",
+   "en": "1,110 U.S. adult citizens, YouGov online panel",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D161",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "1,112 名美国成年公民，YouGov 在线样本库",
+   "en": "1,112 U.S. adult citizens, YouGov online panel",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D162",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，19 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "丹麦 1,131 名成年人，YouGov 在线样本库",
+   "en": "1,131 adults in Denmark, YouGov online panel",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D163",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "德国 1,277 名目前使用 AI 的成年人，YouGov 在线样本库",
+   "en": "1,277 adults in Germany who currently use AI, YouGov online panel",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D164",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "1,574 名美国成年公民，YouGov 在线样本库",
+   "en": "1,574 U.S. adult citizens, YouGov online panel",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D165",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，19 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "大不列颠 2,021 名成年人，YouGov 在线样本库",
+   "en": "2,021 adults in Great Britain, YouGov online panel",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D166",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，22 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "大不列颠 2,088 名成年人，YouGov 在线样本库",
+   "en": "2,088 adults in Great Britain, YouGov online panel",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D167",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，19 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "德国 2,329 名成年人，YouGov 在线样本库",
+   "en": "2,329 adults in Germany, YouGov online panel",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D168",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "法国 547 名目前使用 AI 的成年人，YouGov 在线样本库",
+   "en": "547 adults in France who currently use AI, YouGov online panel",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D169",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "美国 577 名目前使用 AI 的成年公民，YouGov 在线样本库",
+   "en": "577 adult citizens in the United States who currently use AI, YouGov online panel",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D170",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "意大利 598 名目前使用 AI 的成年人，YouGov 在线样本库",
+   "en": "598 adults in Italy who currently use AI, YouGov online panel",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D171",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "丹麦 635 名目前使用 AI 的成年人，YouGov 在线样本库",
+   "en": "635 adults in Denmark who currently use AI, YouGov online panel",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D172",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "大不列颠 963 名目前使用 AI 的成年人，YouGov 在线样本库",
+   "en": "963 adults in Great Britain who currently use AI, YouGov online panel",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D173",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，7 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "全职或兼职受访者，YouGov 在线样本库；未注明人数",
+   "en": "Respondents in full- or part-time work, YouGov online panel; number not given",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D174",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，7 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "在职受访者，YouGov 在线样本库；未注明人数",
+   "en": "Respondents in work, YouGov online panel; number not given",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D175",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（YouGov，7 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "未退休的受访者，YouGov 在线样本库；未注明人数",
+   "en": "Respondents who are not retired, YouGov online panel; number not given",
    "fixed": [
     "en"
    ]
@@ -2939,6 +5238,28 @@
    ]
   },
   {
+   "id": "D176",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（GlobeScan，31 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2025 年；报告未注明具体日期",
+   "en": "2025; fieldwork dates not given in the report",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D177",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（GlobeScan，99 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2026 年 7–8 月",
+   "en": "July–August 2026",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
    "id": "D060",
    "group": "detail",
    "where": "调查细节 · 调查时间（IDB，1 条数据）",
@@ -2956,6 +5277,17 @@
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "2025 年 10 月至 2026 年 5 月（各国调查均在此期间开展）",
    "en": "Oct 2025–May 2026 (cross-country fieldwork window)",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D178",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（IE University，90 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2026 年 8 月",
+   "en": "August 2026",
    "fixed": [
     "en"
    ]
@@ -3016,9 +5348,42 @@
    ]
   },
   {
+   "id": "D179",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（Japan MIC，4 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2024 年 1–2 月",
+   "en": "January–February 2024",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D180",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（Japan MIC，4 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2025 年 1–2 月",
+   "en": "January–February 2025",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D181",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（Japan MIC，4 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2026 年 1–2 月",
+   "en": "January–February 2026",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
    "id": "D067",
    "group": "detail",
-   "where": "调查细节 · 调查时间（Melbourne × KPMG，141 条数据）",
+   "where": "调查细节 · 调查时间（Melbourne × KPMG，235 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "2024 年 11 月至 2025 年 1 月中旬",
    "en": "November 2024 – mid-January 2025",
@@ -3029,10 +5394,43 @@
   {
    "id": "D104",
    "group": "detail",
-   "where": "调查细节 · 调查时间（Melbourne × KPMG，34 条数据）",
+   "where": "调查细节 · 调查时间（Melbourne × KPMG，51 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "2022 年 9 月至 10 月",
    "en": "September – October 2022",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D182",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（Monmouth，8 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2015 年 4 月",
+   "en": "April 2015",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D183",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（Monmouth，8 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2023 年 1 月 26–30 日",
+   "en": "Jan 26–30, 2023",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D184",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（Munich Security Conference，22 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2025 年 11 月 5–25 日",
+   "en": "November 5–25, 2025",
    "fixed": [
     "en"
    ]
@@ -3051,7 +5449,7 @@
   {
    "id": "D114",
    "group": "detail",
-   "where": "调查细节 · 调查时间（Pew，2 条数据）",
+   "where": "调查细节 · 调查时间（Pew，5 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "2024 年 8 月 12–18 日",
    "en": "Aug 12–18, 2024",
@@ -3066,6 +5464,50 @@
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "2022 年 12 月 12–18 日",
    "en": "Dec 12–18, 2022",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D185",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（Pew，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2026 年 2 月 17–23 日",
+   "en": "Feb 17–23, 2026",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D186",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（Pew，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2025 年 2 月 24 日至 3 月 2 日",
+   "en": "Feb 24–Mar 2, 2025",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D187",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（Pew，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2024 年 2 月 7–11 日",
+   "en": "Feb 7–11, 2024",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D188",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（Pew，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2023 年 7 月 17–23 日",
+   "en": "Jul 17–23, 2023",
    "fixed": [
     "en"
    ]
@@ -3095,7 +5537,7 @@
   {
    "id": "D070",
    "group": "detail",
-   "where": "调查细节 · 调查时间（Pew，1 条数据）",
+   "where": "调查细节 · 调查时间（Pew，2 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "2025 年 6 月 9–15 日",
    "en": "Jun 9–15, 2025",
@@ -3110,6 +5552,17 @@
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "2021 年 11 月 1–7 日",
    "en": "Nov 1–7, 2021",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D189",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（Pew，3 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2026 年 10 月 12–18 日",
+   "en": "Oct 12–18, 2026",
    "fixed": [
     "en"
    ]
@@ -3137,6 +5590,61 @@
    ]
   },
   {
+   "id": "D190",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（Quinnipiac，7 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2025 年 4 月 3–7 日",
+   "en": "Apr 3–7, 2025",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D191",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（Quinnipiac，6 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2026 年 3 月 19–23 日",
+   "en": "Mar 19–23, 2026",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D192",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（Quinnipiac，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2026 年 9 月 24–27 日",
+   "en": "Sep 24–27, 2026",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D193",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（Reuters/Ipsos，5 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2025 年 8 月 13–18 日",
+   "en": "Aug 13–18, 2025",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D194",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（Reuters/Ipsos，5 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2026 年 9 月 30 日至 10 月 5 日",
+   "en": "Sep 30–Oct 5, 2026",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
    "id": "D129",
    "group": "detail",
    "where": "调查细节 · 调查时间（TWNIC，1 条数据）",
@@ -3154,6 +5662,138 @@
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "2025 年 7 月 28 日至 9 月 1 日",
    "en": "Jul 28 – Sep 1, 2025",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D195",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（YouGov，25 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2026 年 12 月 10–11 日",
+   "en": "Dec 10–11, 2026",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D196",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（YouGov，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2026 年 12 月 4–7 日",
+   "en": "Dec 4–7, 2026",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D197",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（YouGov，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2025 年 6 月 27–30 日",
+   "en": "Jun 27–30, 2025",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D198",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（YouGov，20 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2026 年 11 月 13–16 日",
+   "en": "Nov 13–16, 2026",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D199",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（YouGov，20 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2026 年 11 月 13–22 日",
+   "en": "Nov 13–22, 2026",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D200",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（YouGov，20 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2026 年 11 月 13–23 日",
+   "en": "Nov 13–23, 2026",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D201",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（YouGov，20 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2026 年 11 月 13–25 日",
+   "en": "Nov 13–25, 2026",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D202",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（YouGov，20 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2026 年 11 月 14–16 日",
+   "en": "Nov 14–16, 2026",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D203",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（YouGov，20 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2026 年 11 月 17–18 日",
+   "en": "Nov 17–18, 2026",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D204",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（YouGov，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2024 年 11 月 27 日至 12 月 3 日",
+   "en": "Nov 27–Dec 3, 2024",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D205",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（YouGov，25 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2026 年 11 月 9–10 日",
+   "en": "Nov 9–10, 2026",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D206",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（YouGov，122 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2026 年 10 月 7–14 日",
+   "en": "Oct 7–14, 2026",
    "fixed": [
     "en"
    ]
@@ -3225,6 +5865,39 @@
    ]
   },
   {
+   "id": "D207",
+   "group": "detail",
+   "where": "调查细节 · 说明（GlobeScan，33 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 6 页，图“Belief that Benefits of Artificial Intelligence Outweigh the Risks”。",
+   "en": "PDF p. 6, chart “Belief that Benefits of Artificial Intelligence Outweigh the Risks”.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D208",
+   "group": "detail",
+   "where": "调查细节 · 说明（GlobeScan，64 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 7 页。原图图例的颜色标反，此处年份以报告正文为准；报告注明智利和阿联酋 2025 年未参与调查。",
+   "en": "PDF p. 7. The bar colors in the chart’s legend are reversed; the years here follow the report’s text and its note that Chile and the UAE were not surveyed in 2025.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D209",
+   "group": "detail",
+   "where": "调查细节 · 说明（GlobeScan，33 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 8 页，图“Belief that Stronger Regulations for Artificial Intelligence Are Needed”。",
+   "en": "PDF p. 8, chart “Belief that Stronger Regulations for Artificial Intelligence Are Needed”.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
    "id": "D079",
    "group": "detail",
    "where": "调查细节 · 说明（IDB，1 条数据）",
@@ -3242,6 +5915,105 @@
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "LAPOP 美洲晴雨表调查。数据见 IDB 报告图 3.9（过去三个月内使用过生成式 AI 的比例）。",
    "en": "LAPOP AmericasBarometer. IDB Figure 3.9 reports past-three-month generative AI use.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D210",
+   "group": "detail",
+   "where": "调查细节 · 说明（IE University，10 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 15 页。其他选项：AI 加剧经济权力集中、AI 未能带来实质性经济效益。",
+   "en": "PDF p. 15. Other answers: AI concentrating economic power, AI failing to deliver meaningful economic benefits.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D211",
+   "group": "detail",
+   "where": "调查细节 · 说明（IE University，10 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 16 页。其他选项：或许合理但令人担忧、是积极的发展。",
+   "en": "PDF p. 16. Other answers: it may be justified but raises concerns, it is a positive development.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D212",
+   "group": "detail",
+   "where": "调查细节 · 说明（IE University，10 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 18 页。回答为“是”或“否”。题目开头说明，AI 公司依靠社会的数据和知识开发系统，却将大部分利润留为己有。",
+   "en": "PDF p. 18. Yes or no question. Its introduction says AI companies build on society’s data and knowledge but keep most of the profits.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D213",
+   "group": "detail",
+   "where": "调查细节 · 说明（IE University，10 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 21 页。其他选项：AI 将来可能像人一样思考、AI 不像人一样思考。",
+   "en": "PDF p. 21. Other answers: AI will likely think like humans in the future, AI does not think like a human.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D214",
+   "group": "detail",
+   "where": "调查细节 · 说明（IE University，10 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 22 页。其他选项：影响有好有坏、AI 正在增强认知能力。",
+   "en": "PDF p. 22. Other answers: the impact is mixed, AI is enhancing cognitive abilities.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D215",
+   "group": "detail",
+   "where": "调查细节 · 说明（IE University，10 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 23 页。其他选项：由人类监督、让 AI 处理许多决策；AI 做得更好时由 AI 做大部分决策。",
+   "en": "PDF p. 23. Other answers: humans should supervise but AI should handle many decisions, AI should make most decisions when it can do so better.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D216",
+   "group": "detail",
+   "where": "调查细节 · 说明（IE University，10 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 24 页。其他选项：更了解情况、更有能力做决定；没有重大影响。",
+   "en": "PDF p. 24. Other answers: better informed and equipped to make decisions, no major effect.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D217",
+   "group": "detail",
+   "where": "调查细节 · 说明（IE University，10 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 25 页。另一选项：错失 AI 增强人类能力的好处。",
+   "en": "PDF p. 25. The other answer: missing out on the benefits of AI that could enhance human capabilities.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D218",
+   "group": "detail",
+   "where": "调查细节 · 说明（IE University，10 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 26 页。其余选项均为即使放慢 AI 发展也应优先保护的方面：网络安全和防范有害内容、隐私和个人数据、版权和创作者权利。",
+   "en": "PDF p. 26. Other answers, each a priority even if it slows down AI: online safety and protection from harmful content, privacy and personal data, copyright and the rights of creators.",
    "fixed": [
     "en"
    ]
@@ -3286,6 +6058,39 @@
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "同意 AI 产品和服务利大于弊的比例。印度于 2026 年调整调查方式和样本，因此该年结果与此前各轮不能直接比较。",
    "en": "Share agreeing that AI products and services have more benefits than drawbacks. Survey mode and sample changed in 2026; India’s earlier waves are not directly comparable with 2026.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D219",
+   "group": "detail",
+   "where": "调查细节 · 说明（Japan MIC，4 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2023 年度调查。各年龄组人数相等。",
+   "en": "FY2023 survey. Equal numbers in each age group.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D220",
+   "group": "detail",
+   "where": "调查细节 · 说明（Japan MIC，4 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2024 年度调查。各年龄组人数相等。断点：不再包括 70 岁及以上人群。",
+   "en": "FY2024 survey. Equal numbers in each age group. Break: people aged 70 and over are no longer included.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D221",
+   "group": "detail",
+   "where": "调查细节 · 说明（Japan MIC，4 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2025 年度调查。各年龄组人数相等。断点：新增 15–19 岁人群。",
+   "en": "FY2025 survey. Equal numbers in each age group. Break: ages 15–19 were added.",
    "fixed": [
     "en"
    ]
@@ -3401,6 +6206,17 @@
    ]
   },
   {
+   "id": "D222",
+   "group": "detail",
+   "where": "调查细节 · 说明（Melbourne × KPMG，17 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "图 15，报告第 28 页。由两道关于本国民众的题目构成。包括“略微同意”“同意”和“非常同意”。数据来自昆士兰大学与毕马威此前的研究。",
+   "en": "Figure 15, p. 28. Two-item measure about people in the country generally. Includes somewhat agree, agree and strongly agree. Earlier study by the University of Queensland and KPMG.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
    "id": "D126",
    "group": "detail",
    "where": "调查细节 · 说明（Melbourne × KPMG，17 条数据）",
@@ -3423,12 +6239,122 @@
    ]
   },
   {
+   "id": "D223",
+   "group": "detail",
+   "where": "调查细节 · 说明（Melbourne × KPMG，47 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "图 2，报告第 21 页。包括每隔几个月、每月、每周和每天使用，不含一年几次和从不使用。",
+   "en": "Figure 2, p. 21. Semi-regular or regular use: every few months, monthly, weekly or daily. Use a few times a year or never is excluded.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
    "id": "D091",
    "group": "detail",
    "where": "调查细节 · 说明（Melbourne × KPMG，47 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "报告第 45 页图 23。数据为认为所分配场景中的 AI 应用对个人的益处略大于、明显大于或远大于风险的三档受访者比例之和。",
    "en": "Figure 23, p. 45. Includes respondents who say the personal benefits of the assigned AI application outweigh its risks slightly, plainly or strongly.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D224",
+   "group": "detail",
+   "where": "调查细节 · 说明（Melbourne × KPMG，47 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "图 24，报告第 49 页。包括“略微同意”“同意”和“非常同意”。",
+   "en": "Figure 24, p. 49. Includes somewhat agree, agree and strongly agree.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D225",
+   "group": "detail",
+   "where": "调查细节 · 说明（Monmouth，2 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 4 页，第 23 题。其他选项：利大于弊、利弊相当、不知道。",
+   "en": "PDF p. 4, question 23. Other answers: more good than harm, about equal amounts, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D226",
+   "group": "detail",
+   "where": "调查细节 · 说明（Monmouth，2 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 5 页，第 24 题。其他选项：有帮助、视情况而定、不知道。",
+   "en": "PDF p. 5, question 24. Other answers: help, depends, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D227",
+   "group": "detail",
+   "where": "调查细节 · 说明（Monmouth，2 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 5 页，第 25 题。其他选项：有帮助、视情况而定、不知道。",
+   "en": "PDF p. 5, question 25. Other answers: help, depends, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D228",
+   "group": "detail",
+   "where": "调查细节 · 说明（Monmouth，10 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 6 页，第 29 题。其他选项：坏主意、视情况而定、不知道。",
+   "en": "PDF p. 6, question 29. Other answers: bad idea, depends, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D229",
+   "group": "detail",
+   "where": "调查细节 · 说明（Munich Security Conference，10 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "图 1，第 3 页。其他选项：潜在风险多于益处、不知道。",
+   "en": "Figure 1, p. 3. Other answers: more potential risks than benefits, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D230",
+   "group": "detail",
+   "where": "调查细节 · 说明（Munich Security Conference，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "图 1，第 3 页。其他选项：潜在风险多于益处、不知道。报告提示中国的结果应谨慎解读。报告正文称中国“益处”比“风险”高 37 个百分点，但图中数值为 71% 和 24%；此处采用图中数值。",
+   "en": "Figure 1, p. 3. Other answers: more potential risks than benefits, don’t know. The report advises caution with results from China. Its text puts the gap between benefits and risks in China at 37 points, but the figure shows 71% and 24%; the value here is from the figure.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D231",
+   "group": "detail",
+   "where": "调查细节 · 说明（Munich Security Conference，10 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "图 3，第 5 页。其他选项：宽松监管、不知道。",
+   "en": "Figure 3, p. 5. Other answers: lightly, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D232",
+   "group": "detail",
+   "where": "调查细节 · 说明（Munich Security Conference，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "图 3，第 5 页。其他选项：宽松监管、不知道。报告提示中国的结果应谨慎解读。",
+   "en": "Figure 3, p. 5. Other answers: lightly, don’t know. The report advises caution with results from China.",
    "fixed": [
     "en"
    ]
@@ -3500,12 +6426,210 @@
    ]
   },
   {
+   "id": "D233",
+   "group": "detail",
+   "where": "调查细节 · 说明（Pew，3 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 24 页。其他选项：对目前的掌控程度感到满意、不确定。",
+   "en": "PDF p. 24. Other answers: comfortable with the amount of control they have, not sure.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D234",
+   "group": "detail",
+   "where": "调查细节 · 说明（Pew，2 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 27 页。其他选项：监管过度、不确定。",
+   "en": "PDF p. 27. Other answers: go too far regulating its use, not sure.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D235",
+   "group": "detail",
+   "where": "调查细节 · 说明（Pew，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 79 页。断点：2026 年询问会使用哪些聊天机器人，此前询问是否曾经使用过 ChatGPT。",
+   "en": "PDF p. 79. Break: the 2026 question asked which of several chatbots people ever use; earlier waves asked whether they had ever used ChatGPT.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D236",
+   "group": "detail",
+   "where": "调查细节 · 说明（Pew，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 80 页，以全体成年人为基数的历次结果表。",
+   "en": "PDF p. 80, trend table among all adults.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D237",
+   "group": "detail",
+   "where": "调查细节 · 说明（Pew，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 80 页，以全体成年人为基数的历次结果表。断点：2024 年 6 月及以前的样本库调查全部在线进行，此后包括部分电话访问。",
+   "en": "PDF p. 80, trend table among all adults. Break: panel waves through June 2024 were fully online; later waves include some telephone interviews.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D238",
+   "group": "detail",
+   "where": "调查细节 · 说明（Pew，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 80 页，以全体成年人为基数的历次结果表。2026 年报告将本轮日期写为 2024 年 2 月 7 日至 3 月 11 日；皮尤 2025 年的数据表为 2 月 7–11 日。",
+   "en": "PDF p. 80, trend table among all adults. The 2026 report dates this wave Feb 7–Mar 11, 2024; Pew’s 2025 topline gives Feb 7–11.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D239",
+   "group": "detail",
+   "where": "调查细节 · 说明（Pew，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 9 页图表。为原图公布的“极有可能”与“很可能”合计值。",
+   "en": "PDF p. 9, chart. Total of extremely and very likely, as published.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D240",
+   "group": "detail",
+   "where": "调查细节 · 说明（Pew，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 9 页图表。为原图公布的“极有可能”与“很可能”合计值。断点：2026 年单独提问，2024 年则与另外三项一并提问（见第 27 页）。",
+   "en": "PDF p. 9, chart. Total of extremely and very likely, as published. Break: asked on its own in 2026, but together with three other items in 2024 (p. 27).",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
    "id": "D121",
    "group": "detail",
    "where": "调查细节 · 说明（Pew，1 条数据）",
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "这一轮问的是日常生活中“人工智能计算机程序”的使用。调查日期见 2025 年美国调查结果汇总（topline）第 2 页。",
    "en": "This wave asked about “artificial intelligence computer programs” in daily life. Fieldwork dates from the 2025 U.S. topline, p. 2.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D241",
+   "group": "detail",
+   "where": "调查细节 · 说明（Quinnipiac，2 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "其他选项：几乎总是可信、大多数时候可信、只有有时可信、不知道。",
+   "en": "Other answers: almost all of the time, most of the time, only some of the time, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D242",
+   "group": "detail",
+   "where": "调查细节 · 说明（Quinnipiac，2 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "其他选项：增加、没有太大差别、不知道。",
+   "en": "Other answers: an increase, not much of a difference, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D243",
+   "group": "detail",
+   "where": "调查细节 · 说明（Quinnipiac，3 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "其他选项：利大于弊、不知道。",
+   "en": "Other answers: more good than harm, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D244",
+   "group": "detail",
+   "where": "调查细节 · 说明（Quinnipiac，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "其他选项：利大于弊、不知道。2026 年 3 月的调查结果为 55%。",
+   "en": "Other answers: more good than harm, don’t know. The March 2026 poll gave 55%.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D245",
+   "group": "detail",
+   "where": "调查细节 · 说明（Quinnipiac，2 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "其他选项：代表自己的利益、了解不足无法判断、不知道。",
+   "en": "Other answers: represent your interests, don’t know enough about it to say, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D246",
+   "group": "detail",
+   "where": "调查细节 · 说明（Quinnipiac，2 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "对“企业是否做得足够”回答“否”的比例。其他选项：是、不知道。",
+   "en": "Share answering “no” to whether businesses are doing enough. Other answers: yes, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D247",
+   "group": "detail",
+   "where": "调查细节 · 说明（Quinnipiac，2 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "对“政府是否做得足够”回答“否”的比例。其他选项：是、不知道。",
+   "en": "Share answering “no” to whether the government is doing enough. Other answers: yes, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D248",
+   "group": "detail",
+   "where": "调查细节 · 说明（Reuters/Ipsos，8 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "为原表公布的“非常同意”与“比较同意”合计值。其他选项：不同意、不知道。",
+   "en": "Net of strongly and somewhat agree, as published. Other answers: disagree, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D249",
+   "group": "detail",
+   "where": "调查细节 · 说明（Reuters/Ipsos，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "为原表公布的“非常担心”与“比较担心”合计值。",
+   "en": "Net of very and somewhat concerned, as published.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D250",
+   "group": "detail",
+   "where": "调查细节 · 说明（Reuters/Ipsos，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "为原表公布的“非常担心”与“比较担心”合计值。断点：2026 年的题目加入“如果有的话”的措辞，并新增“不确定”选项。",
+   "en": "Net of very and somewhat concerned, as published. Break: the 2026 question adds “if at all” and a “not sure” answer.",
    "fixed": [
     "en"
    ]
@@ -3539,6 +6663,325 @@
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "支持或非常支持通过立法监管生成式 AI 产品和服务。",
    "en": "Support or strongly support legal regulation of generative AI products and services.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D251",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，6 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 1 页。其他选项：AI 对人类存亡的影响、两者都不是、不知道。",
+   "en": "PDF p. 1. Other answers: AI’s impact on humanity’s survival as a species, neither, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D252",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，7 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 1 页。为原表公布的“利大于弊”合计值。其他选项：利弊大致相当、弊大于利、不知道。",
+   "en": "PDF p. 1. Total “benefits outweigh drawbacks”, as published. Other answers: about equal, drawbacks outweigh benefits, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D253",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，7 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 1 页。为原表公布的负面看法合计值。其他选项：正面、既不正面也不负面、不知道。",
+   "en": "PDF p. 1. Total negative, as published. Other answers: positive, neither positive nor negative, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D254",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，6 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 1 页。为原表公布的“很有信心”与“比较有信心”合计值。",
+   "en": "PDF p. 1. Total of “a great deal” and “a fair amount” of confidence, as published.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D255",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，6 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 1 页。为原表公布的“很有信心”与“比较有信心”合计值。结果表中印出的是英国问卷的措辞“UK governments”。",
+   "en": "PDF p. 1. Total of “a great deal” and “a fair amount” of confidence, as published. The results table prints the wording used in Great Britain, “UK governments”.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D256",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，6 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 1 页。为原表公布的“非常悲观”与“比较悲观”合计值。其他选项：乐观、既不乐观也不悲观、不知道。",
+   "en": "PDF p. 1. Total of very and fairly pessimistic, as published. Other answers: optimistic, neither, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D257",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，6 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 1 页。可从核战争、气候变化、大流行病等 11 种原因中最多选三项。",
+   "en": "PDF p. 1. Up to three answers from a list of eleven causes, such as nuclear war, climate change and a pandemic.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D258",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，6 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 2 页。其他选项：创造多于减少、大致相当、不知道。原表未给出波兰的结果。",
+   "en": "PDF p. 2. Other answers: more jobs created than lost, about the same, don’t know. The source gives no result for Poland.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D259",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，6 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 2 页。其他选项：以前用过但现在不用、从未用过、不知道。",
+   "en": "PDF p. 2. Other answers: used AI before but not any more, never used it, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D260",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，6 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 2 页。为原表公布的“每天使用”合计值，包括“一天多次”和“一天一两次”。",
+   "en": "PDF p. 2. Published total “used in a day”: many times a day, or once or twice a day.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D261",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，18 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 2 页。为原表公布的“很可能”与“比较可能”合计值。其他选项：AI 有能力做到但不太可能发生、AI 没有能力做到、不知道。",
+   "en": "PDF p. 2. Total of very and fairly likely, as published. Other answers: AI could do this but it is unlikely, AI does not have the potential to do this, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D262",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，14 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 2 页。为原表公布的正面影响合计值。其他选项：没有实际影响、负面、不知道。",
+   "en": "PDF p. 2. Total positive, as published. Other answers: no real impact, negative, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D263",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，6 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 3 页。为原表公布的“有些不够”与“远远不够”合计值。其他选项：大致合适、监管太多、不知道。",
+   "en": "PDF p. 3. Total of somewhat and far too little, as published. Other answers: about the right amount, too much, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D264",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，6 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 3 页。为原表公布的“很可能”与“比较可能”合计值。其他选项：AI 有能力做到但不太可能发生、AI 没有能力做到、不知道。",
+   "en": "PDF p. 3. Total of very and fairly likely, as published. Other answers: AI could do this but it is unlikely, AI does not have the potential to do this, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D265",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，28 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 3 页。为原表公布的正面影响合计值。其他选项：没有实际影响、负面、不知道。",
+   "en": "PDF p. 3. Total positive, as published. Other answers: no real impact, negative, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D266",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，24 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 3 页。为原表公布的支持率合计值。六种发展速度的方案分别提问，同一个人可以支持多种方案。",
+   "en": "PDF p. 3. Total support, as published. Six scenarios for the pace of AI development were asked separately, so one person can support several of them.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D267",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，6 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 4 页。其他选项：不应该、不知道。",
+   "en": "PDF p. 4. Other answers: should not, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D268",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，6 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 4 页。其他选项：即使风险更大也要保持领先、不知道。",
+   "en": "PDF p. 4. Other answers: try to keep ahead of undemocratic countries even at greater risk, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D269",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，21 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 4 页。为原表公布的正面影响合计值。其他选项：没有实际影响、负面、不知道。",
+   "en": "PDF p. 4. Total positive, as published. Other answers: no real impact, negative, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D270",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，6 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 4 页。为原表公布的正面影响合计值。其他选项：没有实际影响、负面、不知道。原表未给出波兰的结果。",
+   "en": "PDF p. 4. Total positive, as published. Other answers: no real impact, negative, don’t know. The source gives no result for Poland.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D271",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，12 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 4 页。为原表公布的支持率合计值。六种发展速度的方案分别提问，同一个人可以支持多种方案。",
+   "en": "PDF p. 4. Total support, as published. Six scenarios for the pace of AI development were asked separately, so one person can support several of them.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D272",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，21 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 5 页。为原表公布的正面影响合计值。其他选项：没有实际影响、负面、不知道。",
+   "en": "PDF p. 5. Total positive, as published. Other answers: no real impact, negative, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D273",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，6 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 5 页。为原表公布的正面影响合计值。其他选项：没有实际影响、负面、不知道。原表未给出波兰的结果。",
+   "en": "PDF p. 5. Total positive, as published. Other answers: no real impact, negative, don’t know. The source gives no result for Poland.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D274",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，28 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 6 页。为原表公布的正面影响合计值。其他选项：没有实际影响、负面、不知道。",
+   "en": "PDF p. 6. Total positive, as published. Other answers: no real impact, negative, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D275",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，14 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 7 页。其他选项：以前用过但现在不用、从未用过、不知道。",
+   "en": "PDF p. 7. Other answers: used AI for this before but not now, never did so, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D276",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，14 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "PDF 第 7 页。为原表公布的担心程度合计值。其他选项：不太担心、完全不担心、不知道。",
+   "en": "PDF p. 7. Total worried, as published. Other answers: not very worried, not at all worried, don’t know.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D277",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "负面影响的合计值取自 YouGov 文章。调查结果 PDF 第 16 页：比较负面 21%，非常负面 13%。",
+   "en": "Total negative as given in the article. In the poll results, PDF p. 16: 21% somewhat and 13% very negative.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D278",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "负面影响的合计值取自 YouGov 文章。调查结果 PDF 第 7 页：比较负面 26%，非常负面 26%。断点：本轮取自《经济学人》/YouGov 民调，题目中增加了“正面还是负面”的字样。",
+   "en": "Total negative as given in the article. In the poll results, PDF p. 7: 26% somewhat and 26% very negative. Break: this wave comes from the Economist/YouGov Poll and its question adds “positive or negative”.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D279",
+   "group": "detail",
+   "where": "调查细节 · 说明（YouGov，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "负面影响的合计值取自 YouGov 文章。调查结果 PDF 第 8 页：比较负面 24%，非常负面 23%。2025 年较早的两轮调查分别为 40%（3 月）和 41%（4 月）。",
+   "en": "Total negative as given in the article. In the poll results, PDF p. 8: 24% somewhat and 23% very negative. Earlier 2025 waves gave 40% in March and 41% in April.",
    "fixed": [
     "en"
    ]
@@ -4149,6 +7592,13 @@
     "zh",
     "en"
    ]
+  },
+  {
+   "id": "HKG",
+   "group": "place",
+   "where": "国家和地区名称：地图、排名、搜索",
+   "zh": "中国香港",
+   "en": "Hong Kong SAR, China"
   }
  ]
 }
