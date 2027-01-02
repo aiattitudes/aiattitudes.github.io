@@ -143,8 +143,13 @@ h1[tabindex="-1"]:focus, main:focus { outline: none; }
 .sentence { color: var(--ink-2); font-size: .94rem; }
 .reading { background: #f0f6f5; border-color: #d4e6e2; }
 .reading ol { margin: 0; padding-left: 1.2em; display: grid; gap: 10px; color: var(--ink-2); font-size: .95rem; }
-.theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; padding-bottom: 40px; }
-.theme-card { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 20px 22px 12px; }
+.theme-grid { columns: 340px 3; column-gap: 20px; padding-bottom: 20px; }
+.theme-card { break-inside: avoid; margin-bottom: 20px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 20px 22px 12px; }
+/* A theme with many questions takes the full width and lists them in columns. */
+.theme-card.wide { column-span: all; }
+.theme-card + .theme-card.wide { margin-top: 20px; }
+.theme-card.wide .q-list { columns: 300px 3; column-gap: 40px; }
+.theme-card.wide .q-list li { break-inside: avoid; }
 .theme-card h3 { font-size: .95rem; color: var(--accent); margin-bottom: 6px; }
 .q-list { list-style: none; margin: 0; padding: 0; }
 .q-list li + li { border-top: 1px solid var(--rule-soft); }
@@ -424,7 +429,8 @@ details.cmp-group[open] > summary { margin-bottom: 14px; }
   .page-head { padding: 28px 0 20px; }
   .block { padding-top: 36px; }
   .stats { grid-template-columns: repeat(2, auto); gap: 14px 32px; }
-  .feature-grid, .theme-grid, .trend-grid, .source-grid, .note-grid { grid-template-columns: 1fr; }
+  .theme-grid { columns: auto 1; }
+  .feature-grid, .trend-grid, .source-grid, .note-grid { grid-template-columns: 1fr; }
   .method-list { grid-template-columns: 1fr; }
   .method-list dt { border-bottom: 0; padding-bottom: 2px; }
   .method-list dd { padding-top: 0; }

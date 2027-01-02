@@ -322,8 +322,8 @@ function viewHome() {
 <div class="hero-copy">
 <p class="kicker">${tr('公众对 AI 的态度 · 国际调查汇编', 'Public opinion on artificial intelligence, from international surveys')}</p>
 <h1 tabindex="-1">${tr('全球民众如何看待 AI？', 'How does the world feel about AI?')}</h1>
-<p class="lede">${tr(`汇集 ${sourceKeys.length} 项国际调查结果，覆盖 ${placeCodes.length} 个国家和地区，呈现各地民众对 AI 的总体看法、信任程度、担忧及使用情况。`,
-  `Results from ${sourceKeys.length} international surveys in ${placeCodes.length} countries and areas: how people judge AI, whether they trust it, what worries them and how much they use it.`)}</p>
+<p class="lede">${tr(`汇集 ${sourceKeys.length} 项调查结果，覆盖 ${placeCodes.length} 个国家和地区，呈现各地民众对 AI 的总体看法、信任程度、担忧及使用情况。`,
+  `Results from ${sourceKeys.length} surveys in ${placeCodes.length} countries and areas: how people judge AI, whether they trust it, what worries them and how much they use it.`)}</p>
 ${searchBox('place')}
 <dl class="stats">${stats.map(([n, text]) => `<div><dt>${text}</dt><dd>${n}</dd></div>`).join('')}</dl>
 </div>
@@ -335,7 +335,7 @@ ${searchBox('place')}
 </section>
 <section class="frame block">
 <header class="block-head"><h2>${tr(`全部 ${indicatorKeys.length} 个问题`, `All ${indicatorKeys.length} questions`)}</h2><p>${tr('按主题浏览，点击任一问题即可在地图上查看各地结果。', 'Browse by theme. Each question opens on a map of every result.')}</p></header>
-<div class="theme-grid">${themes().map(t => `<section class="theme-card"><h3>${esc(t.name)}</h3>${questionList(t.keys)}</section>`).join('')}</div>
+<div class="theme-grid">${themes().map(t => `<section class="theme-card${t.keys.length > 12 ? ' wide' : ''}"><h3>${esc(t.name)}</h3>${questionList(t.keys)}</section>`).join('')}</div>
 </section>`;
 }
 
@@ -357,6 +357,9 @@ function rankRows(k, year, prevYear) {
 }
 function viewTopic({key: k, year}) {
   const q = question(k), src = source(sourceOf(k)), list = wave(k, year), years = yearsOf(k);
+  // A question asked in one place only has no ranking to speak of: show its results over the years
+  // instead of how many places rose or fell.
+  const asked = unique(byIndicator.get(k).map(r => r.geo)), single = asked.length === 1 && years.length > 1 ? asked[0] : null;
   const prevYear = years.filter(y => y < year).at(-1);
   const values = new Map(list.map(r => [r.geo, r.value]));
   const map = worldMap({
@@ -372,7 +375,7 @@ function viewTopic({key: k, year}) {
       facts.push(`<div class="fact half"><dt>${tr(zh, en)}</dt><dd class="num">${pct(rs[0].value)}</dd><dd>${placeLinks(rs)}</dd></div>`);
     }
   }
-  if (prevYear) {
+  if (prevYear && !single) {
     const before = new Map(wave(k, prevYear).map(r => [r.geo, r.value]));
     const diffs = list.filter(r => before.has(r.geo) && !r.breakBefore).map(r => r.value - before.get(r.geo));
     if (diffs.length) {
@@ -401,7 +404,8 @@ ${years.length > 1 ? `<nav class="years" aria-label="${tr('调查年份', 'Surve
 <figure class="panel map-panel">${map}<figcaption>${valueLegend()}</figcaption></figure>
 <aside class="panel facts"><dl>${facts.join('')}</dl></aside>
 </div>
-<section class="frame panel ranking">
+${single ? `<section class="frame panel notes-panel"><h2>${tr('历年结果', 'Over the years')}</h2><div class="mini-trend">${trendChart(k, new Map([[single, 'me']]), {labels: true, label: q.text})}${trendValues(single, k)}</div></section>
+` : ''}<section class="frame panel ranking">
 <header class="panel-head"><h2>${tr(`各地调查结果（${year} 年）`, `All results, ${year}`)}</h2><p>${tr('按比例从高到低排列。点击地名查看当地的全部结果。', 'Highest share first. Select a place to see all its results.')}${prevYear ? ' ' + tr(`最右列为相较于 ${prevYear} 年的变化，单位为百分点。`, `The last column is the change since ${prevYear}, in percentage points.`) : ''}</p></header>
 <ol class="rank-list">${rankRows(k, year, prevYear)}</ol>
 ${list.some(r => r.breakBefore) ? `<p class="warn">${tr('标有 ※ 的国家或地区，本轮调查方式发生变化，因此不与上一轮比较。', '※ The survey method changed in this wave for places marked ※, so they are not compared with the previous wave.')}</p>` : ''}
@@ -451,6 +455,11 @@ function viewPlace({geo: g}) {
   const list = byPlace.get(g), keys = indicatorKeys.filter(k => list.some(r => r.indicator === k));
   const latest = Math.max(...list.map(r => r.year));
   const compareWith = unique([g, ...DEFAULT_COMPARE.filter(x => byPlace.has(x))]).slice(0, 3);
+  // Places with many questions get a heading for each theme; shorter pages are one grid in theme order.
+  const grid = ks => `<div class="metric-grid">${ks.map(k => metricCard(g, k)).join('')}</div>`;
+  const cards = keys.length > 20
+    ? themes(keys).map(t => `<section class="theme-section"><h2>${esc(t.name)}</h2>${grid(t.keys)}</section>`).join('')
+    : grid(themes(keys).flatMap(t => t.keys));
   return `<div class="frame place-head">
 <div class="place-title">
 <p class="eyebrow"><a href="${link.places}">${tr('国家和地区', 'Countries and areas')}</a></p>
@@ -464,7 +473,7 @@ ${otherName(g) ? `<p class="alt" lang="${isEnglish() ? 'zh-CN' : 'en'}">${esc(ot
 <div class="frame">
 <p class="hint">${tr('卡片上的橙色圆点代表当前国家或地区，灰色圆点代表同一项调查同一年份的其他国家和地区。', 'On each card the orange dot is this place and the grey dots are the other countries and areas in the same survey and year.')}</p>
 <h2 class="sr-only">${tr('各项调查结果', 'Results')}</h2>
-<div class="metric-grid">${themes(keys).flatMap(t => t.keys).map(k => metricCard(g, k)).join('')}</div>
+${cards}
 </div>`;
 }
 
@@ -532,11 +541,13 @@ function viewCompare({geos}) {
 function sourceCard(s) {
   const src = source(s), list = rows.filter(r => r.source === s);
   const keys = indicatorKeys.filter(k => sourceOf(k) === s), years = unique(list.map(r => r.year)).sort((a, b) => a - b);
+  // A long list of questions is folded, so that one survey does not stretch the whole row.
+  const questions = `<ul class="q-mini">${keys.map(k => `<li><a href="${link.topic(k)}">${esc(question(k).text)}</a></li>`).join('')}</ul>`;
   return `<article class="card source-card" style="--src:${esc(src.color)}">
 <p class="eyebrow">${sourceTag(s)}</p>
 <h3>${esc(src.title)}</h3>
 <p>${esc(src.about)}</p>
-<ul class="q-mini">${keys.map(k => `<li><a href="${link.topic(k)}">${esc(question(k).text)}</a></li>`).join('')}</ul>
+${keys.length > 12 ? `<details><summary>${nQuestions(keys.length)}</summary>${questions}</details>` : questions}
 <p class="card-foot"><span>${nPlaces(unique(list.map(r => r.geo)).length)} · ${yearSpan(years)}</span>${external(src.url, tr('查看原文', 'Original source') + ' ↗')}</p>
 </article>`;
 }
@@ -552,7 +563,7 @@ const githubDoc = (name, label) => external(`${REPOSITORY}/blob/main/${name}`, `
 function viewAbout(route) {
   const ledes = {
     methods: tr('图谱直接采用各项调查公开发布的百分比，不重新加权、不做估算，也不将不同调查的结果合成为指数。', 'The atlas transcribes the percentages each survey has published. It does not reweight or estimate them, or combine surveys into an index.'),
-    sources: tr('图谱对部分数据重新制表和绘图，并翻译指标名称。其中，改编自墨尔本大学和毕马威（KPMG）研究的内容按 CC BY-NC-SA 4.0 许可发布；欧盟和美洲开发银行的数据按 CC BY 4.0 许可发布；其他来源按各自条款使用。底图采用 Natural Earth 1:110m 公共领域数据。', 'The atlas reformats selected figures, redraws charts and translates indicator labels. Adapted Melbourne/KPMG material is shared under CC BY-NC-SA 4.0; EU and IDB material under CC BY 4.0; other sources keep their own terms. The basemap is Natural Earth 1:110m public-domain data.'),
+    sources: tr('图谱对部分数据重新制表和绘图，并翻译指标名称。其中，改编自墨尔本大学和毕马威（KPMG）研究的内容按 CC BY-NC-SA 4.0 许可发布；YouGov 的数据按 CC BY-NC 4.0 许可发布；欧盟和美洲开发银行的数据按 CC BY 4.0 许可发布；其他来源按各自条款使用。底图采用 Natural Earth 1:110m 公共领域数据。', 'The atlas reformats selected figures, redraws charts and translates indicator labels. Adapted Melbourne/KPMG material is shared under CC BY-NC-SA 4.0; YouGov material under CC BY-NC 4.0; EU and IDB material under CC BY 4.0; other sources keep their own terms. The basemap is Natural Earth 1:110m public-domain data.'),
     data: tr('公开数据可供下载、分享和引用。分享时请保留每条数据的来源和署名，并附上来源审核记录。', 'The public data can be downloaded, shared and cited. Keep each result’s source and credit, and the source review, with any copy.'),
     project: tr('全球 AI 态度图谱是一个独立的非商业研究项目，汇集已公开发布的国际调查结果。', 'AI Attitudes Atlas is an independent, noncommercial research project that brings together published international survey results.'),
   };

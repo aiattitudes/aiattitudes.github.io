@@ -34,7 +34,16 @@ const REVIEW_NAMES = {
   'Pew Research Center': 'pew',
   'Gallup World Poll / Microsoft': 'gallup',
   'OECD Global Economic Survey on AI': 'oecd',
-  'Taiwan Network Information Center': 'twnic'
+  'Taiwan Network Information Center': 'twnic',
+  'YouGov': 'yougov',
+  'GlobeScan': 'globescan',
+  'Munich Security Conference': 'msc',
+  'IE University': 'ie',
+  'Japan Ministry of Internal Affairs and Communications': 'mic',
+  'Gallup U.S. surveys': 'gallupus',
+  'Quinnipiac University Poll': 'quinnipiac',
+  'Monmouth University Poll': 'monmouth',
+  'Reuters/Ipsos': 'reutersipsos'
 };
 const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
   'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
