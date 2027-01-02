@@ -1,13 +1,13 @@
 {
  "about": "Every text a reader sees on the AI Attitudes Atlas (https://aiattitudes.github.io/). Read i18n/README.md before changing any of it.",
- "strings_version": "44060c6c6725",
+ "strings_version": "8efb19740845",
  "counts": {
   "interface": 191,
   "theme": 6,
   "question": 15,
   "definition": 15,
   "survey": 27,
-  "detail": 114,
+  "detail": 117,
   "place": 86
  },
  "items": [
@@ -2181,8 +2181,8 @@
    "group": "survey",
    "key": "twnic",
    "where": "TWNIC · 介绍：方法与数据页的来源卡片",
-   "zh": "2025 年 7–9 月开展电话调查，覆盖固定电话和移动电话。使用率的统计范围为 18 岁及以上居民，监管问题的统计范围为成年网民。",
-   "en": "Telephone survey of landlines and mobile phones, July–September 2025. The use question covers residents aged 18 and over; the regulation question covers adult internet users."
+   "zh": "电话调查，覆盖固定电话和移动电话，分别于 2025 年 7–9 月和 2026 年 8–9 月开展。使用率的统计范围为 18 岁及以上居民；监管问题仅 2025 年有数据，统计范围为成年网民。",
+   "en": "Telephone surveys of landlines and mobile phones, July–September 2025 and August–September 2026. The use question covers residents aged 18 and over; the regulation question has data for 2025 only and covers adult internet users."
   },
   {
    "id": "S7a",
@@ -2686,6 +2686,17 @@
    ]
   },
   {
+   "id": "D128",
+   "group": "detail",
+   "where": "调查细节 · 受访人群（TWNIC，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "18 岁及以上居民，采用固定电话和移动电话双抽样框开展电话调查（样本量 2,152）",
+   "en": "Residents aged 18+; dual-frame telephone survey, N=2,152.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
    "id": "D103",
    "group": "detail",
    "where": "调查细节 · 调查时间（CNNIC，1 条数据）",
@@ -3126,6 +3137,17 @@
    ]
   },
   {
+   "id": "D129",
+   "group": "detail",
+   "where": "调查细节 · 调查时间（TWNIC，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "2026 年 8 月 25 日至 9 月 10 日",
+   "en": "Aug 25 – Sep 10, 2026",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
    "id": "D073",
    "group": "detail",
    "where": "调查细节 · 调查时间（TWNIC，2 条数据）",
@@ -3495,6 +3517,17 @@
    "note": "英文是调查报告的原文，属于数据，不改；只改中文",
    "zh": "统计过去三个月内的使用情况，分母包括非网民。",
    "en": "Past three months. Includes non-internet users in the denominator.",
+   "fixed": [
+    "en"
+   ]
+  },
+  {
+   "id": "D130",
+   "group": "detail",
+   "where": "调查细节 · 说明（TWNIC，1 条数据）",
+   "note": "英文是调查报告的原文，属于数据，不改；只改中文",
+   "zh": "统计过去三个月内的使用情况，分母包括非网民。2026 年使用频率的选项有调整，TWNIC 说明整体使用率仍可与 2025 年对照。",
+   "en": "Past three months. Includes non-internet users in the denominator. The frequency options changed in 2026; TWNIC states that the overall rate remains comparable with 2025.",
    "fixed": [
     "en"
    ]

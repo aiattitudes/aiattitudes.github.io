@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2027-01-01",
   "featured": [
     "benefits",
     "concern",
@@ -53,8 +53,8 @@
       "台湾网络资讯中心 · 台湾网络报告",
       "#508146",
       "triangle",
-      "2025 年 7–9 月开展电话调查，覆盖固定电话和移动电话。使用率的统计范围为 18 岁及以上居民，监管问题的统计范围为成年网民。",
-      "https://report.twnic.tw/2025/"
+      "电话调查，覆盖固定电话和移动电话，分别于 2025 年 7–9 月和 2026 年 8–9 月开展。使用率的统计范围为 18 岁及以上居民；监管问题仅 2025 年有数据，统计范围为成年网民。",
+      "https://report.twnic.tw/2026/"
     ],
     "cnnic": [
       "CNNIC",
@@ -352,7 +352,7 @@
       "twnic": [
         "TWNIC",
         "Taiwan Network Information Center · Taiwan Internet Report",
-        "Telephone survey of landlines and mobile phones, July–September 2025. The use question covers residents aged 18 and over; the regulation question covers adult internet users."
+        "Telephone surveys of landlines and mobile phones, July–September 2025 and August–September 2026. The use question covers residents aged 18 and over; the regulation question has data for 2025 only and covers adult internet users."
       ],
       "cnnic": [
         "CNNIC",
